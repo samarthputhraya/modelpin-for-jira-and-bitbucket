@@ -1,0 +1,1 @@
+modelpin check --fixtures traces.json

@@ -1,0 +1,18 @@
+{
+  "id": "greeting",
+  "name": "Simple greeting",
+  "kind": "single",
+  "input": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Say hello in one short sentence."
+      }
+    ]
+  },
+  "assertions": {
+    "must_contain": [
+      "hello"
+    ]
+  }
+}

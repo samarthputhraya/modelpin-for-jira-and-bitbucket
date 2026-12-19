@@ -1,0 +1,48 @@
+{
+  "schema": "modelpin.atlassian/v1",
+  "event_id": "64a461be-ba30-4f9a-b271-c76acd48968d",
+  "kind": "check",
+  "sent_at": "2026-11-08T11:30:00Z",
+  "relay_version": "0.2.1",
+  "modelpin_version": "0.5.8",
+  "sample": false,
+  "source": {
+    "ci": "local",
+    "repo_key": "local:modelpin-fixtures",
+    "repo_url": null,
+    "commit": "1111111111111111111111111111111111111111",
+    "branch": "main",
+    "pr_id": null,
+    "pr_url": null,
+    "build_url": null,
+    "build_number": null,
+    "jira_keys": [],
+    "code_refs": [],
+    "history_keys": []
+  },
+  "check": {
+    "run_key": "c3593f65ccf114b63fec0416b375a14e65834b83c7e8ac1732f9e68be96af8b7",
+    "from_model": "demo-model-v1",
+    "to_model": "demo-model-v3",
+    "provider": "fake",
+    "judge_model": null,
+    "exit_code": 3,
+    "outcome": "unmeasurable",
+    "record_found": false,
+    "not_compared": [],
+    "counts": {
+      "unchanged": 0,
+      "changed_minor": 0,
+      "regression": 0,
+      "insufficient_evidence": 0
+    },
+    "results": [],
+    "coverage_notes": [
+      "4 scenarios couldn't be replayed (angry_customer, greeting, invoice_parse and 1 more): no canned trace for this scenario on model 'demo-model-v3'; the fixtures cover that scenario on: demo-model-v1, demo-model-v2. Refusing to invent one: a fabricated trace either matches the other side and hides a real change, or differs from it and manufactures one."
+    ],
+    "match_overrides": {},
+    "migration_report_markdown": "# Migration check: `demo-model-v1` to `demo-model-v3`\n\n**Bottom line: Incomplete: nothing could be compared, so this check clears nothing.**\n\nNo scenario could be compared between `demo-model-v1`, the model you use today, and `demo-model-v3`, the model you are moving to. 4 more scenarios were not compared at all; they are listed under what this check did not cover.\n\nA scenario counts as changed in a way that matters only when the difference is statistically significant across the repeated runs, large enough to matter, and repeats on a fresh set of runs. Models answer differently every time, so a single different answer is never enough. A change says nothing about which model is good: it means your app would behave differently, which may be neutral or even welcome.\n\n## What this check did not cover\n\n- Only the scenarios above were tested. Anything your app does that no scenario exercises was not measured.\n- 4 scenario(s) were never replayed - the provider rejected them - so `demo-model-v3` is NOT fully cleared: `angry_customer`, `greeting`, `invoice_parse`, `refund_request`. A rejected scenario is not a passing one; re-run, or fix what the provider named.\n- Meaning was not compared: no judge ran in this check, so an answer that says something different in the same shape would not show here.\n\n## The run\n\n| | |\n|---|---|\n| Date | 2026-12-05 20:09 UTC |\n| Model in use | `demo-model-v1` |\n| Model moving to | `demo-model-v3` |\n| Provider | fake |\n| Scenarios compared | 0 |\n| Runs per scenario | 5 of `demo-model-v3`; recorded runs of `demo-model-v1`: - |\n| Recorded runs of `demo-model-v1` compared | 0 |\n| Runs of `demo-model-v3` made by this check | 0, including re-runs made to check a flagged change |\n| Judge (compares meaning) | none ran |\n| Tokens used by `demo-model-v3` | 0 in, 0 out |\n| Tool-call comparison | `strict` |\n| Modelpin | 0.5.8 |\n\nEach run of a model is one request, plus one more for each turn in which it called a tool, up to 6 requests per run. Recorded runs of the model in use were made earlier and cost nothing here.\n"
+  },
+  "watch": null,
+  "truncated": []
+}

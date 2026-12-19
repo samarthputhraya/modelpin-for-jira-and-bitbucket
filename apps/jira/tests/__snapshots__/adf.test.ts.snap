@@ -1,0 +1,707 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ADF builders > check description 1`] = `
+{
+  "content": [
+    {
+      "content": [
+        {
+          "text": "Modelpin checked a model change in support-bot: ",
+          "type": "text",
+        },
+        {
+          "marks": [
+            {
+              "type": "code",
+            },
+          ],
+          "text": "gpt-5.4-nano-2026-03-17",
+          "type": "text",
+        },
+        {
+          "text": " → ",
+          "type": "text",
+        },
+        {
+          "marks": [
+            {
+              "type": "code",
+            },
+          ],
+          "text": "gpt-6-luna",
+          "type": "text",
+        },
+        {
+          "text": ".",
+          "type": "text",
+        },
+      ],
+      "type": "paragraph",
+    },
+    {
+      "content": [
+        {
+          "text": "Modelpin for Jira adds a comment here after each check. For the evidence, select View evidence in the Model migration box on the right, or the apps button under the title, then Model migration.",
+          "type": "text",
+        },
+      ],
+      "type": "paragraph",
+    },
+  ],
+  "type": "doc",
+  "version": 1,
+}
+`;
+
+exports[`ADF builders > verdict comment for a regression, with links, counts and what wasn't measured 1`] = `
+{
+  "content": [
+    {
+      "content": [
+        {
+          "marks": [
+            {
+              "type": "strong",
+            },
+          ],
+          "text": "gpt-5.4-nano-2026-03-17 → gpt-6-luna: ",
+          "type": "text",
+        },
+        {
+          "text": "2 of 4 scenarios regressed moving to gpt-6-luna, each confirmed on a second set of runs.",
+          "type": "text",
+        },
+      ],
+      "type": "paragraph",
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "marks": [
+                    {
+                      "type": "code",
+                    },
+                  ],
+                  "text": "angry_customer",
+                  "type": "text",
+                },
+                {
+                  "text": ": Called cancel_subscription before, now calls no tool. Refused in 0% of runs before, 100% now.",
+                  "type": "text",
+                },
+              ],
+              "type": "paragraph",
+            },
+          ],
+          "type": "listItem",
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "marks": [
+                    {
+                      "type": "code",
+                    },
+                  ],
+                  "text": "refund_request",
+                  "type": "text",
+                },
+                {
+                  "text": ": Called lookup_order, then issue_refund before, now calls lookup_order, then lookup_order, then issue_refund.",
+                  "type": "text",
+                },
+              ],
+              "type": "paragraph",
+            },
+          ],
+          "type": "listItem",
+        },
+      ],
+      "type": "bulletList",
+    },
+    {
+      "content": [
+        {
+          "text": "Also 1 minor change, which doesn't fail the build: invoice_parse.",
+          "type": "text",
+        },
+      ],
+      "type": "paragraph",
+    },
+    {
+      "content": [
+        {
+          "text": "Of 4 scenarios: 2 regressions, 1 minor change, 1 unchanged, 0 couldn't be measured.",
+          "type": "text",
+        },
+      ],
+      "type": "paragraph",
+    },
+    {
+      "content": [
+        {
+          "marks": [
+            {
+              "type": "strong",
+            },
+          ],
+          "text": "Not measured",
+          "type": "text",
+        },
+      ],
+      "type": "paragraph",
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "Changes in meaning weren't measured: this check ran on Modelpin's offline test provider, which doesn't compare meaning.",
+                  "type": "text",
+                },
+              ],
+              "type": "paragraph",
+            },
+          ],
+          "type": "listItem",
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "2 of 4 scenarios called no tool, so a change in what they say wouldn't fail the check.",
+                  "type": "text",
+                },
+              ],
+              "type": "paragraph",
+            },
+          ],
+          "type": "listItem",
+        },
+      ],
+      "type": "bulletList",
+    },
+    {
+      "content": [
+        {
+          "text": "Fix the prompt or code and run the check again, or test another model, before the switch ships. For the evidence, select View evidence in the Model migration box on the right, or the apps button under the title, then Model migration.",
+          "type": "text",
+        },
+      ],
+      "type": "paragraph",
+    },
+    {
+      "content": [
+        {
+          "marks": [
+            {
+              "attrs": {
+                "href": "https://bitbucket.org/modelpin-demo/support-bot/pull-requests/14",
+              },
+              "type": "link",
+            },
+          ],
+          "text": "Pull request #14",
+          "type": "text",
+        },
+        {
+          "text": " · ",
+          "type": "text",
+        },
+        {
+          "marks": [
+            {
+              "attrs": {
+                "href": "https://bitbucket.org/modelpin-demo/support-bot/pipelines/results/52",
+              },
+              "type": "link",
+            },
+          ],
+          "text": "Pipeline #52",
+          "type": "text",
+        },
+      ],
+      "type": "paragraph",
+    },
+    {
+      "content": [
+        {
+          "text": "Checked at commit 1111111 with Modelpin 0.5.3.",
+          "type": "text",
+        },
+      ],
+      "type": "paragraph",
+    },
+  ],
+  "type": "doc",
+  "version": 1,
+}
+`;
+
+exports[`ADF builders > watch description 1`] = `
+{
+  "content": [
+    {
+      "content": [
+        {
+          "text": "Modelpin found that support-bot still uses ",
+          "type": "text",
+        },
+        {
+          "marks": [
+            {
+              "type": "code",
+            },
+          ],
+          "text": "gpt-5.4-nano-2026-03-17",
+          "type": "text",
+        },
+        {
+          "text": ", which retires on 1 Apr 2027.",
+          "type": "text",
+        },
+      ],
+      "type": "paragraph",
+    },
+    {
+      "content": [
+        {
+          "text": "For the evidence, select View evidence in the Model migration box on the right, or the apps button under the title, then Model migration.",
+          "type": "text",
+        },
+      ],
+      "type": "paragraph",
+    },
+    {
+      "attrs": {
+        "isNumberColumnEnabled": false,
+        "layout": "default",
+      },
+      "content": [
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "content": [
+                    {
+                      "text": "Model",
+                      "type": "text",
+                    },
+                  ],
+                  "type": "paragraph",
+                },
+              ],
+              "type": "tableHeader",
+            },
+            {
+              "content": [
+                {
+                  "content": [
+                    {
+                      "marks": [
+                        {
+                          "type": "code",
+                        },
+                      ],
+                      "text": "gpt-5.4-nano-2026-03-17",
+                      "type": "text",
+                    },
+                  ],
+                  "type": "paragraph",
+                },
+              ],
+              "type": "tableCell",
+            },
+          ],
+          "type": "tableRow",
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "content": [
+                    {
+                      "text": "Status",
+                      "type": "text",
+                    },
+                  ],
+                  "type": "paragraph",
+                },
+              ],
+              "type": "tableHeader",
+            },
+            {
+              "content": [
+                {
+                  "content": [
+                    {
+                      "text": "Deprecated",
+                      "type": "text",
+                    },
+                  ],
+                  "type": "paragraph",
+                },
+              ],
+              "type": "tableCell",
+            },
+          ],
+          "type": "tableRow",
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "content": [
+                    {
+                      "text": "Retires",
+                      "type": "text",
+                    },
+                  ],
+                  "type": "paragraph",
+                },
+              ],
+              "type": "tableHeader",
+            },
+            {
+              "content": [
+                {
+                  "content": [
+                    {
+                      "text": "1 Apr 2027",
+                      "type": "text",
+                    },
+                  ],
+                  "type": "paragraph",
+                },
+              ],
+              "type": "tableCell",
+            },
+          ],
+          "type": "tableRow",
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "content": [
+                    {
+                      "text": "Successor named by OpenAI",
+                      "type": "text",
+                    },
+                  ],
+                  "type": "paragraph",
+                },
+              ],
+              "type": "tableHeader",
+            },
+            {
+              "content": [
+                {
+                  "content": [
+                    {
+                      "marks": [
+                        {
+                          "type": "code",
+                        },
+                      ],
+                      "text": "gpt-6-luna",
+                      "type": "text",
+                    },
+                  ],
+                  "type": "paragraph",
+                },
+              ],
+              "type": "tableCell",
+            },
+          ],
+          "type": "tableRow",
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "content": [
+                    {
+                      "text": "Source",
+                      "type": "text",
+                    },
+                  ],
+                  "type": "paragraph",
+                },
+              ],
+              "type": "tableHeader",
+            },
+            {
+              "content": [
+                {
+                  "content": [
+                    {
+                      "marks": [
+                        {
+                          "attrs": {
+                            "href": "https://developers.openai.com/api/docs/deprecations",
+                          },
+                          "type": "link",
+                        },
+                      ],
+                      "text": "OpenAI deprecations page",
+                      "type": "text",
+                    },
+                    {
+                      "text": ", checked 5 Nov 2026",
+                      "type": "text",
+                    },
+                  ],
+                  "type": "paragraph",
+                },
+              ],
+              "type": "tableCell",
+            },
+          ],
+          "type": "tableRow",
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "content": [
+                    {
+                      "text": "Found in",
+                      "type": "text",
+                    },
+                  ],
+                  "type": "paragraph",
+                },
+              ],
+              "type": "tableHeader",
+            },
+            {
+              "content": [
+                {
+                  "content": [
+                    {
+                      "text": "modelpin.yaml",
+                      "type": "text",
+                    },
+                  ],
+                  "type": "paragraph",
+                },
+              ],
+              "type": "tableCell",
+            },
+          ],
+          "type": "tableRow",
+        },
+      ],
+      "type": "table",
+    },
+    {
+      "content": [
+        {
+          "text": "Besides the model ID, these request changes are recorded for the switch to ",
+          "type": "text",
+        },
+        {
+          "marks": [
+            {
+              "type": "code",
+            },
+          ],
+          "text": "gpt-6-luna",
+          "type": "text",
+        },
+        {
+          "text": ", from ",
+          "type": "text",
+        },
+        {
+          "marks": [
+            {
+              "attrs": {
+                "href": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+              },
+              "type": "link",
+            },
+          ],
+          "text": "OpenAI's gpt-6-luna model page",
+          "type": "text",
+        },
+        {
+          "text": ", read 29 Nov 2026. Each HTTP 400 below was also seen on a test request that day. Modelpin didn't check which of these your code sends:",
+          "type": "text",
+        },
+      ],
+      "type": "paragraph",
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "Chat Completions returns HTTP 400 when a request to this model sends ",
+                  "type": "text",
+                },
+                {
+                  "marks": [
+                    {
+                      "type": "code",
+                    },
+                  ],
+                  "text": "max_tokens",
+                  "type": "text",
+                },
+                {
+                  "text": ": send ",
+                  "type": "text",
+                },
+                {
+                  "marks": [
+                    {
+                      "type": "code",
+                    },
+                  ],
+                  "text": "max_completion_tokens",
+                  "type": "text",
+                },
+                {
+                  "text": " instead.",
+                  "type": "text",
+                },
+              ],
+              "type": "paragraph",
+            },
+          ],
+          "type": "listItem",
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "A ",
+                  "type": "text",
+                },
+                {
+                  "marks": [
+                    {
+                      "type": "code",
+                    },
+                  ],
+                  "text": "temperature",
+                  "type": "text",
+                },
+                {
+                  "text": " other than 1 returns HTTP 400 at the default reasoning effort. To keep sending ",
+                  "type": "text",
+                },
+                {
+                  "marks": [
+                    {
+                      "type": "code",
+                    },
+                  ],
+                  "text": "temperature",
+                  "type": "text",
+                },
+                {
+                  "text": ", set ",
+                  "type": "text",
+                },
+                {
+                  "marks": [
+                    {
+                      "type": "code",
+                    },
+                  ],
+                  "text": "reasoning_effort: "none"",
+                  "type": "text",
+                },
+                {
+                  "text": ", and test the replacement with that setting: a check at another effort doesn't measure it.",
+                  "type": "text",
+                },
+              ],
+              "type": "paragraph",
+            },
+          ],
+          "type": "listItem",
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "Function calling (tool calling) in Chat Completions works only with ",
+                  "type": "text",
+                },
+                {
+                  "marks": [
+                    {
+                      "type": "code",
+                    },
+                  ],
+                  "text": "reasoning_effort: "none"",
+                  "type": "text",
+                },
+                {
+                  "text": "; OpenAI's page says to use the Responses API for tools.",
+                  "type": "text",
+                },
+              ],
+              "type": "paragraph",
+            },
+          ],
+          "type": "listItem",
+        },
+      ],
+      "type": "bulletList",
+    },
+    {
+      "content": [
+        {
+          "text": "To test a replacement, open a pull request that changes the model. To run the check on your own machine instead:",
+          "type": "text",
+        },
+      ],
+      "type": "paragraph",
+    },
+    {
+      "content": [
+        {
+          "text": "modelpin check --from gpt-5.4-nano-2026-03-17 --to gpt-6-luna",
+          "type": "text",
+        },
+      ],
+      "type": "codeBlock",
+    },
+    {
+      "content": [
+        {
+          "text": "Modelpin for Jira adds a comment here after each check.",
+          "type": "text",
+        },
+      ],
+      "type": "paragraph",
+    },
+  ],
+  "type": "doc",
+  "version": 1,
+}
+`;

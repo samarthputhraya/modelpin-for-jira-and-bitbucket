@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modelpin-relay"
+version = "0.2.1"
+description = "Sends Modelpin check and watch results from CI to Jira and Bitbucket"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+# No runtime dependency on modelpin (BUILD_BRIEF 8): the pipelines pin both side by side.
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+dev = ["modelpin==0.5.3", "pytest", "jsonschema", "ruff", "mypy", "types-PyYAML"]
+
+[project.scripts]
+modelpin-relay = "modelpin_relay.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+modelpin_relay = ["py.typed"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,5 @@
+provider=openai from=demo-model-v1 to=demo-model-v2 runs=5 match=strict | 4 scenario(s) from scenarios -> 20 replays, 
+>=20 paid calls
+a scenario flagged as a regression is replayed again before it can fail the build: +5 replays per flagged scenario 
+(--no-confirm to skip)
+error: OPENAI_API_KEY is not set. Modelpin uses YOUR own API key (cost + provider ToS) — export it and retry.

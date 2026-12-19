@@ -1,0 +1,61 @@
+{
+  "schema": "modelpin.atlassian/v1",
+  "event_id": "6eb8f652-d59b-4520-92f8-5e63ab48233e",
+  "kind": "watch",
+  "sent_at": "2026-11-09T13:26:30Z",
+  "relay_version": "0.1.0",
+  "modelpin_version": "0.5.3",
+  "sample": true,
+  "source": {
+    "ci": "local",
+    "repo_key": "bitbucket:modelpin-demo/support-bot",
+    "repo_url": null,
+    "commit": "cbdda7e94a0e2843bc4f4c493c2f62ff0ed6e0cc",
+    "branch": "main",
+    "pr_id": null,
+    "pr_url": null,
+    "build_url": null,
+    "build_number": null,
+    "jira_keys": [],
+    "code_refs": [],
+    "history_keys": []
+  },
+  "check": null,
+  "watch": {
+    "registry_newest_fetched_at": "2026-11-05",
+    "exit_code": 1,
+    "models": [
+      {
+        "id": "gpt-5.1-2025-11-13",
+        "known": true,
+        "status": "deprecated",
+        "effective_status": "deprecated",
+        "deprecated_at": "2026-10-01",
+        "retired_at": "2027-04-01",
+        "days_remaining": 143,
+        "affected": true,
+        "replacement_id": "gpt-6-sol",
+        "replacement_provider": "openai",
+        "source_url": "https://developers.openai.com/api/docs/deprecations",
+        "fetched_at": "2026-11-05",
+        "has_baseline": true,
+        "check_command": "modelpin check --from gpt-5.1-2025-11-13 --to gpt-6-sol",
+        "sources": [
+          "config",
+          "scan",
+          "baseline"
+        ],
+        "role": "app",
+        "notes": "Section '2026-10-01: GPT-5.3-Codex, GPT-5.1, GPT-5.4-Nano': 'The following models are deprecated and will be removed from the API on April 1, 2027, with six months’ notice.' Row: gpt-5.1 -> gpt-6-sol. The page names the alias; this snapshot is that alias's default per its model page fetched 2026-09-18.",
+        "code_refs": [
+          "app/model.txt"
+        ],
+        "history_keys": [
+          "SUP-2",
+          "SUP-3"
+        ]
+      }
+    ]
+  },
+  "truncated": []
+}

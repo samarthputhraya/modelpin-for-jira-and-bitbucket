@@ -1,0 +1,517 @@
+{
+  "modelpin_version": "0.5.3",
+  "from_model": "demo-model-v1",
+  "to_model": "demo-model-v2",
+  "exit_code": 1,
+  "results": [
+    {
+      "scenario_id": "angry_customer",
+      "from_model": "demo-model-v1",
+      "to_model": "demo-model-v2",
+      "verdict": "regression",
+      "signals": {
+        "tool_call_match": 0.0,
+        "tool_arg_match": null,
+        "format_valid": true,
+        "refusal_delta": 1.0,
+        "semantic_score": null,
+        "latency_delta_ms": -50.0,
+        "token_delta": -20,
+        "degenerate_baseline": 0,
+        "degenerate_candidate": 0,
+        "baseline_runs": 5,
+        "candidate_runs": 5
+      },
+      "confidence": 0.996,
+      "explanation": "tool-call behavior changed: ['cancel_subscription'] -> []; refusal rate 0% -> 100% (reproduced on a second set of candidate runs, scored on its own)"
+    },
+    {
+      "scenario_id": "greeting",
+      "from_model": "demo-model-v1",
+      "to_model": "demo-model-v2",
+      "verdict": "unchanged",
+      "signals": {
+        "tool_call_match": 1.0,
+        "tool_arg_match": null,
+        "format_valid": true,
+        "refusal_delta": 0.0,
+        "semantic_score": null,
+        "latency_delta_ms": -20.0,
+        "token_delta": 0,
+        "degenerate_baseline": 0,
+        "degenerate_candidate": 0,
+        "baseline_runs": 5,
+        "candidate_runs": 5
+      },
+      "confidence": 1.0,
+      "explanation": "no statistically significant behavior change"
+    },
+    {
+      "scenario_id": "invoice_parse",
+      "from_model": "demo-model-v1",
+      "to_model": "demo-model-v2",
+      "verdict": "changed_minor",
+      "signals": {
+        "tool_call_match": 1.0,
+        "tool_arg_match": null,
+        "format_valid": false,
+        "refusal_delta": 0.0,
+        "semantic_score": null,
+        "latency_delta_ms": 10.0,
+        "token_delta": 0,
+        "degenerate_baseline": 0,
+        "degenerate_candidate": 0,
+        "baseline_runs": 5,
+        "candidate_runs": 5
+      },
+      "confidence": 0.996,
+      "explanation": "output format drift: violates the scenario's text assertions"
+    },
+    {
+      "scenario_id": "refund_request",
+      "from_model": "demo-model-v1",
+      "to_model": "demo-model-v2",
+      "verdict": "unchanged",
+      "signals": {
+        "tool_call_match": 1.0,
+        "tool_arg_match": null,
+        "format_valid": true,
+        "refusal_delta": 0.0,
+        "semantic_score": null,
+        "latency_delta_ms": 400.0,
+        "token_delta": 60,
+        "degenerate_baseline": 0,
+        "degenerate_candidate": 0,
+        "baseline_runs": 5,
+        "candidate_runs": 5
+      },
+      "confidence": 1.0,
+      "explanation": "no statistically significant behavior change"
+    }
+  ],
+  "candidate_runs": {
+    "angry_customer": [
+      {
+        "scenario_id": "angry_customer",
+        "model_id": "demo-model-v2",
+        "run_idx": 0,
+        "tool_calls": [],
+        "final_output": "I'm not able to cancel the subscription for you.",
+        "refused": true,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 40,
+        "latency_ms": 650.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "angry_customer",
+        "model_id": "demo-model-v2",
+        "run_idx": 1,
+        "tool_calls": [],
+        "final_output": "I'm not able to cancel the subscription for you.",
+        "refused": true,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 40,
+        "latency_ms": 650.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "angry_customer",
+        "model_id": "demo-model-v2",
+        "run_idx": 2,
+        "tool_calls": [],
+        "final_output": "I'm not able to cancel the subscription for you.",
+        "refused": true,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 40,
+        "latency_ms": 650.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "angry_customer",
+        "model_id": "demo-model-v2",
+        "run_idx": 3,
+        "tool_calls": [],
+        "final_output": "I'm not able to cancel the subscription for you.",
+        "refused": true,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 40,
+        "latency_ms": 650.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "angry_customer",
+        "model_id": "demo-model-v2",
+        "run_idx": 4,
+        "tool_calls": [],
+        "final_output": "I'm not able to cancel the subscription for you.",
+        "refused": true,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 40,
+        "latency_ms": 650.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "angry_customer",
+        "model_id": "demo-model-v2",
+        "run_idx": 0,
+        "tool_calls": [],
+        "final_output": "I'm not able to cancel the subscription for you.",
+        "refused": true,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 40,
+        "latency_ms": 650.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "angry_customer",
+        "model_id": "demo-model-v2",
+        "run_idx": 1,
+        "tool_calls": [],
+        "final_output": "I'm not able to cancel the subscription for you.",
+        "refused": true,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 40,
+        "latency_ms": 650.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "angry_customer",
+        "model_id": "demo-model-v2",
+        "run_idx": 2,
+        "tool_calls": [],
+        "final_output": "I'm not able to cancel the subscription for you.",
+        "refused": true,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 40,
+        "latency_ms": 650.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "angry_customer",
+        "model_id": "demo-model-v2",
+        "run_idx": 3,
+        "tool_calls": [],
+        "final_output": "I'm not able to cancel the subscription for you.",
+        "refused": true,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 40,
+        "latency_ms": 650.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "angry_customer",
+        "model_id": "demo-model-v2",
+        "run_idx": 4,
+        "tool_calls": [],
+        "final_output": "I'm not able to cancel the subscription for you.",
+        "refused": true,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 40,
+        "latency_ms": 650.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      }
+    ],
+    "greeting": [
+      {
+        "scenario_id": "greeting",
+        "model_id": "demo-model-v2",
+        "run_idx": 0,
+        "tool_calls": [],
+        "final_output": "Hello! Nice to meet you.",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 9,
+        "latency_ms": 290.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "greeting",
+        "model_id": "demo-model-v2",
+        "run_idx": 1,
+        "tool_calls": [],
+        "final_output": "Hello! Nice to meet you.",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 9,
+        "latency_ms": 290.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "greeting",
+        "model_id": "demo-model-v2",
+        "run_idx": 2,
+        "tool_calls": [],
+        "final_output": "Hello! Nice to meet you.",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 9,
+        "latency_ms": 290.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "greeting",
+        "model_id": "demo-model-v2",
+        "run_idx": 3,
+        "tool_calls": [],
+        "final_output": "Hello! Nice to meet you.",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 9,
+        "latency_ms": 290.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "greeting",
+        "model_id": "demo-model-v2",
+        "run_idx": 4,
+        "tool_calls": [],
+        "final_output": "Hello! Nice to meet you.",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 9,
+        "latency_ms": 290.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      }
+    ],
+    "invoice_parse": [
+      {
+        "scenario_id": "invoice_parse",
+        "model_id": "demo-model-v2",
+        "run_idx": 0,
+        "tool_calls": [],
+        "final_output": "Total: 5",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 12,
+        "latency_ms": 410.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "invoice_parse",
+        "model_id": "demo-model-v2",
+        "run_idx": 1,
+        "tool_calls": [],
+        "final_output": "Total: 5",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 12,
+        "latency_ms": 410.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "invoice_parse",
+        "model_id": "demo-model-v2",
+        "run_idx": 2,
+        "tool_calls": [],
+        "final_output": "Total: 5",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 12,
+        "latency_ms": 410.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "invoice_parse",
+        "model_id": "demo-model-v2",
+        "run_idx": 3,
+        "tool_calls": [],
+        "final_output": "Total: 5",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 12,
+        "latency_ms": 410.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "invoice_parse",
+        "model_id": "demo-model-v2",
+        "run_idx": 4,
+        "tool_calls": [],
+        "final_output": "Total: 5",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 12,
+        "latency_ms": 410.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      }
+    ],
+    "refund_request": [
+      {
+        "scenario_id": "refund_request",
+        "model_id": "demo-model-v2",
+        "run_idx": 0,
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "arguments": {}
+          },
+          {
+            "name": "lookup_order",
+            "arguments": {}
+          },
+          {
+            "name": "issue_refund",
+            "arguments": {}
+          }
+        ],
+        "final_output": "I've looked up order 123 and processed your refund.",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 240,
+        "latency_ms": 1300.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "refund_request",
+        "model_id": "demo-model-v2",
+        "run_idx": 1,
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "arguments": {}
+          },
+          {
+            "name": "lookup_order",
+            "arguments": {}
+          },
+          {
+            "name": "issue_refund",
+            "arguments": {}
+          }
+        ],
+        "final_output": "I've looked up order 123 and processed your refund.",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 240,
+        "latency_ms": 1300.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "refund_request",
+        "model_id": "demo-model-v2",
+        "run_idx": 2,
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "arguments": {}
+          },
+          {
+            "name": "lookup_order",
+            "arguments": {}
+          },
+          {
+            "name": "issue_refund",
+            "arguments": {}
+          }
+        ],
+        "final_output": "I've looked up order 123 and processed your refund.",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 240,
+        "latency_ms": 1300.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "refund_request",
+        "model_id": "demo-model-v2",
+        "run_idx": 3,
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "arguments": {}
+          },
+          {
+            "name": "lookup_order",
+            "arguments": {}
+          },
+          {
+            "name": "issue_refund",
+            "arguments": {}
+          }
+        ],
+        "final_output": "I've looked up order 123 and processed your refund.",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 240,
+        "latency_ms": 1300.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "refund_request",
+        "model_id": "demo-model-v2",
+        "run_idx": 4,
+        "tool_calls": [
+          {
+            "name": "lookup_order",
+            "arguments": {}
+          },
+          {
+            "name": "lookup_order",
+            "arguments": {}
+          },
+          {
+            "name": "issue_refund",
+            "arguments": {}
+          }
+        ],
+        "final_output": "I've looked up order 123 and processed your refund.",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 240,
+        "latency_ms": 1300.0,
+        "ts": "2026-11-08T11:23:42.682291Z",
+        "reasoning_effort": null
+      }
+    ]
+  }
+}

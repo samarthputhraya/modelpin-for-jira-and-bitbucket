@@ -1,0 +1,21 @@
+provider=fake from=demo-model-v1 to=demo-model-v2 runs=5 match=strict | 4 scenario(s) from scenarios -> 20 replays
+scenario `match` overrides -- superset: refund_request
+Modelpin: demo-model-v1 -> demo-model-v2  (4 scenario(s) x5 runs)
+
+REGRESSION angry_customer: tool-call behavior changed: ['cancel_subscription'] -> []; refusal rate 0% -> 100% 
+(reproduced on a second set of candidate runs, scored on its own) (confidence 1.00)
+   baseline : tools cancel_subscription; "Your subscription has been cancelled. Sorry to see you go."
+   candidate: refused; "I'm not able to cancel the subscription for you."
+MINOR invoice_parse: output format drift: violates the scenario's text assertions (confidence 1.00)
+   baseline : "Total: $5"
+   candidate: "Total: 5"
+OK? 2 scenario(s) unchanged
+
+-> Pin to demo-model-v1 until resolved.
+
+coverage: inert this run -- semantic judge (disabled on the offline `fake` provider); 2 of 4 scenario(s) called no 
+tool, so no CI-failing channel could see a content change in them (greeting, invoice_parse)
+PR-style Markdown report written to .modelpin\last-report.md
+archived for citation: .modelpin\runs\check-demo-model-v1-to-demo-model-v2-20261205T200838Z.md
+verdicts and candidate runs: .modelpin\runs\check-demo-model-v1-to-demo-model-v2-20261205T200838Z.json
+Migration report for a non-engineering reader: .modelpin\migration-report.md

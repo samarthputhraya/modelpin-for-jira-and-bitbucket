@@ -1,0 +1,46 @@
+{
+  "schema": "modelpin.atlassian/v1",
+  "event_id": "14057c1b-d105-417b-9cb6-d20845175814",
+  "kind": "check",
+  "sent_at": "2026-11-08T11:30:00Z",
+  "relay_version": "0.2.1",
+  "modelpin_version": "0.5.8",
+  "sample": false,
+  "source": {
+    "ci": "local",
+    "repo_key": "local:modelpin-fixtures",
+    "repo_url": null,
+    "commit": "1111111111111111111111111111111111111111",
+    "branch": "main",
+    "pr_id": null,
+    "pr_url": null,
+    "build_url": null,
+    "build_number": null,
+    "jira_keys": [],
+    "code_refs": [],
+    "history_keys": []
+  },
+  "check": {
+    "run_key": "51321f0f1cd4f78113fe223b57bbdf645242fe41447b660c8dc79d767b51cbf4",
+    "from_model": "demo-model-v1",
+    "to_model": "demo-model-v2",
+    "provider": "fake",
+    "judge_model": null,
+    "exit_code": 2,
+    "outcome": "error",
+    "record_found": false,
+    "not_compared": [],
+    "counts": {
+      "unchanged": 0,
+      "changed_minor": 0,
+      "regression": 0,
+      "insufficient_evidence": 0
+    },
+    "results": [],
+    "coverage_notes": [],
+    "match_overrides": {},
+    "migration_report_markdown": null
+  },
+  "watch": null,
+  "truncated": []
+}

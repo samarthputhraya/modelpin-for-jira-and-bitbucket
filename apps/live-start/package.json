@@ -1,0 +1,13 @@
+{
+  "name": "modelpin-live-start",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Modelpin live start: starts the demo repository's live check for a Jira admin (not a judged app)",
+  "dependencies": {
+    "@forge/api": "8.5.0",
+    "@forge/kvs": "2.1.2"
+  },
+  "scripts": {
+    "test": "vitest run"
+  }
+}

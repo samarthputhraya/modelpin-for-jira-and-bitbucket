@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:modelpin:atlassian:decision-query:v1",
+  "title": "Decision query to Modelpin for Jira, v1",
+  "description": "The signed request `modelpin-relay decision` sends to the same web trigger as the events, signed the same way (X-Modelpin-Signature). It asks whether a person recorded a go in Jira on this exact check (its run key), that check is still the switch's latest, and it ran on this commit. It carries no results, no prompts and no outputs. Read-only on the Jira side: no nonce is written, so a retry of the same body gets the same answer. The answer is one of the web trigger's static outputs: decision-go, decision-no-go (a no-go or a pin) or decision-none. Changing this file means bumping its version and updating the relay, the validator and the fixtures in one commit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "event_id",
+    "sent_at",
+    "relay_version",
+    "repo_key",
+    "commit",
+    "run_key",
+    "from_model",
+    "to_model"
+  ],
+  "properties": {
+    "schema": {
+      "const": "modelpin.atlassian/decision-query/v1"
+    },
+    "event_id": {
+      "description": "UUID4, fresh for each query.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "sent_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "relay_version": {
+      "type": "string",
+      "maxLength": 32,
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([.+-][0-9A-Za-z.+-]+)?$"
+    },
+    "repo_key": {
+      "type": "string",
+      "maxLength": 300,
+      "pattern": "^(bitbucket|github):[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$"
+    },
+    "commit": {
+      "description": "Full commit hash the report is on.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+    },
+    "run_key": {
+      "description": "The run key of the check the report is from (the report's external_id, the event's check.run_key).",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "from_model": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "to_model": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    }
+  }
+}

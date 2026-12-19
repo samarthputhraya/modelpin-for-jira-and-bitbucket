@@ -1,0 +1,168 @@
+// Typed example events for the schema tests. Hand-built, with placeholder text instead of model output (model
+// outputs live only in relay/tests/fixtures/ and the other folders the project's rules list).
+
+import type { CheckEvent, WatchEvent } from "../src";
+
+export function checkEvent(): CheckEvent {
+  return {
+    schema: "modelpin.atlassian/v1",
+    event_id: "9b2f6c1e-4a7d-4e3b-8f10-2c3d4e5f6a7b",
+    kind: "check",
+    sent_at: "2026-11-20T10:15:00Z",
+    relay_version: "0.1.0",
+    modelpin_version: "0.5.3",
+    sample: false,
+    source: {
+      ci: "bitbucket",
+      repo_key: "bitbucket:modelpin-demo/support-bot",
+      repo_url: "https://bitbucket.org/modelpin-demo/support-bot",
+      commit: "0123456789abcdef0123456789abcdef01234567",
+      branch: "SUP-4-switch-model",
+      pr_id: 12,
+      pr_url:
+        "https://bitbucket.org/modelpin-demo/support-bot/pull-requests/12",
+      build_url:
+        "https://bitbucket.org/modelpin-demo/support-bot/pipelines/results/42",
+      build_number: "42",
+      jira_keys: ["SUP-4"],
+      code_refs: ["app/model.txt"],
+      history_keys: ["SUP-2", "SUP-1"],
+    },
+    check: {
+      run_key: "a".repeat(64),
+      from_model: "gpt-5.4-nano-2026-03-17",
+      to_model: "gpt-6-luna",
+      provider: "openai",
+      judge_model: null,
+      exit_code: 1,
+      outcome: "regression",
+      record_found: true,
+      not_compared: [],
+      counts: {
+        unchanged: 6,
+        changed_minor: 1,
+        regression: 1,
+        insufficient_evidence: 0,
+      },
+      results: [
+        {
+          scenario_id: "refund_flow",
+          scenario_path: "scenarios/refund_flow.json",
+          verdict: "regression",
+          confidence: 0.99,
+          explanation: "placeholder explanation",
+          confirmed: true,
+          signals: {
+            tool_call_match: 0,
+            tool_arg_match: null,
+            format_valid: true,
+            refusal_delta: 0,
+            semantic_score: null,
+            latency_delta_ms: 120,
+            token_delta: 40,
+            degenerate_baseline: 0,
+            degenerate_candidate: 0,
+            baseline_runs: 5,
+            candidate_runs: 5,
+          },
+          example: {
+            baseline: {
+              tool_calls: ["lookup_order", "issue_refund"],
+              output: "placeholder",
+              refused: false,
+            },
+            candidate: {
+              tool_calls: ["lookup_order"],
+              output: null,
+              refused: false,
+            },
+          },
+        },
+      ],
+      coverage_notes: [
+        "semantic judge not configured: meaning changes were not measured",
+      ],
+      match_overrides: { refund_flow: "superset" },
+      migration_report_markdown: null,
+    },
+    watch: null,
+    truncated: [],
+  };
+}
+
+export function watchEvent(): WatchEvent {
+  return {
+    schema: "modelpin.atlassian/v1",
+    event_id: "1d2e3f40-5a6b-4c7d-9e8f-0a1b2c3d4e5f",
+    kind: "watch",
+    sent_at: "2026-11-20T10:15:00Z",
+    relay_version: "0.1.0",
+    modelpin_version: "0.5.3",
+    sample: false,
+    source: {
+      ci: "local",
+      repo_key: "local:support-bot",
+      repo_url: null,
+      commit: null,
+      branch: null,
+      pr_id: null,
+      pr_url: null,
+      build_url: null,
+      build_number: null,
+      jira_keys: [],
+      code_refs: [],
+      history_keys: [],
+    },
+    check: null,
+    watch: {
+      registry_newest_fetched_at: "2026-11-05",
+      exit_code: 1,
+      models: [
+        {
+          id: "gpt-5.4-nano-2026-03-17",
+          known: true,
+          status: "deprecated",
+          effective_status: "deprecated",
+          deprecated_at: "2026-10-01",
+          retired_at: "2027-04-01",
+          days_remaining: 143,
+          affected: true,
+          replacement_id: "gpt-6-luna",
+          replacement_provider: "openai",
+          source_url: "https://developers.openai.com/api/docs/deprecations",
+          fetched_at: "2026-11-05",
+          has_baseline: true,
+          check_command:
+            "modelpin check --from gpt-5.4-nano-2026-03-17 --to gpt-6-luna",
+          sources: ["config", "baseline"],
+          role: "app",
+          notes: "placeholder note",
+          code_refs: ["app/model.txt"],
+          history_keys: ["SUP-1"],
+        },
+        {
+          id: "my-private-model",
+          known: false,
+          status: null,
+          effective_status: null,
+          deprecated_at: null,
+          retired_at: null,
+          days_remaining: null,
+          affected: false,
+          replacement_id: null,
+          replacement_provider: null,
+          source_url: null,
+          fetched_at: null,
+          has_baseline: false,
+          check_command: null,
+          sources: ["scan"],
+          role: "app",
+          notes: null,
+          code_refs: [],
+          history_keys: [],
+        },
+      ],
+    },
+    truncated: ["history_keys"],
+  };
+}

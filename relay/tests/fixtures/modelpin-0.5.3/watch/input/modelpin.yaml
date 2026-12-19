@@ -1,0 +1,8 @@
+models:
+  - gpt-5.4-nano-2026-03-17
+  - claude-sonnet-4-5-20250929
+  - gpt-6-luna
+scenarios_dir: scenarios
+providers:
+  - openai
+runs: 5

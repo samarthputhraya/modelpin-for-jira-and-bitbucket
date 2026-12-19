@@ -1,0 +1,5 @@
+could not measure: No baseline for 'demo-model-v1' at .modelpin\baseline-demo-model-v1.json. Run `modelpin baseline` 
+first.
+PR-style Markdown report written to .modelpin\last-report.md
+archived for citation: .modelpin\runs\check-demo-model-v1-to-demo-model-v2-20261205T200858Z.md
+Migration report for a non-engineering reader: .modelpin\migration-report.md

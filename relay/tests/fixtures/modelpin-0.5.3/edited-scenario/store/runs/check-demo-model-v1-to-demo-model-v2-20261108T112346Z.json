@@ -1,0 +1,196 @@
+{
+  "modelpin_version": "0.5.3",
+  "from_model": "demo-model-v1",
+  "to_model": "demo-model-v2",
+  "exit_code": 0,
+  "results": [
+    {
+      "scenario_id": "greeting",
+      "from_model": "demo-model-v1",
+      "to_model": "demo-model-v2",
+      "verdict": "unchanged",
+      "signals": {
+        "tool_call_match": 1.0,
+        "tool_arg_match": null,
+        "format_valid": true,
+        "refusal_delta": 0.0,
+        "semantic_score": null,
+        "latency_delta_ms": -20.0,
+        "token_delta": 0,
+        "degenerate_baseline": 0,
+        "degenerate_candidate": 0,
+        "baseline_runs": 5,
+        "candidate_runs": 5
+      },
+      "confidence": 1.0,
+      "explanation": "no statistically significant behavior change"
+    },
+    {
+      "scenario_id": "invoice_parse",
+      "from_model": "demo-model-v1",
+      "to_model": "demo-model-v2",
+      "verdict": "changed_minor",
+      "signals": {
+        "tool_call_match": 1.0,
+        "tool_arg_match": null,
+        "format_valid": false,
+        "refusal_delta": 0.0,
+        "semantic_score": null,
+        "latency_delta_ms": 10.0,
+        "token_delta": 0,
+        "degenerate_baseline": 0,
+        "degenerate_candidate": 0,
+        "baseline_runs": 5,
+        "candidate_runs": 5
+      },
+      "confidence": 0.996,
+      "explanation": "output format drift: violates the scenario's text assertions"
+    }
+  ],
+  "candidate_runs": {
+    "greeting": [
+      {
+        "scenario_id": "greeting",
+        "model_id": "demo-model-v2",
+        "run_idx": 0,
+        "tool_calls": [],
+        "final_output": "Hello! Nice to meet you.",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 9,
+        "latency_ms": 290.0,
+        "ts": "2026-11-08T11:23:46.835966Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "greeting",
+        "model_id": "demo-model-v2",
+        "run_idx": 1,
+        "tool_calls": [],
+        "final_output": "Hello! Nice to meet you.",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 9,
+        "latency_ms": 290.0,
+        "ts": "2026-11-08T11:23:46.835966Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "greeting",
+        "model_id": "demo-model-v2",
+        "run_idx": 2,
+        "tool_calls": [],
+        "final_output": "Hello! Nice to meet you.",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 9,
+        "latency_ms": 290.0,
+        "ts": "2026-11-08T11:23:46.835966Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "greeting",
+        "model_id": "demo-model-v2",
+        "run_idx": 3,
+        "tool_calls": [],
+        "final_output": "Hello! Nice to meet you.",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 9,
+        "latency_ms": 290.0,
+        "ts": "2026-11-08T11:23:46.835966Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "greeting",
+        "model_id": "demo-model-v2",
+        "run_idx": 4,
+        "tool_calls": [],
+        "final_output": "Hello! Nice to meet you.",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 9,
+        "latency_ms": 290.0,
+        "ts": "2026-11-08T11:23:46.835966Z",
+        "reasoning_effort": null
+      }
+    ],
+    "invoice_parse": [
+      {
+        "scenario_id": "invoice_parse",
+        "model_id": "demo-model-v2",
+        "run_idx": 0,
+        "tool_calls": [],
+        "final_output": "Total: 5",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 12,
+        "latency_ms": 410.0,
+        "ts": "2026-11-08T11:23:46.835966Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "invoice_parse",
+        "model_id": "demo-model-v2",
+        "run_idx": 1,
+        "tool_calls": [],
+        "final_output": "Total: 5",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 12,
+        "latency_ms": 410.0,
+        "ts": "2026-11-08T11:23:46.835966Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "invoice_parse",
+        "model_id": "demo-model-v2",
+        "run_idx": 2,
+        "tool_calls": [],
+        "final_output": "Total: 5",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 12,
+        "latency_ms": 410.0,
+        "ts": "2026-11-08T11:23:46.835966Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "invoice_parse",
+        "model_id": "demo-model-v2",
+        "run_idx": 3,
+        "tool_calls": [],
+        "final_output": "Total: 5",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 12,
+        "latency_ms": 410.0,
+        "ts": "2026-11-08T11:23:46.835966Z",
+        "reasoning_effort": null
+      },
+      {
+        "scenario_id": "invoice_parse",
+        "model_id": "demo-model-v2",
+        "run_idx": 4,
+        "tool_calls": [],
+        "final_output": "Total: 5",
+        "refused": false,
+        "incomplete_reason": null,
+        "tokens_in": 0,
+        "tokens_out": 12,
+        "latency_ms": 410.0,
+        "ts": "2026-11-08T11:23:46.835966Z",
+        "reasoning_effort": null
+      }
+    ]
+  }
+}

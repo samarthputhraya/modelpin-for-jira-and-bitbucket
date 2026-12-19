@@ -1,0 +1,4 @@
+Usage: modelpin check [OPTIONS]
+Try 'modelpin check --help' for help.
+
+Error: Missing option '--to'.

@@ -1,0 +1,1 @@
+modelpin check --to demo-model-v2 --provider openai

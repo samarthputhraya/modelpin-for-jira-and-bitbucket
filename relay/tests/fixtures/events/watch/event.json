@@ -1,0 +1,100 @@
+{
+  "schema": "modelpin.atlassian/v1",
+  "event_id": "6a09f7fd-0203-4822-96fc-3a0e7fb7530f",
+  "kind": "watch",
+  "sent_at": "2026-11-08T11:30:00Z",
+  "relay_version": "0.2.1",
+  "modelpin_version": "0.5.3",
+  "sample": false,
+  "source": {
+    "ci": "local",
+    "repo_key": "local:modelpin-fixtures",
+    "repo_url": null,
+    "commit": "1111111111111111111111111111111111111111",
+    "branch": "main",
+    "pr_id": null,
+    "pr_url": null,
+    "build_url": null,
+    "build_number": null,
+    "jira_keys": [],
+    "code_refs": [],
+    "history_keys": []
+  },
+  "check": null,
+  "watch": {
+    "registry_newest_fetched_at": "2026-11-05",
+    "exit_code": 1,
+    "models": [
+      {
+        "id": "gpt-5.4-nano-2026-03-17",
+        "known": true,
+        "status": "deprecated",
+        "effective_status": "deprecated",
+        "deprecated_at": "2026-10-01",
+        "retired_at": "2027-04-01",
+        "days_remaining": 144,
+        "affected": true,
+        "replacement_id": "gpt-6-luna",
+        "replacement_provider": "openai",
+        "source_url": "https://developers.openai.com/api/docs/deprecations",
+        "fetched_at": "2026-11-05",
+        "has_baseline": false,
+        "check_command": "modelpin check --from gpt-5.4-nano-2026-03-17 --to gpt-6-luna",
+        "sources": [
+          "config"
+        ],
+        "role": "app",
+        "notes": "Section '2026-10-01: GPT-5.3-Codex, GPT-5.1, GPT-5.4-Nano': 'The following models are deprecated and will be removed from the API on April 1, 2027, with six months’ notice.' Row: gpt-5.4-nano -> gpt-6-luna. The page names the alias; this snapshot is that alias's default per its model page fetched 2026-09-18.",
+        "code_refs": [],
+        "history_keys": []
+      },
+      {
+        "id": "claude-sonnet-4-5-20250929",
+        "known": true,
+        "status": "deprecated",
+        "effective_status": "deprecated",
+        "deprecated_at": "2026-09-30",
+        "retired_at": "2026-11-30",
+        "days_remaining": 22,
+        "affected": true,
+        "replacement_id": "claude-sonnet-5-5",
+        "replacement_provider": "anthropic",
+        "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "fetched_at": "2026-11-05",
+        "has_baseline": false,
+        "check_command": "modelpin check --from claude-sonnet-4-5-20250929 --to claude-sonnet-5-5",
+        "sources": [
+          "config"
+        ],
+        "role": "app",
+        "notes": "Model status table: Deprecated, deprecated September 30, 2026, tentative retirement date November 30, 2026. Section '2026-09-30: Claude Sonnet 4.5 model': 'On September 30, 2026, Anthropic notified developers using Claude Sonnet 4.5 of its upcoming retirement on the Claude API.' Row: retirement November 30, 2026, recommended replacement claude-sonnet-5-5. Vertex AI (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/partner-models, 'Last updated 2026-11-04 UTC'): 'Anthropic's Claude Sonnet 4.5 on Google Cloud is deprecated as of September 29, 2026 and will be shut down on November 30, 2026', the same shutdown date. Until 2026-11-05 this entry was active (tentative retirement 'Not sooner than September 29, 2026', read 2026-09-17). Alias per https://platform.claude.com/docs/en/models/sonnet-4-5/overview (fetched 2026-09-18).",
+        "code_refs": [],
+        "history_keys": []
+      },
+      {
+        "id": "gpt-6-luna",
+        "known": true,
+        "status": "active",
+        "effective_status": "active",
+        "deprecated_at": null,
+        "retired_at": null,
+        "days_remaining": null,
+        "affected": false,
+        "replacement_id": null,
+        "replacement_provider": null,
+        "source_url": "https://developers.openai.com/api/docs/deprecations",
+        "fetched_at": "2026-11-05",
+        "has_baseline": false,
+        "check_command": null,
+        "sources": [
+          "config"
+        ],
+        "role": "app",
+        "notes": "Named on the deprecations page (section '2026-10-01: GPT-5.3-Codex, GPT-5.1, GPT-5.4-Nano') as a recommended replacement; its own model page was not fetched.",
+        "code_refs": [],
+        "history_keys": []
+      }
+    ]
+  },
+  "truncated": []
+}

@@ -1,0 +1,27 @@
+# Modelpin live start: the page a Jira admin's browser opens when they select "Run a live check" in Modelpin for
+# Jira (docs/HERO_PLAN.md section 7). It is not one of the two judged apps, and it is the only place outside the
+# demo repository that talks to GitHub: it opens the sealed ticket, refuses a used or expired one, and starts the
+# demo repository's live check workflow. The judged apps stay without egress.
+modules:
+  webtrigger:
+    - key: live-start
+      function: start
+      urlFormat: v2
+      response:
+        type: dynamic
+  function:
+    - key: start
+      handler: index.handler
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 1024
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/95017d7a-7a38-4d1d-af37-cfe8969fd2da
+permissions:
+  scopes:
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - api.github.com

@@ -1,0 +1,20 @@
+{
+  "description": "X-Modelpin-Signature header formats (BUILD_BRIEF 5.1). Only 't=<10 digits>,v1=<64 lowercase hex>' in that order is valid; every other case is rejected with 401 before anything is decoded. Both test suites check every case.",
+  "cases": [
+    { "name": "valid", "header": "t=1794211200,v1=a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1", "valid": true },
+    { "name": "missing", "header": null, "valid": false },
+    { "name": "empty", "header": "", "valid": false },
+    { "name": "uppercase hex", "header": "t=1794211200,v1=A0B1C2D3E4F5A6B7C8D9E0F1A2B3C4D5E6F7A8B9C0D1E2F3A4B5C6D7E8F9A0B1", "valid": false },
+    { "name": "63 hex characters", "header": "t=1794211200,v1=a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b", "valid": false },
+    { "name": "65 hex characters", "header": "t=1794211200,v1=a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c", "valid": false },
+    { "name": "non-hex character", "header": "t=1794211200,v1=g0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1", "valid": false },
+    { "name": "9-digit timestamp", "header": "t=179421120,v1=a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1", "valid": false },
+    { "name": "11-digit timestamp", "header": "t=17942112000,v1=a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1", "valid": false },
+    { "name": "timestamp with a sign", "header": "t=-794211200,v1=a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1", "valid": false },
+    { "name": "parts swapped", "header": "v1=a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1,t=1794211200", "valid": false },
+    { "name": "space after comma", "header": "t=1794211200, v1=a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1", "valid": false },
+    { "name": "extra part", "header": "t=1794211200,v1=a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1,v0=abc", "valid": false },
+    { "name": "missing v1", "header": "t=1794211200", "valid": false },
+    { "name": "trailing newline", "header": "t=1794211200,v1=a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1\n", "valid": false }
+  ]
+}

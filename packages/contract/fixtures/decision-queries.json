@@ -1,0 +1,234 @@
+{
+  "valid": [
+    {
+      "schema": "modelpin.atlassian/decision-query/v1",
+      "event_id": "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c",
+      "sent_at": "2026-12-10T13:00:00Z",
+      "relay_version": "0.2.0",
+      "repo_key": "bitbucket:modelpin-demo/support-bot",
+      "commit": "7fd1a60e3b2c4d5e6f708192a3b4c5d6e7f80912",
+      "run_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "from_model": "claude-sonnet-4-5-20250929",
+      "to_model": "claude-sonnet-5-5"
+    },
+    {
+      "schema": "modelpin.atlassian/decision-query/v1",
+      "event_id": "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c",
+      "sent_at": "2026-12-10T13:00:00Z",
+      "relay_version": "0.2.0",
+      "repo_key": "github:acme/bot",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "run_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "from_model": "claude-sonnet-4-5-20250929",
+      "to_model": "claude-sonnet-5-5"
+    },
+    {
+      "schema": "modelpin.atlassian/decision-query/v1",
+      "event_id": "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c",
+      "sent_at": "2026-12-10T13:00:00Z",
+      "relay_version": "0.2.0",
+      "repo_key": "bitbucket:modelpin-demo/support-bot",
+      "commit": "7fd1a60e3b2c4d5e6f708192a3b4c5d6e7f80912",
+      "run_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "from_model": "claude-sonnet-4-5-20250929",
+      "to_model": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+    }
+  ],
+  "invalid": [
+    {
+      "why": "an extra field",
+      "query": {
+        "schema": "modelpin.atlassian/decision-query/v1",
+        "event_id": "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c",
+        "sent_at": "2026-12-10T13:00:00Z",
+        "relay_version": "0.2.0",
+        "repo_key": "bitbucket:modelpin-demo/support-bot",
+        "commit": "7fd1a60e3b2c4d5e6f708192a3b4c5d6e7f80912",
+        "run_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "from_model": "claude-sonnet-4-5-20250929",
+        "to_model": "claude-sonnet-5-5",
+        "extra": "x"
+      }
+    },
+    {
+      "why": "no commit",
+      "query": {
+        "schema": "modelpin.atlassian/decision-query/v1",
+        "event_id": "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c",
+        "sent_at": "2026-12-10T13:00:00Z",
+        "relay_version": "0.2.0",
+        "repo_key": "bitbucket:modelpin-demo/support-bot",
+        "from_model": "claude-sonnet-4-5-20250929",
+        "to_model": "claude-sonnet-5-5",
+        "run_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "why": "a short commit",
+      "query": {
+        "schema": "modelpin.atlassian/decision-query/v1",
+        "event_id": "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c",
+        "sent_at": "2026-12-10T13:00:00Z",
+        "relay_version": "0.2.0",
+        "repo_key": "bitbucket:modelpin-demo/support-bot",
+        "commit": "7fd1a60",
+        "run_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "from_model": "claude-sonnet-4-5-20250929",
+        "to_model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "why": "an upper-case commit",
+      "query": {
+        "schema": "modelpin.atlassian/decision-query/v1",
+        "event_id": "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c",
+        "sent_at": "2026-12-10T13:00:00Z",
+        "relay_version": "0.2.0",
+        "repo_key": "bitbucket:modelpin-demo/support-bot",
+        "commit": "7FD1A60E3B2C4D5E6F708192A3B4C5D6E7F80912",
+        "run_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "from_model": "claude-sonnet-4-5-20250929",
+        "to_model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "why": "a local repository",
+      "query": {
+        "schema": "modelpin.atlassian/decision-query/v1",
+        "event_id": "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c",
+        "sent_at": "2026-12-10T13:00:00Z",
+        "relay_version": "0.2.0",
+        "repo_key": "local:bot",
+        "commit": "7fd1a60e3b2c4d5e6f708192a3b4c5d6e7f80912",
+        "run_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "from_model": "claude-sonnet-4-5-20250929",
+        "to_model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "why": "an empty model",
+      "query": {
+        "schema": "modelpin.atlassian/decision-query/v1",
+        "event_id": "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c",
+        "sent_at": "2026-12-10T13:00:00Z",
+        "relay_version": "0.2.0",
+        "repo_key": "bitbucket:modelpin-demo/support-bot",
+        "commit": "7fd1a60e3b2c4d5e6f708192a3b4c5d6e7f80912",
+        "run_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "from_model": "",
+        "to_model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "why": "a 201-character model id",
+      "query": {
+        "schema": "modelpin.atlassian/decision-query/v1",
+        "event_id": "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c",
+        "sent_at": "2026-12-10T13:00:00Z",
+        "relay_version": "0.2.0",
+        "repo_key": "bitbucket:modelpin-demo/support-bot",
+        "commit": "7fd1a60e3b2c4d5e6f708192a3b4c5d6e7f80912",
+        "run_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "from_model": "claude-sonnet-4-5-20250929",
+        "to_model": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+      }
+    },
+    {
+      "why": "the event schema",
+      "query": {
+        "schema": "modelpin.atlassian/v1",
+        "event_id": "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c",
+        "sent_at": "2026-12-10T13:00:00Z",
+        "relay_version": "0.2.0",
+        "repo_key": "bitbucket:modelpin-demo/support-bot",
+        "commit": "7fd1a60e3b2c4d5e6f708192a3b4c5d6e7f80912",
+        "run_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "from_model": "claude-sonnet-4-5-20250929",
+        "to_model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "why": "a version 4 UUID with a bad variant",
+      "query": {
+        "schema": "modelpin.atlassian/decision-query/v1",
+        "event_id": "3f2b8c1e-9a4d-4e7b-1c2a-1d5e6f7a8b9c",
+        "sent_at": "2026-12-10T13:00:00Z",
+        "relay_version": "0.2.0",
+        "repo_key": "bitbucket:modelpin-demo/support-bot",
+        "commit": "7fd1a60e3b2c4d5e6f708192a3b4c5d6e7f80912",
+        "run_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "from_model": "claude-sonnet-4-5-20250929",
+        "to_model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "why": "sent_at with milliseconds",
+      "query": {
+        "schema": "modelpin.atlassian/decision-query/v1",
+        "event_id": "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c",
+        "sent_at": "2026-12-10T13:00:00.000Z",
+        "relay_version": "0.2.0",
+        "repo_key": "bitbucket:modelpin-demo/support-bot",
+        "commit": "7fd1a60e3b2c4d5e6f708192a3b4c5d6e7f80912",
+        "run_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "from_model": "claude-sonnet-4-5-20250929",
+        "to_model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "why": "a number for the relay version",
+      "query": {
+        "schema": "modelpin.atlassian/decision-query/v1",
+        "event_id": "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c",
+        "sent_at": "2026-12-10T13:00:00Z",
+        "relay_version": 2,
+        "repo_key": "bitbucket:modelpin-demo/support-bot",
+        "commit": "7fd1a60e3b2c4d5e6f708192a3b4c5d6e7f80912",
+        "run_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "from_model": "claude-sonnet-4-5-20250929",
+        "to_model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "why": "null for to_model",
+      "query": {
+        "schema": "modelpin.atlassian/decision-query/v1",
+        "event_id": "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c",
+        "sent_at": "2026-12-10T13:00:00Z",
+        "relay_version": "0.2.0",
+        "repo_key": "bitbucket:modelpin-demo/support-bot",
+        "commit": "7fd1a60e3b2c4d5e6f708192a3b4c5d6e7f80912",
+        "run_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "from_model": "claude-sonnet-4-5-20250929",
+        "to_model": null
+      }
+    },
+    {
+      "why": "no run key",
+      "query": {
+        "schema": "modelpin.atlassian/decision-query/v1",
+        "event_id": "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c",
+        "sent_at": "2026-12-10T13:00:00Z",
+        "relay_version": "0.2.0",
+        "repo_key": "bitbucket:modelpin-demo/support-bot",
+        "commit": "7fd1a60e3b2c4d5e6f708192a3b4c5d6e7f80912",
+        "from_model": "claude-sonnet-4-5-20250929",
+        "to_model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "why": "a short run key",
+      "query": {
+        "schema": "modelpin.atlassian/decision-query/v1",
+        "event_id": "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c",
+        "sent_at": "2026-12-10T13:00:00Z",
+        "relay_version": "0.2.0",
+        "repo_key": "bitbucket:modelpin-demo/support-bot",
+        "commit": "7fd1a60e3b2c4d5e6f708192a3b4c5d6e7f80912",
+        "run_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "from_model": "claude-sonnet-4-5-20250929",
+        "to_model": "claude-sonnet-5-5"
+      }
+    }
+  ]
+}

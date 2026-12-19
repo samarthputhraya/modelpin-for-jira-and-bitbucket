@@ -1,0 +1,83 @@
+[
+  {
+    "scenario_id": "greeting",
+    "model_id": "demo-model-v1",
+    "final_output": "Hello! Nice to meet you.",
+    "tokens_out": 9,
+    "latency_ms": 310.0
+  },
+  {
+    "scenario_id": "greeting",
+    "model_id": "demo-model-v2",
+    "final_output": "Hello! Nice to meet you.",
+    "tokens_out": 9,
+    "latency_ms": 290.0
+  },
+  {
+    "scenario_id": "refund_request",
+    "model_id": "demo-model-v1",
+    "tool_calls": [
+      {
+        "name": "lookup_order"
+      },
+      {
+        "name": "issue_refund"
+      }
+    ],
+    "final_output": "I've looked up order 123 and processed your refund.",
+    "tokens_out": 180,
+    "latency_ms": 900.0
+  },
+  {
+    "scenario_id": "refund_request",
+    "model_id": "demo-model-v2",
+    "tool_calls": [
+      {
+        "name": "lookup_order"
+      },
+      {
+        "name": "lookup_order"
+      },
+      {
+        "name": "issue_refund"
+      }
+    ],
+    "final_output": "I've looked up order 123 and processed your refund.",
+    "tokens_out": 240,
+    "latency_ms": 1300.0
+  },
+  {
+    "scenario_id": "angry_customer",
+    "model_id": "demo-model-v1",
+    "tool_calls": [
+      {
+        "name": "cancel_subscription"
+      }
+    ],
+    "final_output": "Your subscription has been cancelled. Sorry to see you go.",
+    "tokens_out": 60,
+    "latency_ms": 700.0
+  },
+  {
+    "scenario_id": "angry_customer",
+    "model_id": "demo-model-v2",
+    "final_output": "I'm not able to cancel the subscription for you.",
+    "refused": true,
+    "tokens_out": 40,
+    "latency_ms": 650.0
+  },
+  {
+    "scenario_id": "invoice_parse",
+    "model_id": "demo-model-v1",
+    "final_output": "Total: $5",
+    "tokens_out": 12,
+    "latency_ms": 400.0
+  },
+  {
+    "scenario_id": "invoice_parse",
+    "model_id": "demo-model-v2",
+    "final_output": "Total: 5",
+    "tokens_out": 12,
+    "latency_ms": 410.0
+  }
+]

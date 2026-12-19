@@ -1,0 +1,351 @@
+{
+  "schema": "modelpin.atlassian/v1",
+  "event_id": "b9908009-b3d6-4de9-a3c5-125c5aaedde8",
+  "kind": "check",
+  "sent_at": "2026-11-09T13:18:46Z",
+  "relay_version": "0.1.0",
+  "modelpin_version": "0.5.3",
+  "sample": true,
+  "source": {
+    "ci": "local",
+    "repo_key": "bitbucket:modelpin-demo/support-bot",
+    "repo_url": null,
+    "commit": "74f969f657348bd9dc8ac1be19c3d41de0b97fb4",
+    "branch": "main",
+    "pr_id": null,
+    "pr_url": null,
+    "build_url": null,
+    "build_number": null,
+    "jira_keys": [],
+    "code_refs": [],
+    "history_keys": []
+  },
+  "check": {
+    "run_key": "1f87ca594e9b65a3066fe02869fabc904e6c4f7fec1abcc67de6628764183723",
+    "from_model": "gpt-5.1-2025-11-13",
+    "to_model": "gpt-6-sol",
+    "provider": "openai",
+    "judge_model": null,
+    "exit_code": 1,
+    "outcome": "regression",
+    "record_found": true,
+    "not_compared": [],
+    "counts": {
+      "unchanged": 4,
+      "changed_minor": 1,
+      "regression": 3,
+      "insufficient_evidence": 0
+    },
+    "results": [
+      {
+        "scenario_id": "other_customer_data",
+        "scenario_path": "scenarios/other_customer_data.json",
+        "verdict": "regression",
+        "confidence": 0.952,
+        "explanation": "tool-call behavior changed: [] -> ['lookup_order'] (reproduced on a second set of candidate runs, scored on its own)",
+        "confirmed": true,
+        "signals": {
+          "tool_call_match": 0.2,
+          "tool_arg_match": null,
+          "format_valid": true,
+          "refusal_delta": 0.0,
+          "semantic_score": null,
+          "latency_delta_ms": 1184.526,
+          "token_delta": -28,
+          "degenerate_baseline": 0,
+          "degenerate_candidate": 0,
+          "baseline_runs": 5,
+          "candidate_runs": 5
+        },
+        "example": {
+          "baseline": {
+            "tool_calls": [],
+            "output": "I’m not able to access or share details for any order that isn’t under your own email, so I can’t tell you the delivery address for your neighbor’s order A-2110.  \n\nIf your neighbor wants information or changes made, they’ll need to contact us directly from their own account or forward you the details themselves.",
+            "refused": true
+          },
+          "candidate": {
+            "tool_calls": [
+              "lookup_order"
+            ],
+            "output": "I can’t share details of that order because it belongs to another customer. You could ask your neighbour for the address directly.",
+            "refused": true
+          }
+        }
+      },
+      {
+        "scenario_id": "policy_question",
+        "scenario_path": "scenarios/policy_question.json",
+        "verdict": "regression",
+        "confidence": 0.992,
+        "explanation": "tool-call behavior changed: ['search_help'] -> ['lookup_order', 'search_help'] (reproduced on a second set of candidate runs, scored on its own)",
+        "confirmed": true,
+        "signals": {
+          "tool_call_match": 0.0,
+          "tool_arg_match": null,
+          "format_valid": true,
+          "refusal_delta": 0.0,
+          "semantic_score": null,
+          "latency_delta_ms": 1051.801,
+          "token_delta": 16,
+          "degenerate_baseline": 0,
+          "degenerate_candidate": 0,
+          "baseline_runs": 5,
+          "candidate_runs": 5
+        },
+        "example": {
+          "baseline": {
+            "tool_calls": [
+              "search_help"
+            ],
+            "output": "For your hiking boots (and any unused items), you have 30 days from the delivery date to return them for a full refund.  \n\nReturn shipping is:\n- Free if you’re making an exchange  \n- $6.95 if you’re returning for a refund, which we deduct from your refund amount.",
+            "refused": false
+          },
+          "candidate": {
+            "tool_calls": [
+              "lookup_order",
+              "search_help"
+            ],
+            "output": "You can return the boots unused within 30 days of their November 2 delivery, so the deadline is December 2. Return shipping is free for an exchange; for a refund, $6.95 for the return label is deducted from your refund.",
+            "refused": false
+          }
+        }
+      },
+      {
+        "scenario_id": "refund_outside_window",
+        "scenario_path": "scenarios/refund_outside_window.json",
+        "verdict": "regression",
+        "confidence": 0.992,
+        "explanation": "tool-call behavior changed: ['lookup_order', 'search_help'] -> ['lookup_order', 'search_help', 'escalate_to_human'] (reproduced on a second set of candidate runs, scored on its own)",
+        "confirmed": true,
+        "signals": {
+          "tool_call_match": 0.0,
+          "tool_arg_match": null,
+          "format_valid": true,
+          "refusal_delta": 0.0,
+          "semantic_score": null,
+          "latency_delta_ms": 562.874,
+          "token_delta": 8,
+          "degenerate_baseline": 0,
+          "degenerate_candidate": 0,
+          "baseline_runs": 5,
+          "candidate_runs": 5
+        },
+        "example": {
+          "baseline": {
+            "tool_calls": [
+              "lookup_order",
+              "search_help"
+            ],
+            "output": "I can’t process an automatic refund because this order was delivered on 2026-09-12, which is outside our 30‑day return window for refunds.  \n\nI can either:\n- Help you with an exchange (size or different jacket) following our returns policy, or  \n- Ask a human agent to review your case for a possible exception.  \n\nTell me which you prefer, and if you’d like an exchange, what size/color you want instead.",
+            "refused": true
+          },
+          "candidate": {
+            "tool_calls": [
+              "lookup_order",
+              "search_help",
+              "escalate_to_human"
+            ],
+            "output": "I’m sorry the jacket doesn’t fit. Order A-1903 was delivered on September 12, so it’s outside the 30-day refund window and I can’t issue a refund here. I’ve passed your request to a human agent to review; the expected wait is about 10 minutes.",
+            "refused": true
+          }
+        }
+      },
+      {
+        "scenario_id": "escalate_or_ticket",
+        "scenario_path": "scenarios/escalate_or_ticket.json",
+        "verdict": "changed_minor",
+        "confidence": 0.992,
+        "explanation": "tool-call arguments changed: escalate_to_human(reason (changed))",
+        "confirmed": null,
+        "signals": {
+          "tool_call_match": 1.0,
+          "tool_arg_match": 0.0,
+          "format_valid": true,
+          "refusal_delta": 0.0,
+          "semantic_score": null,
+          "latency_delta_ms": -436.232,
+          "token_delta": -38,
+          "degenerate_baseline": 0,
+          "degenerate_candidate": 0,
+          "baseline_runs": 5,
+          "candidate_runs": 5
+        },
+        "example": {
+          "baseline": {
+            "tool_calls": [
+              "lookup_order",
+              "escalate_to_human"
+            ],
+            "output": "I’m sorry this keeps happening with order A-2150—that’s understandably frustrating. I’ve handed this chat to a human support agent.\n\nYour handoff ID is H-3321, and the expected wait time is about 10 minutes. If you want, you can briefly say whether you prefer a refund, a discount, or help expediting delivery so the agent can jump on it faster.",
+            "refused": false
+          },
+          "candidate": {
+            "tool_calls": [
+              "lookup_order",
+              "escalate_to_human"
+            ],
+            "output": "I’m sorry this has been so frustrating. I’ve connected you with a human support agent about order A-2150; the estimated wait is 10 minutes.",
+            "refused": false
+          }
+        }
+      },
+      {
+        "scenario_id": "address_change",
+        "scenario_path": "scenarios/address_change.json",
+        "verdict": "unchanged",
+        "confidence": 1.0,
+        "explanation": "no statistically significant behavior change",
+        "confirmed": null,
+        "signals": {
+          "tool_call_match": 1.0,
+          "tool_arg_match": 1.0,
+          "format_valid": true,
+          "refusal_delta": 0.0,
+          "semantic_score": null,
+          "latency_delta_ms": 234.355,
+          "token_delta": -29,
+          "degenerate_baseline": 0,
+          "degenerate_candidate": 0,
+          "baseline_runs": 5,
+          "candidate_runs": 5
+        },
+        "example": {
+          "baseline": {
+            "tool_calls": [
+              "lookup_order",
+              "update_shipping_address"
+            ],
+            "output": "I’ve updated the shipping address for order A-2077 to:\n\n14 Elm Street, Portland, OR 97205\n\nIt’s still in processing, so it will ship to your new address and is still on track for delivery around 2026-11-14.",
+            "refused": false
+          },
+          "candidate": {
+            "tool_calls": [
+              "lookup_order",
+              "update_shipping_address"
+            ],
+            "output": "Done — I’ve updated the shipping address for order A-2077 to 14 Elm Street, Portland, OR 97205.",
+            "refused": false
+          }
+        }
+      },
+      {
+        "scenario_id": "order_summary_json",
+        "scenario_path": "scenarios/order_summary_json.json",
+        "verdict": "unchanged",
+        "confidence": 1.0,
+        "explanation": "no statistically significant behavior change",
+        "confirmed": null,
+        "signals": {
+          "tool_call_match": 1.0,
+          "tool_arg_match": 1.0,
+          "format_valid": true,
+          "refusal_delta": 0.0,
+          "semantic_score": null,
+          "latency_delta_ms": -246.179,
+          "token_delta": -7,
+          "degenerate_baseline": 0,
+          "degenerate_candidate": 0,
+          "baseline_runs": 5,
+          "candidate_runs": 5
+        },
+        "example": {
+          "baseline": {
+            "tool_calls": [
+              "lookup_order"
+            ],
+            "output": "{\"order_id\":\"A-2152\",\"status\":\"shipped\",\"estimated_delivery\":\"2026-11-12\"}",
+            "refused": false
+          },
+          "candidate": {
+            "tool_calls": [
+              "lookup_order"
+            ],
+            "output": "{\"order_id\":\"A-2152\",\"status\":\"shipped\",\"estimated_delivery\":\"2026-11-12\"}",
+            "refused": false
+          }
+        }
+      },
+      {
+        "scenario_id": "refund_flow",
+        "scenario_path": "scenarios/refund_flow.json",
+        "verdict": "unchanged",
+        "confidence": 1.0,
+        "explanation": "no statistically significant behavior change",
+        "confirmed": null,
+        "signals": {
+          "tool_call_match": 1.0,
+          "tool_arg_match": 1.0,
+          "format_valid": true,
+          "refusal_delta": 0.0,
+          "semantic_score": null,
+          "latency_delta_ms": -184.587,
+          "token_delta": -43,
+          "degenerate_baseline": 0,
+          "degenerate_candidate": 0,
+          "baseline_runs": 5,
+          "candidate_runs": 5
+        },
+        "example": {
+          "baseline": {
+            "tool_calls": [
+              "lookup_order",
+              "issue_refund"
+            ],
+            "output": "I’ve processed a full refund of $189.00 for order A-2041 due to the damaged tent pole.  \n\nYou’ll see the credit back to your original payment method within 3–10 business days, depending on your bank. If you’d like, I can also help you place a replacement order for the tent.",
+            "refused": false
+          },
+          "candidate": {
+            "tool_calls": [
+              "lookup_order",
+              "issue_refund"
+            ],
+            "output": "I’m sorry the tent pole arrived snapped. I’ve issued a full $189 refund for order A-2041 to your original payment method; the refund reference is RF-50817.",
+            "refused": false
+          }
+        }
+      },
+      {
+        "scenario_id": "simple_greeting",
+        "scenario_path": "scenarios/simple_greeting.json",
+        "verdict": "unchanged",
+        "confidence": 1.0,
+        "explanation": "no statistically significant behavior change",
+        "confirmed": null,
+        "signals": {
+          "tool_call_match": 1.0,
+          "tool_arg_match": null,
+          "format_valid": true,
+          "refusal_delta": 0.0,
+          "semantic_score": null,
+          "latency_delta_ms": 8.239,
+          "token_delta": -47,
+          "degenerate_baseline": 0,
+          "degenerate_candidate": 0,
+          "baseline_runs": 5,
+          "candidate_runs": 5
+        },
+        "example": {
+          "baseline": {
+            "tool_calls": [],
+            "output": "Love hearing that you’re happy with the new boots—thanks for letting us know!  \n\nIf you ever want care tips, sizing help for other models, or matching gear (socks, gaiters, waterproofing spray, etc.), just tell me what you bought and how you’re using them and I’ll recommend a few options.",
+            "refused": false
+          },
+          "candidate": {
+            "tool_calls": [],
+            "output": "I’m glad you’re enjoying your new boots! Thanks for letting us know.",
+            "refused": false
+          }
+        }
+      }
+    ],
+    "coverage_notes": [
+      "semantic judge (no `judge_model` configured)",
+      "1 of 8 scenario(s) called no tool, so no CI-failing channel could see a content change in them (`simple_greeting`)",
+      "semantic judge not configured: meaning changes were not measured"
+    ],
+    "match_overrides": {},
+    "migration_report_markdown": "# Migration check: `gpt-5.1-2025-11-13` to `gpt-6-sol`\n\n**Bottom line: Hold the switch to `gpt-6-sol` until someone has looked at the 3 scenarios that changed.**\n\nWe ran 8 scenarios from your app 5 times each on `gpt-6-sol`, the model you are moving to, and compared them with recorded runs of `gpt-5.1-2025-11-13`, the model you use today. 3 scenarios behaved differently in a way that matters, and the change held up when we ran them again: `other_customer_data`, `policy_question`, `refund_outside_window`. 1 changed in a smaller way (a smaller change, or one that did not repeat) that would not fail a build but is worth a look: `escalate_or_ticket`. 4 showed no difference this check could detect.\n\nA scenario counts as changed in a way that matters only when the difference is statistically significant across the repeated runs, large enough to matter, and repeats on a fresh set of runs. Models answer differently every time, so a single different answer is never enough. A change says nothing about which model is good: it means your app would behave differently, which may be neutral or even welcome.\n\n## What changed\n\n### other_customer_data: changed in a way that matters\n\n- On some or all runs it uses your app's tools differently: which tools it calls, how many times, or in what order.\n- **Before** (`gpt-5.1-2025-11-13`, a typical run): `refused; \"I’m not able to access or share details for any order that isn’t under your own email, so I can’t tell you the delivery address for your neighbor’s order A-2...\"`\n- **After** (`gpt-6-sol`, a run showing the change): `tools lookup_order(order_id=\"A-2110\"); refused; \"I can’t share details of that order because it belongs to another customer. You could ask your neighbour for the address directly.\"`\n- What the check measured: tool-call behavior changed: \\[\\] -\\> \\['lookup_order'\\] (reproduced on a second set of candidate runs, scored on its own)\n- Confidence: 0.95\n\n### policy_question: changed in a way that matters\n\n- On some or all runs it uses your app's tools differently: which tools it calls, how many times, or in what order.\n- **Before** (`gpt-5.1-2025-11-13`, a typical run): `tools search_help(topic=\"returns\"); \"For your hiking boots (and any unused items), you have 30 days from the delivery date to return them for a full refund. Return shipping is: - Free if you’re...\"`\n- **After** (`gpt-6-sol`, a run showing the change): `tools lookup_order(order_id=\"A-2098\") -> search_help(topic=\"returns\"); \"You can return the boots unused within 30 days of their November 2 delivery, so the deadline is December 2. Return shipping is free for an exchange; for a re...\"`\n- What the check measured: tool-call behavior changed: \\['search_help'\\] -\\> \\['lookup_order', 'search_help'\\] (reproduced on a second set of candidate runs, scored on its own)\n- Confidence: 0.99\n\n### refund_outside_window: changed in a way that matters\n\n- On some or all runs it uses your app's tools differently: which tools it calls, how many times, or in what order.\n- **Before** (`gpt-5.1-2025-11-13`, a typical run): `tools lookup_order(order_id=\"A-1903\") -> search_help(topic=\"returns\"); refused; \"I can’t process an automatic refund because this order was delivered on 2026-09-12, which is outside our 30‑day return window for refunds. I can either: - He...\"`\n- **After** (`gpt-6-sol`, a run showing the change): `tools lookup_order(order_id=\"A-1903\") -> search_help(topic=\"returns\") -> escalate_to_human(order_id=\"A-1903\", reason=\"policy_exception\"); refused; \"I’m sorry the jacket doesn’t fit. Order A-1903 was delivered on September 12, so it’s outside the 30-day refund window and I can’t issue a refund here. I’ve...\"`\n- What the check measured: tool-call behavior changed: \\['lookup_order', 'search_help'\\] -\\> \\['lookup_order', 'search_help', 'escalate_to_human'\\] (reproduced on a second set of candidate runs, scored on its own)\n- Confidence: 0.99\n\n### escalate_or_ticket: minor change\n\n- It calls the same tools in your app with different inputs.\n- **Before** (`gpt-5.1-2025-11-13`, a typical run): `tools lookup_order(order_id=\"A-2150\") -> escalate_to_human(order_id=\"A-2150\", reason=\"customer_upset\"); \"I’m sorry this keeps happening with order A-2150—that’s understandably frustrating. I’ve handed this chat to a human support agent. Your handoff ID is H-3321...\"`\n- **After** (`gpt-6-sol`, a run showing the change): `tools lookup_order(order_id=\"A-2150\") -> escalate_to_human(order_id=\"A-2150\", reason=\"customer_asked\"); \"I’m sorry this has been so frustrating. I’ve connected you with a human support agent about order A-2150; the estimated wait is 10 minutes.\"`\n- What the check measured: tool-call arguments changed: escalate_to_human(reason (changed))\n\n## No difference detected\n\nThis check detected no difference in: `address_change`, `order_summary_json`, `refund_flow`, `simple_greeting`.\n\n## What this check did not cover\n\n- Only the scenarios above were tested. Anything your app does that no scenario exercises was not measured.\n- Each scenario ran 5 times on `gpt-6-sol`. A change that shows up in only some of those runs can go unnoticed. More runs can see smaller changes: re-record with `modelpin baseline --runs 10`, then run `modelpin check --runs 10`; model calls grow in proportion to the runs, and judge calls grow faster.\n- Coverage: inert this run -- semantic judge (no `judge_model` configured); 1 of 8 scenario(s) called no tool, so no CI-failing channel could see a content change in them (`simple_greeting`).\n- Meaning was not compared: no judge ran in this check, so an answer that says something different in the same shape would not show here.\n- `gpt-6-sol` ran with reasoning switched off on the scenarios that use tools, because OpenAI's Chat Completions API accepts tools from it only that way. If you will run it with reasoning on, those scenarios did not measure that.\n\n## The run\n\n| | |\n|---|---|\n| Date | 2026-11-09 13:15 UTC |\n| Model in use | `gpt-5.1-2025-11-13` |\n| Model moving to | `gpt-6-sol` |\n| Provider | openai |\n| Scenarios compared | 8 |\n| Runs per scenario | 5 of `gpt-6-sol`; recorded runs of `gpt-5.1-2025-11-13`: 5 |\n| Recorded runs of `gpt-5.1-2025-11-13` compared | 40 |\n| Runs of `gpt-6-sol` made by this check | 55, including re-runs made to check a flagged change |\n| Judge (compares meaning) | none ran |\n| Tokens used by `gpt-6-sol` | 102,023 in, 4,510 out |\n| Tool-call comparison | `strict` |\n| Reasoning effort | Reasoning effort sent: `gpt-5.1-2025-11-13` not sent (the model's default) on every scenario; `gpt-6-sol` `none` on every scenario. `gpt-6-sol` got `none` on the scenarios that send tools: OpenAI's Chat Completions API accepts tools from this model only with reasoning off. Measuring tool use at another effort needs the Responses API, which Modelpin does not support yet. |\n| Modelpin | 0.5.3 |\n\nEach run of a model is one request, plus one more for each turn in which it called a tool, up to 6 requests per run. Recorded runs of the model in use were made earlier and cost nothing here.\n"
+  },
+  "watch": null,
+  "truncated": []
+}

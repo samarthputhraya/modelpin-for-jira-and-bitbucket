@@ -1,0 +1,17 @@
+{
+  "name": "modelpin-atlassian",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p packages/contract && tsc --noEmit -p apps/jira && tsc --noEmit -p apps/bitbucket && tsc --noEmit -p apps/live-start"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "5.0.5",
+    "prettier": "3.9.10",
+    "typescript": "5.9.2",
+    "vitest": "5.0.5"
+  }
+}

@@ -1,0 +1,15 @@
+provider=fake from=demo-model-v1 to=demo-model-v1 runs=5 match=strict | 4 scenario(s) from scenarios -> 20 replays
+Modelpin: demo-model-v1 -> demo-model-v1  (4 scenario(s) x5 runs)
+
+OK? 4 scenario(s) unchanged
+
+-> No behavioral regressions found in the 2 scenario(s) where a CI-failing channel could see a change in content; in 2 
+no run called a tool, so none was live (`greeting`, `invoice_parse`) and `demo-model-v1` is only partially cleared. A 
+wrong-but-confident answer in those would have passed.
+
+coverage: inert this run -- semantic judge (disabled on the offline `fake` provider); 2 of 4 scenario(s) called no 
+tool, so no CI-failing channel could see a content change in them (greeting, invoice_parse)
+PR-style Markdown report written to .modelpin\last-report.md
+archived for citation: .modelpin\runs\check-demo-model-v1-to-demo-model-v1-20261205T200828Z.md
+verdicts and candidate runs: .modelpin\runs\check-demo-model-v1-to-demo-model-v1-20261205T200828Z.json
+Migration report for a non-engineering reader: .modelpin\migration-report.md

@@ -1,0 +1,34 @@
+permissions:
+  scopes:
+    - read:pullrequest:bitbucket
+    - read:repository:bitbucket
+modules:
+  bitbucket:mergeCheck:
+    - key: modelpin-merge-check
+      function: merge-check
+      name: Modelpin model check
+      description: Fails unless Modelpin's check on the head commit passed. Blocks the merge where the check is Required
+      triggers:
+        - on-merge
+  # Feature 7 (BUILD_BRIEF 6): reads the same report as the merge check. Adds no scope.
+  bitbucket:repoPullRequestCard:
+    - key: modelpin-pr-card
+      resource: card
+      resolver:
+        function: card-resolver
+      render: native
+      title: Modelpin model check
+  function:
+    - key: merge-check
+      handler: index.mergeCheck
+    - key: card-resolver
+      handler: index.cardResolver
+resources:
+  - key: card
+    path: src/frontend/card.tsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/10ee7746-38cd-4ec3-8abe-ebaff98b79a9

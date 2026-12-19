@@ -1,0 +1,29 @@
+{
+  "description": "HMAC test vectors for X-Modelpin-Signature (BUILD_BRIEF 5.1). v1 = hex(HMAC_SHA256(key, '<timestamp>.<body>')), key = the UTF-8 bytes of the secret string as shown in the Setup tab. The secret here is a test value only. Both the TypeScript and the Python test suites must reproduce every expected_v1.",
+  "vectors": [
+    {
+      "name": "ascii",
+      "secret": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "timestamp": "1794211200",
+      "body": "{\"hello\":\"world\"}",
+      "body_utf8_bytes": 17,
+      "expected_v1": "4c4a9ee8c08c4a0311e720e9f1e7aca244c299952087c3d542454d6fe402e862"
+    },
+    {
+      "name": "event-shaped",
+      "secret": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "timestamp": "1794211200",
+      "body": "{\"schema\":\"modelpin.atlassian/v1\",\"event_id\":\"3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d\",\"kind\":\"watch\",\"sent_at\":\"2026-11-09T05:00:00Z\",\"relay_version\":\"0.1.0\",\"modelpin_version\":\"0.5.3\",\"sample\":false,\"source\":{\"ci\":\"local\",\"repo_key\":\"bitbucket:modelpin-demo/support-bot\",\"repo_url\":null,\"commit\":\"46d1029000000000000000000000000000000000\",\"branch\":\"main\",\"pr_id\":null,\"pr_url\":null,\"build_url\":null,\"build_number\":null,\"jira_keys\":[],\"code_refs\":[],\"history_keys\":[]},\"check\":null,\"watch\":{\"registry_newest_fetched_at\":\"2026-11-05\",\"exit_code\":1,\"models\":[]},\"truncated\":[]}",
+      "body_utf8_bytes": 573,
+      "expected_v1": "cf81debfbeebcd518f5330f50d273bf19826ac08353d16dbeb074762d3c0a9cc"
+    },
+    {
+      "name": "non-ascii",
+      "secret": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "timestamp": "1794211200",
+      "body": "{\"note\":\"café résumé ☕ 🚀\"}",
+      "body_utf8_bytes": 34,
+      "expected_v1": "fc01ddb1a57a33bd68fd911cec26ab6c9082448a58160791204e4a7e3fa6c7d7"
+    }
+  ]
+}

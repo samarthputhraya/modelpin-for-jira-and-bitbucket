@@ -1,0 +1,45 @@
+{
+  "modelpin": "modelpin 0.5.8",
+  "generated_at": "2026-12-05T20:09:22Z",
+  "platform": "Windows",
+  "python": "3.12.10",
+  "generator": "relay/scripts/capture_fixtures.sh",
+  "cases": {
+    "clean": {
+      "command": "modelpin check --to demo-model-v1 --fixtures traces.json",
+      "exit_code": 0
+    },
+    "edited-scenario": {
+      "command": "modelpin check --to demo-model-v2 --fixtures traces.json",
+      "exit_code": 0
+    },
+    "match-override": {
+      "command": "modelpin check --to demo-model-v2 --fixtures traces.json",
+      "exit_code": 1
+    },
+    "missing-trace": {
+      "command": "modelpin check --to demo-model-v3 --fixtures traces.json",
+      "exit_code": 3
+    },
+    "no-baseline": {
+      "command": "modelpin check --to demo-model-v2 --fixtures traces.json",
+      "exit_code": 3
+    },
+    "regression": {
+      "command": "modelpin check --to demo-model-v2 --fixtures traces.json",
+      "exit_code": 1
+    },
+    "setup-failure": {
+      "command": "modelpin check --to demo-model-v2 --provider openai",
+      "exit_code": 4
+    },
+    "usage-error": {
+      "command": "modelpin check --fixtures traces.json",
+      "exit_code": 2
+    },
+    "watch": {
+      "command": "modelpin watch --json",
+      "exit_code": 1
+    }
+  }
+}

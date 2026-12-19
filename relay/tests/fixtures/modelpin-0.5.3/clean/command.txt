@@ -1,0 +1,1 @@
+modelpin check --to demo-model-v1 --fixtures traces.json
