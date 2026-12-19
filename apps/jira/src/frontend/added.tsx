@@ -112,7 +112,7 @@ export const AddModel = ({ onAdded }: { onAdded: () => void }) => {
           Add a model your team calls
         </Heading>
         <Intro
-          lead="Type a model ID from your code: Modelpin plans its switch against your releases and, within 90 days of its retirement date, opens a work item."
+          lead="Type a model ID from your code: Modelpin plans its switch against your releases and opens a work item once its provider deprecates it, or 90 days before its retirement date."
           more="The dates come from Modelpin 0.5.8's registry, and a model that has already retired gets a work item now too. No model is called, and the ID stays on this site."
         />
       </Stack>
