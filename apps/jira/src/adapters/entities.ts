@@ -1,4 +1,4 @@
-// The `migration` and `checkrun` Custom Entities (BUILD_BRIEF 7.5, docs/DESIGN_SPEC.md 7) and the plain KVS
+// The `migration` and `checkrun` Custom Entities and the plain KVS
 // values the consumer keeps. Queries always paginate.
 
 import { kvs, Sort } from "@forge/kvs";

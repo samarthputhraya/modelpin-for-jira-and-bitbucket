@@ -235,7 +235,7 @@ async function loadAll(p: SamplePorts) {
   return result;
 }
 
-/** A real watch of the same repository and model, as SAM's own site has. */
+/** A real watch of the same repository and model, as the demo's own site has. */
 function realWatch(): WatchEvent {
   return { ...structuredClone(WATCH), sample: false, event_id: "real-watch" };
 }
@@ -601,7 +601,7 @@ describe("sample data: removing", () => {
     expect(releasesFeatureOf(world).on).toBe(false);
   });
 
-  // Code review of release A, 18 Nov 2026 (L1): a refusal here used to pass silently, against the confirmation's word.
+  // A refusal here used to pass silently, against the confirmation's word.
   it("says so when Jira won't turn Releases off again", async () => {
     const world = new FakeWorld();
     releasesFeatureOf(world).on = false;

@@ -1,4 +1,4 @@
-// Applies one stored event to Jira and app storage (BUILD_BRIEF 7.3). Delivery is at least once, so every step is
+// Applies one stored event to Jira and app storage. Delivery is at least once, so every step is
 // idempotent: work items are created behind a `creating:` marker plus an issue property, comments behind a
 // `comment:` marker plus a comment property, links are checked before they are made, and rows are upserts.
 // Never transitions a workflow, never changes a field a person set, never links a key from another space.
@@ -61,7 +61,7 @@ export interface CreateRequest {
   description: Doc;
   duedate?: string;
   labels?: string[];
-  /** The owner's account id, when the create screen has Assignee (BUILD_BRIEF 7.3). */
+  /** The owner's account id, when the create screen has Assignee. */
   assignee?: string;
   migrationId: string;
 }
@@ -128,7 +128,7 @@ export interface ApplyPorts {
 }
 
 const LINK_TYPE = "Relates";
-/** One watch event opens at most this many work items (security review F3: one signed event with 200 affected
+/** One watch event opens at most this many work items (one signed event with 200 affected
  *  models would otherwise open 200). Rows are still stored, and the next watch opens the next ones. */
 export const MAX_NEW_WORK_ITEMS_PER_EVENT = 10;
 /** One watch event reads at most this many of the pipeline's work items to fill in their dates and facts. */
@@ -137,7 +137,7 @@ const LABELS = ["modelpin", "model-migration"];
 /** A redelivered create looks for the work item from one minute before its marker. */
 const CREATE_LOOKBACK_MS = 60_000;
 /** Jira's search is eventually consistent (seconds to minutes): a create younger than this that the search can't
- *  find yet is retried later, not created again (defect review, 9 Nov 2026). */
+ *  find yet is retried later, not created again. */
 const CREATE_SETTLE_MS = 10 * 60_000;
 
 /** Thrown so the platform redelivers the event later; nothing has been written for the step that threw. */
@@ -170,7 +170,7 @@ function sha256(text: string): string {
 }
 
 /**
- * BUILD_BRIEF 7.3: a new work item is assigned to the owner the panel names (the lead of the component named after the
+ * A new work item is assigned to the owner the panel names (the lead of the component named after the
  * repository, else the space lead; an added model has no repository, so the space lead), so it shows in that person's
  * assigned work. Set only when the work item is created, so an assignee a person chose is never changed. When Jira
  * can't say who that is, the work item is created unassigned rather than not at all.
@@ -303,7 +303,7 @@ export async function ensureWorkItem(
     if (!(error instanceof JiraRefused)) throw error;
     // Refused means nothing was created: the space was archived, the work type removed, or the create screen
     // needs a field the app doesn't set. The row is still stored by the caller, the rest of the event is applied,
-    // and the next event for this migration tries again (defect review, 9 Nov 2026).
+    // and the next event for this migration tries again.
     await ports.deleteMarker(markerKey);
     await ports.note("create-refused", String(error.status));
     return row;
@@ -417,12 +417,12 @@ async function applyWatch(
     // The branch a migration was first reported from is the only one that can later resolve it.
     if (!row.watchBranch && branch) row = { ...row, watchBranch: branch };
     // A check opened this work item before any date was known: give it what a scan's work item opens with, the dated
-    // title, the due date and the facts, as far as they are still the app's (domain/fill.ts; audit 16 Nov 2026, A-3;
-    // QUALITY_REVIEW_4, C-01). Every scan looks, so one opened before this fill existed is completed too (KAN-9);
+    // title, the due date and the facts, as far as they are still the app's (domain/fill.ts). Every scan looks, so
+    // one opened before this fill existed is completed too (KAN-9);
     // a complete one costs one read. Never the sample, a repository scan or the live demo: a scan opens theirs. A
     // failure is noted for Setup's Health and the row keeps its date regardless.
-    // Each work item is read once (the `filled` marker names it), so a scan's 10 reads reach the next ones (code
-    // review of release A, 18 Nov 2026, M1); a deleted one is marked too, and isn't noted at every scan (M2).
+    // Each work item is read once (the `filled` marker names it), so a scan's 10 reads reach the next ones; a
+    // deleted one is marked too, and isn't noted at every scan.
     const filledKey = keys.filled(id);
     if (
       stored?.issueKey &&
@@ -476,11 +476,11 @@ async function applyWatch(
     }
     await ports.putMigration(id, row);
   }
-  // "deferred:cap": a scan opens at most 5, a pipeline's watch 10, and the note says which (audit 16 Nov, D3-4).
+  // "deferred:cap": a scan opens at most 5, a pipeline's watch 10, and the note says which.
   if (deferred > 0)
     await ports.note("work-items-deferred", `${deferred}:${cap}`);
   // A scan that produced no verdict, or listed no model, says nothing about what the repository still uses: it
-  // never resolves anything (defect review, 9 Nov 2026: a broken modelpin.yaml would otherwise resolve them all).
+  // never resolves anything (a broken modelpin.yaml would otherwise resolve them all).
   const exit = event.watch.exit_code;
   const conclusive =
     event.watch.models.length > 0 && (exit === 0 || exit === 1 || exit === 3);
@@ -565,14 +565,14 @@ async function applyCheck(
   const repoKey = event.source.repo_key;
   const check = event.check;
   // A pull request that changes only scenarios, a baseline or modelpin.yaml checks a model against itself. That
-  // tests no replacement, so it must never open a migration or turn one green (defect review, 9 Nov 2026).
+  // tests no replacement, so it must never open a migration or turn one green.
   if (check.from_model === check.to_model) {
     await ports.note("same-model-check");
     return "same-model";
   }
   const id = keys.migrationId(repoKey, check.from_model, event.sample);
   // A run key already stored for another migration is never taken over: a signed event for one repository could
-  // otherwise replace another repository's evidence without a trace (security review, 10 Nov 2026).
+  // otherwise replace another repository's evidence without a trace.
   const owner = await ports.getCheckrun(keys.checkrun(check.run_key));
   if (owner && owner.migrationKey !== id) {
     await ports.note("run-key-conflict");
@@ -581,8 +581,8 @@ async function applyCheck(
   const now = ports.nowMs();
   const stored = await ports.getMigration(id);
   let row = stored ?? newRow(repoKey, check.from_model, event.sample, now);
-  // Once an earlier scan gave the date, the work item opens as a scan's would: dated title, due date, the facts
-  // (QUALITY_REVIEW_4, C-01). Before that, the check's own short title and description; a later scan fills them in.
+  // Once an earlier scan gave the date, the work item opens as a scan's would: dated title, due date, the facts.
+  // Before that, the check's own short title and description; a later scan fills them in.
   const opening = (r: MigrationRow): [string, Doc] => {
     const known = knownModel(r);
     return known
@@ -612,7 +612,7 @@ async function applyCheck(
   if (newest) {
     const projectPrefix = row.projectKey ? `${row.projectKey}-` : null;
     // The live demo's keys come from the demo repository's branches and commits, not this site: none are kept, so a
-    // demo commit naming KAN-3 can never show this site's KAN-3 as switch work (defect review, 12 Nov 2026).
+    // demo commit naming KAN-3 can never show this site's KAN-3 as switch work.
     const live = isLiveRepo(event.source.repo_key);
     await ports.putValue(keys.jiraKeys(id), {
       switchKeys: live ? [] : event.source.jira_keys,
@@ -660,7 +660,7 @@ async function applyCheck(
         );
     }
     if (row.issueKey) await linkSwitchWork(ports, event, row);
-    // The outcome on the work item's first screen (audit 16 Nov 2026, M-2), for the newest check only. Not on the
+    // The outcome on the work item's first screen, for the newest check only. Not on the
     // sample, whose first line says it's sample data. Best effort: the comment and the box already carry it.
     if (row.issueKey && newest && !event.sample && ports.setOutcomeLine) {
       const note = isLiveRepo(event.source.repo_key)

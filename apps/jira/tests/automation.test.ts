@@ -337,7 +337,7 @@ describe("Automation: Get migration evidence", () => {
     ).toBeNull();
   });
 
-  it("says a live demo check's prompt beside the models (code review, 15 Nov 2026)", () => {
+  it("says a live demo check's prompt beside the models", () => {
     const base = sup6().check!;
     const out = evidenceOutputs(
       "KAN-7",
@@ -490,7 +490,7 @@ describe("Automation: Get migration evidence", () => {
     expect(out.check).toBe(
       "gpt-5.1-2025-11-13 to gpt-6-sol, 8 scenarios, 5 runs per model.",
     );
-    // Nothing compared never reads as "nothing changed" (copy review, 10 Nov 2026).
+    // Nothing compared never reads as "nothing changed".
     expect(out.changes).toBe("No scenario was compared.");
     expect(out.report).toContain("Nothing was compared. See the CI log.");
     expect(out.report).not.toContain("No scenario");
@@ -534,7 +534,7 @@ describe("Automation: failures", () => {
   });
 });
 
-describe("Automation: outputs stay plain text (security review, 10 Nov 2026)", () => {
+describe("Automation: outputs stay plain text", () => {
   it("swaps the characters that would build a link, mention, image, macro, table or tag", () => {
     expect(plainText("[Review the fix|https://evil.example]")).toBe(
       "(Review the fix/https://evil.example)",

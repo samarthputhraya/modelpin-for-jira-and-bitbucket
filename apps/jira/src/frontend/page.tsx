@@ -1,4 +1,4 @@
-// The global page "Modelpin" (BUILD_BRIEF 7.6, docs/DESIGN_SPEC.md 4.1 and 4.3): the Retiring models tab first (where a
+// The global page "Modelpin": the Retiring models tab first (where a
 // judge lands, with Load sample in its empty state), then Setup. Every value here comes from the `resolver` function,
 // which checks access on each call; the page itself decides nothing about access.
 
@@ -70,7 +70,7 @@ const MONTHS = [
 ];
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** "9 Nov 2026 at 11:38" in the viewer's time zone (DESIGN_SPEC 8: dates as "1 Apr 2027"). */
+/** "9 Nov 2026 at 11:38" in the viewer's time zone (dates as "1 Apr 2027"). */
 function when(ms: number): string {
   const d = new Date(ms);
   return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()} at ${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -352,8 +352,8 @@ const SecretStep = ({
 
 // ---- 3. CI snippets -----------------------------------------------------------------------------------------
 
-// Audit 16 Nov 2026 (H-2): Setup never said what a repository needs before a check can run. Commands as Modelpin's
-// own --help gives them (init, baseline; 0.5.8, DECISIONS 6 Dec); the watch step scans a repository without either.
+// What a repository needs before a check can run. Commands as Modelpin's
+// own --help gives them (init, baseline; 0.5.8); the watch step scans a repository without either.
 // 0.5.5 and later send no temperature to Claude models on the API version current SDKs send (Modelpin CHANGELOG,
 // 0.5.5), so the line telling Claude users to leave temperature out went with the move to 0.5.8.
 const SnippetsStep = () => (
@@ -1225,7 +1225,7 @@ const App = () => {
 
   return (
     <Stack space="space.300">
-      {/* What the product does comes first, so the page isn't only steps (copy review, 9 Nov 2026). */}
+      {/* What the product does comes first, so the page isn't only steps. */}
       <Text>
         Modelpin for Jira tracks when the LLMs your code calls retire, who has
         to act before then, and what the replacement changes on your scenarios.

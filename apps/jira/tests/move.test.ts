@@ -167,7 +167,7 @@ describe("Move the switch to the last release before retirement", () => {
     expect(p.edits).toEqual([]);
   });
 
-  // Audit 16 Nov 2026 (D3-7): a key in the live demo's commit (the shared demo repository's, never this site's) could
+  // A key in the live demo's commit (the shared demo repository's, never this site's) could
   // name this site's work item as switch work; the stored keys already left it out, the deadline and Move didn't.
   it("takes no switch work from the live demo's run, whose keys belong to the demo repository", async () => {
     const world = await storedWorld();

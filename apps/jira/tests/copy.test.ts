@@ -12,7 +12,7 @@ import {
 
 const BB = "bitbucket:modelpin-demo/support-bot";
 
-// Audit 16 Nov 2026 (A-7): a live check's stages showed "3:13:38 PM" the day after, read as today's.
+// A live check's stages showed "3:13:38 PM" the day after, read as today's.
 describe("when a stage happened", () => {
   const time = (ms: number) => `T${ms}`;
   it("gives the time alone for today, and the day before it otherwise", () => {
@@ -248,7 +248,7 @@ describe("what wasn't measured, in plain words", () => {
   });
 });
 
-describe("long identifiers wrap in a narrow table cell (Gate 2, 15 Nov 2026)", () => {
+describe("long identifiers wrap in a narrow table cell", () => {
   const ZWSP = "\u200B";
   it("adds a break chance after / . _ and inside camel case, only to a long run with no hyphen", () => {
     expect(softBreaks("Qwen2VLForConditionalGeneration.from_pretrained")).toBe(

@@ -74,7 +74,7 @@ function list(items: string[]): string {
 }
 
 /**
- * What "affected" means in Modelpin's registry (BUILD_BRIEF A.5): the vendor deprecated or retired the model, its
+ * What "affected" means in Modelpin's registry: the vendor deprecated or retired the model, its
  * deprecation date has passed, or it retires within 90 days. A deprecated model can be months from its date.
  */
 const RULE = "deprecated, retired or retiring within 90 days";

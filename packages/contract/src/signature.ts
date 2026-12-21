@@ -1,10 +1,10 @@
-// Signature helpers for the X-Modelpin-Signature header (BUILD_BRIEF 5.1). Pure: Node's crypto only, no Forge
+// Signature helpers for the X-Modelpin-Signature header. Pure: Node's crypto only, no Forge
 // packages, so App B's domain code can use them.
 //
 //   X-Modelpin-Signature: t=<unix seconds>,v1=<hex>   v1 = HMAC_SHA256(secret, "<t>.<raw body>")
 //
 // The HMAC key is the UTF-8 bytes of the secret exactly as the Setup tab shows it (64 hex characters), not the
-// decoded bytes, so the value a user pastes into CI is the key on both sides (DECISIONS, 9 Nov 2026).
+// decoded bytes, so the value a user pastes into CI is the key on both sides.
 
 import { createHmac, timingSafeEqual } from "crypto";
 
@@ -80,7 +80,7 @@ export function verifySignature(
 }
 
 /**
- * Forge web trigger headers arrive as `Record<string, string[]>` with unpredictable letter case (S1: lowercased in
+ * Forge web trigger headers arrive as `Record<string, string[]>` with unpredictable letter case (lowercased in
  * practice). Returns the first value of the named header, or null.
  */
 export function findHeader(

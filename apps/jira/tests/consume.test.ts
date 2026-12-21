@@ -122,7 +122,7 @@ describe("retry rule for Jira calls", () => {
     expect(retryDelay("create", 503, null, 1, 0)).toBeNull();
   });
 
-  // Audit 16 Nov 2026 (D1-3): a wait of up to 30 s, three times, ran past the 25 s a resolver has (Load sample).
+  // A wait of up to 30 s, three times, ran past the 25 s a resolver has (Load sample).
   it("stops after 4 attempts, and never waits past the call's budget", () => {
     expect(retryDelay("read", 429, "1", 4, 0)).toBeNull();
     expect(retryDelay("read", 429, "soon", 1, 0)).toBe(1000);

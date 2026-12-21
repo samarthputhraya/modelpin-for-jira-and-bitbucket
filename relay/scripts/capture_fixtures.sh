@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerates tests/fixtures/modelpin-<version>/ from that Modelpin, offline (BUILD_BRIEF 8.4).
+# Regenerates tests/fixtures/modelpin-<version>/ from that Modelpin, offline.
 #
 # Every case starts from a fresh `modelpin init --demo` and uses the `fake` provider, except the
 # setup failure (a real provider with no key) and watch (offline by design). Every provider key is

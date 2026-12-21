@@ -1,7 +1,7 @@
-"""The committed Modelpin fixtures still say what BUILD_BRIEF 8.4 expects of them, for every tested version.
+"""The committed Modelpin fixtures still say what the relay expects of them, for every tested version.
 
-Each set is Modelpin's own output, captured by scripts/capture_fixtures.sh. 0.5.8 differs from 0.5.3 only as
-docs/ENGINE_058_TEST.md lists ("Every difference and its cause"); a test that expects a difference names its row.
+Each set is Modelpin's own output, captured by scripts/capture_fixtures.sh. 0.5.8 differs from 0.5.3 in a few
+known ways; a test that expects a difference says which.
 """
 
 import json
@@ -11,8 +11,8 @@ from helpers import FIXTURE_ROOT, MODELPIN_VERSIONS, fixtures_dir
 
 from modelpin_relay import TESTED_MODELPIN_VERSIONS
 
-# Exit codes from BUILD_BRIEF 8.4 and Appendix A.2; match-override and watch as first observed. The same for 0.5.3
-# and 0.5.8 (ENGINE_058_TEST.md, "What was run": same 9 cases, same exit codes).
+# Expected exit codes; match-override and watch as first observed. The same for 0.5.3
+# and 0.5.8 (the same 9 cases, the same exit codes).
 EXPECTED_EXIT = {
     "regression": 1,
     "clean": 0,
@@ -39,7 +39,7 @@ def test_every_tested_version_has_a_fixture_set() -> None:
 
 
 def test_manifest_names_the_modelpin_that_wrote_the_set(version: str) -> None:
-    # ENGINE_058_TEST.md row 1: the version is the only thing that differs here.
+    # The version is the only thing that differs here.
     assert _manifest(version)["modelpin"] == f"modelpin {version}"
     assert _manifest(version)["generator"] == "relay/scripts/capture_fixtures.sh"
 
@@ -75,7 +75,7 @@ def test_compared_runs_have_a_run_record(version: str, case: str) -> None:
     records = list((fixtures_dir(version) / case / "store" / "runs").glob("check-*.json"))
     assert len(records) == 1
     record = json.loads(records[0].read_text(encoding="utf-8"))
-    assert record["modelpin_version"] == version  # ENGINE_058_TEST.md row 1
+    assert record["modelpin_version"] == version
     assert record["exit_code"] == EXPECTED_EXIT[case]
 
 

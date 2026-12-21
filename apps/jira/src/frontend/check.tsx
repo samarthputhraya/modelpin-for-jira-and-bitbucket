@@ -1,4 +1,4 @@
-// One check's evidence (docs/DESIGN_SPEC.md 3.4): the finding with its Not measured block, the counts, the scenario
+// One check's evidence: the finding with its Not measured block, the counts, the scenario
 // table and an example from each model. Shared by the panel's latest check and a check opened from Run history
 // (frontend/run.tsx). Model output stays inside code blocks; everything the app says about it is plain text.
 
@@ -77,7 +77,7 @@ export const ExampleBody = ({
         ? `One recorded run from each model. Modelpin compared ${check.runsEach} runs of each.`
         : "One recorded run from each model."}
     </Text>
-    {/* The plain words first, then Modelpin's own text, so nothing is hidden (design review, 11 Nov 2026). */}
+    {/* The plain words first, then Modelpin's own text, so nothing is hidden. */}
     <Stack space="space.050">
       <Text weight="semibold">{`Verdict: ${row.verdict}`}</Text>
       <Text>{row.whatChanged}</Text>
@@ -125,8 +125,8 @@ const ExampleModal = ({
   </Modal>
 );
 
-/** The finding, then everything the check couldn't measure, in one block right under it (quality review 2, item 6:
- *  the finding first, one "Not measured" block, no caveat further down that a reader could miss). */
+/** The finding, then everything the check couldn't measure, in one block right under it (the finding first, one
+ *  "Not measured" block, no caveat further down that a reader could miss). */
 export const Finding = ({ check }: { check: CheckView }) => {
   const showNotMeasured =
     check.notMeasured.length > 0 || check.notMeasuredEmpty !== null;
@@ -195,7 +195,7 @@ export const Scenarios = ({
         ))}
       </Inline>
       {/* Three columns, so the table fits the work item's main column on a laptop: the verdict sits under the
-          scenario, the confidence under what changed (five columns ran off the right edge at 1298 px, Gate 2). */}
+          scenario, the confidence under what changed (five columns ran off the right edge at 1298 px). */}
       <DynamicTable
         caption="Scenarios"
         head={{
@@ -225,7 +225,7 @@ export const Scenarios = ({
               content: (
                 <Stack space="space.050">
                   <Text>{row.whatChanged}</Text>
-                  {/* Only a percentage: "Not measured" is already the lozenge's "Couldn't measure" (copy review). */}
+                  {/* Only a percentage: "Not measured" is already the lozenge's "Couldn't measure". */}
                   {row.confidence.endsWith("%") && (
                     <Text size="small">{`Confidence: ${row.confidence}`}</Text>
                   )}

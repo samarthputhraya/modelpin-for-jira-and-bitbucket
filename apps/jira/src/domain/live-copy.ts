@@ -1,4 +1,4 @@
-// What the live check says about its limits (frontend/live.tsx; C3, U3 and U4). Pure and bundled with the page, so it
+// What the live check says about its limits (frontend/live.tsx). Pure and bundled with the page, so it
 // imports nothing from domain/live.ts (which uses Node's crypto); the page passes the numbers from its LiveView.
 
 import { plural } from "./copy";

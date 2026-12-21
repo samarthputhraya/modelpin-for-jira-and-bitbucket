@@ -1,7 +1,7 @@
 // Forge side of the work item panel and context box (domain/panel.ts) and the decision control (domain/decision.ts).
 // The browse check runs as the user; stored rows are read as the app only after it passes. Reads, including GET
 // /rest/api/3/mypermissions, need read:jira-work; the decision comment (POST /rest/api/3/issue/{key}/comment, as the
-// user) needs write:jira-work. Documented answers for that POST (Forge MCP, 10 Nov 2026): 201, 400, 401, 404, 413.
+// user) needs write:jira-work. Documented answers for that POST (read 10 Nov 2026): 201, 400, 401, 404, 413.
 
 import api, { route, type Route } from "@forge/api";
 import { kvs, Sort } from "@forge/kvs";
@@ -400,7 +400,7 @@ async function canEdit(issueKey: string): Promise<boolean> {
 
 /**
  * "Move SUP-4 to v2.3" (domain/move.ts), as the user: PUT /rest/api/3/issue/{key} with `update.fixVersions`, which
- * removes only the late versions and keeps any other. Documented answers (Forge MCP, 10 Nov 2026): 204; 400 when
+ * removes only the late versions and keeps any other. Documented answers (read 10 Nov 2026): 204; 400 when
  * the user can't edit a field; 404 when they can't see the work item; 409 for a conflicting update; 422 for a
  * configuration problem. The endpoint doesn't check screens.
  */

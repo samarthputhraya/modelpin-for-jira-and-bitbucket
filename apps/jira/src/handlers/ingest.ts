@@ -1,4 +1,4 @@
-// Entry point of the `modelpin-ingest` web trigger (function `ingest`, static outputs; BUILD_BRIEF 7.1, 7.2).
+// Entry point of the `modelpin-ingest` web trigger (function `ingest`, static outputs).
 // Thin: it wires Forge storage and the queue into the pure ingest logic in domain/ingest.ts. It also answers the
 // merge gate's decision query (domain/gate.ts) from storage, as one of the same static outputs.
 

@@ -1,4 +1,4 @@
-// The Retiring models tab (docs/DESIGN_SPEC.md 4.1) and the sample data controls (4.4), on the global page
+// The Retiring models tab and the sample data controls, on the global page
 // "Modelpin". Everything shown comes from the `resolver` function: rows are limited server-side to work items the
 // viewer can browse, and loading or removing the sample is checked against Administer Jira on every call.
 
@@ -509,7 +509,7 @@ const ModelCell = ({ row }: { row: RetiringRow }) => (
     <Text weight="semibold">{softBreaks(row.model)}</Text>
     <Inline space="space.050" alignBlock="center" shouldWrap>
       <Lozenge appearance={row.status.appearance}>{row.status.text}</Lozenge>
-      {/* Where a row comes from is a grey tag, so it never reads as a check's status (audit 21 Nov, E-05). */}
+      {/* Where a row comes from is a grey tag, so it never reads as a check's status. */}
       {row.sample && <Lozenge>Sample</Lozenge>}
       {row.origin === "live" && <Lozenge>Live demo</Lozenge>}
       {row.origin === "scan" && <Lozenge>Repository scan</Lozenge>}
@@ -598,7 +598,7 @@ const RepositoryCell = ({
   );
 
 // Column widths in percent, so a long model ID can't squeeze "Must ship in" to one word a line or push Owner and
-// Work item off the right edge on a laptop (seen at 1188-1298 px, Gate 2, 14 Nov 2026).
+// Work item off the right edge on a laptop (seen at 1188-1298 px).
 const Table = ({
   rows,
   onStop,
@@ -640,7 +640,7 @@ const Table = ({
 );
 
 /**
- * The empty tab's first screen for a Jira admin (3.22.0; C3, F3): three ways in, numbered, each with its button. The
+ * The empty tab's first screen for a Jira admin (since 3.22.0): three ways in, numbered, each with its button. The
  * live check's button opens the Live check section's own dialog (enabled once that section says it can start one),
  * Add gpt-4o adds the first suggestion under Add a model, and Load sample is the sample's own button.
  */
@@ -743,7 +743,7 @@ const StartHere = ({
         </Heading>
         <Text>{START_INTRO}</Text>
       </Stack>
-      {/* Three cards side by side, one primary button among them (design pass, 6 Dec 2026, C5). */}
+      {/* Three cards side by side, one primary button among them. */}
       <Inline space="space.200" alignBlock="stretch">
         {[live, track, sample].map((step, i) => (
           <Box key={step.title} xcss={startCardStyle}>
@@ -775,7 +775,7 @@ const startCardStyle = xcss({
   borderRadius: "radius.medium",
 });
 
-/** The page's tabs, in order (design pass, 10 Dec 2026). Setup's index is the page's too (page.tsx). */
+/** The page's tabs, in order. Setup's index is the page's too (page.tsx). */
 export const TAB = { retiring: 0, live: 1, all: 2, setup: 3 } as const;
 
 /** A tab panel is a flex item: without these it grows to its widest child (a snippet), and the page scrolls sideways. */
@@ -787,8 +787,8 @@ const panelStyle = xcss({
 });
 
 /**
- * The page's four tabs, one job each (design pass, 10 Dec 2026; the 10 Dec review: "the admin page is mostly
- * paragraphs", one primary action per state): Retiring models (the grid, its one primary action, Add a model and the
+ * The page's four tabs, one job each, with one primary action per state: Retiring models (the grid, its one
+ * primary action, Add a model and the
  * sample), Live check and scan, All models (the table) and Setup. Until 3.33.0 the first three were one long page.
  * One component holds the state they share, so a live check's work item, an added model or the sample shows on the
  * others at once; every panel stays mounted, so a running live check keeps polling while another tab is open.
@@ -930,7 +930,7 @@ export const RetiringTabs = ({
 
   const panels = ((): [React.ReactNode, React.ReactNode, React.ReactNode] => {
     // Only a failed first read replaces the tabs' content: a failed reload keeps what's shown, so a running live
-    // check and its polling stay mounted (audit 16 Nov 2026, D4-4), and the next reload that works clears the warning.
+    // check and its polling stay mounted, and the next reload that works clears the warning.
     if (failed && !result) {
       const problem = (
         <SectionMessage appearance="error" title="Couldn't load models">
@@ -995,12 +995,12 @@ export const RetiringTabs = ({
             </Text>
           </SectionMessage>
         )}
-        {/* Release B (C-03, layout A): with a dated model, the first screen is the grid of months, whose sentence
+        {/* With a dated model, the first screen is the grid of months, whose sentence
         replaces the summary. */}
         {view.grid ? (
           <Stack space="space.200">
             <MonthGridView grid={view.grid} />
-            {/* C3, F4: on a new space the grid shows no release; the sample, below, shows a switch planned against
+            {/* On a new space the grid shows no release; the sample, below, shows a switch planned against
             two, with Move. */}
             {isAdmin && !result.sample.loaded && view.grid.releaseHint && (
               <Inline space="space.100" alignBlock="center" shouldWrap>
@@ -1012,7 +1012,7 @@ export const RetiringTabs = ({
                 />
               </Inline>
             )}
-            {/* Release C (C-06): the dates are checked every day, and an admin can check them now. */}
+            {/* The dates are checked every day, and an admin can check them now. */}
             <DateCheck
               last={result.dateCheck}
               isAdmin={isAdmin}
@@ -1051,7 +1051,7 @@ export const RetiringTabs = ({
             check, load sample data or connect a pipeline.
           </Text>
         )}
-        {/* Release B (C-02): a model the team calls, tracked by its date with no pipeline (domain/added.ts). It
+        {/* A model the team calls, tracked by its date with no pipeline (domain/added.ts). It
         stays on this tab, under the grid it adds a row to. */}
         {isAdmin && (
           <AddModel
@@ -1110,7 +1110,7 @@ export const RetiringTabs = ({
       </Text>
     ) : (
       <Stack space="space.200">
-        {/* The table's own section: its heading comes before the controls that act on it (review, item 5). */}
+        {/* The table's own section: its heading comes before the controls that act on it. */}
         <Heading as="h2" size="small">
           Models Modelpin tracks
         </Heading>

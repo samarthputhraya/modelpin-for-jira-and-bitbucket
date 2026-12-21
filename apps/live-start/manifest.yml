@@ -1,5 +1,5 @@
 # Modelpin live start: the page a Jira admin's browser opens when they select "Run a live check" in Modelpin for
-# Jira (docs/HERO_PLAN.md section 7). It is not one of the two judged apps, and it is the only place outside the
+# Jira. It is not one of the two judged apps, and it is the only place outside the
 # demo repository that talks to GitHub: it opens the sealed ticket, refuses a used or expired one, and starts the
 # demo repository's live check workflow. The judged apps stay without egress.
 modules:

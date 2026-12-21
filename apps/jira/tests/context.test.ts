@@ -100,7 +100,7 @@ describe("context block", () => {
   });
 });
 
-describe("switch work sources (defect review, 9 Nov 2026)", () => {
+describe("switch work sources", () => {
   it("labels keys from the branch and from the commit separately", () => {
     const rows = contextRows({
       repoKey: "bitbucket:modelpin-demo/support-bot",

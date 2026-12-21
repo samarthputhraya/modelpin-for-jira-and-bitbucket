@@ -42,7 +42,7 @@ describe("release deadline", () => {
     );
   });
 
-  // Audit 16 Nov 2026 (M-8): a space that plans no releases (a new Kanban space, every judge's) got no sentence and no
+  // A space that plans no releases (a new Kanban space, every judge's) got no sentence and no
   // next action; the due date is then what the switch has to meet.
   it("ignores released and past releases, and points to the due date without any", () => {
     const due = deadline(
@@ -74,7 +74,7 @@ describe("release deadline", () => {
     expect(due.sentence).toBeNull();
   });
 
-  // C3, U7: the strip said "<model> retires" on a date that had passed.
+  // The strip said "<model> retires" on a date that had passed.
   it("labels the date retired from the retirement day on, retires before it", () => {
     const label = (retiredAt: string) =>
       deadline("SUP", MODEL, retiredAt, [], [], TODAY).strip.find(

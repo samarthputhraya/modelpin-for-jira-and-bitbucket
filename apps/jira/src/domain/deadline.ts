@@ -1,4 +1,4 @@
-// The release deadline (docs/DESIGN_SPEC.md 3.1 release sentence, 3.2 strip, 3.3 "Planned after retirement"):
+// The release deadline (the outcome's release sentence, the strip, "Planned after retirement"):
 // the last release the space plans before the model retires, and any switch work item planned after it. Pure;
 // releases and fix versions are read as the viewing user, so nothing here can show what they can't see.
 
@@ -182,7 +182,7 @@ export function deadline(
   let sentence: string | null = null;
   const lateSentences: string[] = [];
   // On the retirement day the model is gone (copy.ts, hasPassed): no "must ship by" and no "Add one so the switch can
-  // ship in time" that day (audit 16 Nov 2026, D3-5).
+  // ship in time" that day.
   if (retiredAt > today) {
     if (mustShip)
       sentence = `The switch must ship by ${mustShip.name} (${displayDate(mustShip.releaseDate)}), the last ${sample ? "sample" : projectKey} release before ${model} retires on ${retireDate}.`;
@@ -190,7 +190,7 @@ export function deadline(
       sentence = sample
         ? `No sample release is planned before ${model} retires on ${retireDate}.`
         : `No release is planned in ${projectKey} before ${model} retires on ${retireDate}. Add one so the switch can ship in time.`;
-    // A space that plans no releases at all (a new Kanban space): the due date is the deadline (audit 16 Nov, M-8).
+    // A space that plans no releases at all (a new Kanban space): the due date is the deadline.
     else if (!sample)
       sentence = `No release is planned in ${projectKey}, so the switch is due by ${retireDate}, when ${model} retires.`;
     for (const late of lateSwitches) {
@@ -268,7 +268,7 @@ export function deadline(
         ...(keys.length > 0 ? { note: `${keys.join(", ")}, the switch` } : {}),
       };
     }),
-    // From the retirement day on it reads "retired", as the sentence and the status do (C3, U7).
+    // From the retirement day on it reads "retired", as the sentence and the status do.
     {
       label: `${model} ${retiredAt <= today ? "retired" : "retires"}`,
       date: retiredAt,

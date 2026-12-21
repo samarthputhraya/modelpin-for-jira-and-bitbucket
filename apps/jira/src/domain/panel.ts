@@ -1,5 +1,4 @@
-// What the work item panel "Model migration" and the context box "Modelpin" show (docs/DESIGN_SPEC.md 3.0 to 3.8,
-// phase 1 task 12: the evidence half; the context block and the decision come in phase 2). Pure: built from the
+// What the work item panel "Model migration" and the context box "Modelpin" show. Pure: built from the
 // stored migration row, the latest run record and the checkrun rows. Model output is passed through as plain
 // text only; links come only from http(s) URLs the relay sent, never from model output.
 
@@ -242,7 +241,7 @@ export function statusOf(
       return { text: "Couldn't measure", appearance: "moved" };
     case "error":
       return { text: "No result", appearance: "default" };
-    // Not "Resolved": Jira's own Resolution field means something else, and the status is the team's (copy review).
+    // Not "Resolved": Jira's own Resolution field means something else, and the status is the team's.
     case "resolved":
       return { text: "No longer used", appearance: "success" };
     default:
@@ -274,7 +273,7 @@ export function retirementLine(
   const days = daysUntil(row.retiredAt, nowMs);
   const date = displayDate(row.retiredAt);
   let text: string;
-  // The retirement day itself reads as retired, as the status and the title do (audit 16 Nov 2026, D3-5).
+  // The retirement day itself reads as retired, as the status and the title do.
   if (days === null) text = `Retires ${date}`;
   else if (days <= 0) text = `Retired ${date}`;
   else
@@ -300,8 +299,8 @@ const ADDED_NEXT_STEP =
 
 /**
  * The status lozenge for a stored migration. A repository scan's model that is still in use says "Scan only": "Not
- * checked yet" would promise a check that can't come (Gate 2 review, 14 Nov 2026), and "tested" already means the
- * GitHub snippet's own state in Setup (copy review).
+ * checked yet" would promise a check that can't come, and "tested" already means the
+ * GitHub snippet's own state in Setup.
  */
 export function rowStatus(row: MigrationRow, regressions: number): Status {
   if (row.state === "watching" && isScanRow(row))
@@ -338,8 +337,8 @@ function watchingSentence(
     const when = `${model} ${verb} on ${displayDate(row.retiredAt)}`;
     if (scan || added) return `${when}. ${next}`;
     // The [Live demo] work item before its result: a judge can't open a pull request on the demo repository, and the
-    // check is already on its way (C3, U6). That section is a Jira admin's, and a check stopped on the way never
-    // arrives, so the line says who can look and that another can be started (review of 3.21.0).
+    // check is already on its way. That section is a Jira admin's, and a check stopped on the way never
+    // arrives, so the line says who can look and that another can be started.
     if (isLiveRepo(row.repoKey) && !row.sample)
       return hasRuns
         ? `${when}. Earlier checks are under Run history; a Jira admin can see where the latest live check has got to in the Live check section on the Modelpin page.`
@@ -364,7 +363,7 @@ const CHECK_STATES: ReadonlySet<MigrationRow["state"]> = new Set([
   "error",
 ]);
 
-/** The one-sentence summary (3.1), from stored facts only. The release sentence needs context (phase 2). */
+/** The one-sentence summary, from stored facts only. The release sentence needs context. */
 export function summarySentence(
   row: MigrationRow,
   latest: RunRecord | null,
@@ -373,7 +372,7 @@ export function summarySentence(
   release: string | null = null,
 ): string {
   // The model is gone from the watched branch, but a switch work item planned for a release still has to ship
-  // (merged isn't shipped), so the release sentence follows when there is one (SAM, 10 Nov 2026).
+  // (merged isn't shipped), so the release sentence follows when there is one.
   if (row.state === "resolved" && isAddedRow(row))
     return [
       `A Jira admin stopped tracking ${row.currentModel} in Modelpin, so Modelpin no longer plans its switch. To track it again, add it again under Add a model your team calls.`,
@@ -470,13 +469,13 @@ export function checkView(
       : source?.ci === "bitbucket"
         ? "the pipeline"
         : "the check";
-  // The headline already says every regression was confirmed; then the lines don't repeat it (copy review).
+  // The headline already says every regression was confirmed; then the lines don't repeat it.
   const keepConfirmed = !allRegressionsConfirmed(check);
   let message: CheckView["message"] = null;
   if (check.outcome === "regression" && regressions.length > 0) {
     message = {
       appearance: "error",
-      // The count is already in the lozenge and the headline (copy review, 10 Nov 2026).
+      // The count is already in the lozenge and the headline.
       title: "What regressed",
       lines: [
         ...regressions.map(
@@ -485,7 +484,7 @@ export function checkView(
         ),
         ...(advice
           ? [
-              // The live demo's pipeline isn't the viewer's to run again (C3): the advice is for their own repository.
+              // The live demo's pipeline isn't the viewer's to run again: the advice is for their own repository.
               isLiveRepo(source?.repo_key ?? "")
                 ? `On your own repository, fix the prompt or code and run ${rerun} again, or test another model, before the switch ships.`
                 : `Fix the prompt or code and run ${rerun} again, or test another model, before the switch ships.`,
@@ -528,7 +527,7 @@ export function checkView(
       ...named(r.scenario_id),
       verdict: verdictLabel(r.verdict),
       appearance: VERDICT_APPEARANCE[r.verdict] ?? "default",
-      // Said once: when the headline says each regression was confirmed, the rows don't repeat it (copy pass, 10 Nov).
+      // Said once: when the headline says each regression was confirmed, the rows don't repeat it.
       whatChanged: plainExplanation(r.explanation, { keepConfirmed }),
       raw: firstLine(r.explanation),
       // For an unchanged scenario Modelpin's number is its smallest p-value, not a confidence that nothing changed,
@@ -676,7 +675,7 @@ export function runRows(
 /** Each candidate's newest run. On the live demo a candidate is a replacement and a prompt (its run's branch), so
  *  a clean check on one prompt never stands for the replacement on another; `sources` names each run's prompt. Its
  *  sources are read for the newest runs only (RUN_HISTORY), so on the live demo (`live`) an older run, whose prompt
- *  isn't known, is left out rather than shown without one (code review, 15 Nov 2026). */
+ *  isn't known, is left out rather than shown without one. */
 export function candidates(
   checkruns: CheckrunRow[],
   viewable: ReadonlySet<string> = new Set(),
@@ -726,7 +725,7 @@ export function panelView(
       ? latest
       : null;
   const check = record?.check ?? null;
-  // A decision on the latest check leads the box's next step, as it does the grid's (second review of 3.21.0):
+  // A decision on the latest check leads the box's next step, as it does the grid's:
   // after a no-go the box said "Add one so the switch can ship in time" while the grid said to try another
   // replacement, and after the date a go had no step at all.
   // Not on a migration Modelpin has stopped tracking: its box says so, and a step would contradict it.
@@ -846,7 +845,7 @@ async function loadContext(
   // Independent reads run together: each view of a migration work item waits for the slowest one, not the sum.
   const [summaries, owner] = await Promise.all([
     Promise.all(keys.map((key) => ports.summary(key))),
-    // An added model has no repository, so no component of its name (code review of release B, 19 Nov 2026).
+    // An added model has no repository, so no component of its name.
     ports.owner(
       projectKey,
       isAddedRepo(row.repoKey) ? null : repoName(row.repoKey),
@@ -868,7 +867,7 @@ async function loadContext(
 
 /**
  * The first late switch work item of a migration, as the panel's warning shows it, for the Retiring models list:
- * the same releases, fix versions and rules, read as the user (design review, 11 Nov 2026: the list never showed
+ * the same releases, fix versions and rules, read as the user (so the list shows
  * the switch planned too late). Null when there's none, or when a read fails.
  */
 export async function lateSwitchOf(
@@ -889,8 +888,8 @@ export async function lateSwitchOf(
     : null;
   const latest = read && belongsTo(read, row) ? read : null;
   // Real switch work comes only from the latest check's work item keys: with none in this space, there's nothing
-  // to read (pre-production review, 11 Nov 2026: one burst of Jira reads per row on a busy site).
-  // The live demo's keys name the demo repository's commits, never this site's work (defect review, 12 Nov 2026).
+  // to read (one burst of Jira reads per row on a busy site).
+  // The live demo's keys name the demo repository's commits, never this site's work.
   if (
     !row.sample &&
     (isLiveRepo(row.repoKey) ||
@@ -944,7 +943,7 @@ async function loadDeadline(
         ? sampleReleases(sampleIds, await ports.releases(projectKey))
         : await ports.releases(projectKey).then((r) => r && ownReleases(r));
   if (!releases) return null;
-  // Never from the live demo's run: its keys are the shared demo repository's, never this site's (audit 16 Nov, D3-7).
+  // Never from the live demo's run: its keys are the shared demo repository's, never this site's.
   const named = row.sample
     ? (stored?.switchKeys ?? [])
     : isLiveRepo(row.repoKey)
@@ -961,7 +960,7 @@ async function loadDeadline(
     .map((item) => (row.sample ? sampleSwitchPlan(sampleIds, item) : item));
   const today = new Date(nowMs).toISOString().slice(0, 10);
   // Once the model is gone from the watched branch, the deadline matters only while switch work the latest check
-  // named still has to ship before the date: merged isn't shipped (SAM, 10 Nov 2026).
+  // named still has to ship before the date: merged isn't shipped.
   if (row.state === "resolved" && (switches.length === 0 || retiredAt < today))
     return null;
   const due = deadline(
@@ -979,7 +978,7 @@ async function loadDeadline(
 }
 
 /** The viewer's date when the page sent a plausible one (within a day of UTC's), else UTC's: days left and
- *  "Today" follow the viewer's calendar, not the server's (defect review, 9 Nov 2026). */
+ *  "Today" follow the viewer's calendar, not the server's. */
 /**
  * The viewer's UTC offset as the page sends it (Date.getTimezoneOffset: minutes behind UTC, -330 in IST), so an
  * instant shown as a day (a decision's) falls on the viewer's calendar, as the work item's box shows it. Anything
@@ -1016,8 +1015,7 @@ async function optional<T>(
 /**
  * The lozenge on the closed Model migration box (the manifest's dynamicProperties): the same status the Retiring
  * models grid gives the work item. findMigration checks the browse permission as the user before reading anything
- * stored, so a work item key from a forged call, or one the viewer can't see, gets null and Jira shows no lozenge
- * (SPIKES W1).
+ * stored, so a work item key from a forged call, or one the viewer can't see, gets null and Jira shows no lozenge.
  */
 export async function contextStatus(
   ports: LookupPorts,
@@ -1030,7 +1028,7 @@ export async function contextStatus(
 }
 
 /**
- * BUILD_BRIEF 7.6 read rule: the browse check runs as the user before anything stored is read, so a user who
+ * The read rule: the browse check runs as the user before anything stored is read, so a user who
  * can't see the work item learns nothing, not even whether it is a migration.
  */
 export async function loadPanel(
@@ -1111,7 +1109,7 @@ export interface RunView {
   /** Modelpin stopped tracking the migration after this check (its model is gone from the repository). */
   stoppedTracking: boolean;
   sample: boolean;
-  /** A [Live demo] check of the demo bot, so the dialog says so as the box and the panel do (audit 21 Nov, E-COPY-02). */
+  /** A [Live demo] check of the demo bot, so the dialog says so as the box and the panel do. */
   live: boolean;
   status: Status;
   headline: string;

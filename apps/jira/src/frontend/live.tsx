@@ -1,4 +1,4 @@
-// The live check on the Retiring models tab (docs/HERO_PLAN.md section 7), and its removal in Setup's Sample data
+// The live check on the Retiring models tab, and its removal in Setup's Sample data
 // step. A Jira admin starts it; the app makes no outside call, so the admin's browser opens the pipeline's start
 // page. The stages below come from what the web trigger has let in and what Jira has applied, each with its time.
 
@@ -244,11 +244,11 @@ const LiveProgress = ({
     (request.stage === "expired" && !!request.issueKey);
   const checked = request.stage === "checked";
   const end = checked ? (request.checkAt ?? now) : now;
-  // A result that arrived but isn't applied yet isn't a start page refusal (audit 16 Nov 2026, D5-1).
+  // A result that arrived but isn't applied yet isn't a start page refusal.
   const unapplied = request.stage === "waiting" && request.received;
   const late =
     request.stage === "waiting" && !request.received && now > request.scanDueBy;
-  // The work item opened but the check stopped coming (audit 16 Nov 2026, D3-1), or a result arrived and Jira hasn't
+  // The work item opened but the check stopped coming, or a result arrived and Jira hasn't
   // applied it: say so, and let the admin close it.
   const checkLate =
     (request.stage === "scanned" || unapplied) &&
@@ -275,7 +275,7 @@ const LiveProgress = ({
         </Text>
       )}
       {/* The start page's refusals say "cancel this live check to see a recorded one": the button has to be there
-          from the first second, as for a scan (audit 16 Nov 2026, M-20). */}
+          from the first second, as for a scan. */}
       {unapplied && !checkLate && (
         <Text size="small">
           The first result arrived, and Jira is still adding it. If it doesn't
@@ -328,8 +328,8 @@ const LiveProgress = ({
           </Stack>
         </SectionMessage>
       )}
-      {/* Once the result is in, it is all that's shown: the stages' Done rows went above the verdict (audit 21 Nov,
-      E-02). While it runs, each stage says where it has got to. */}
+      {/* Once the result is in, it is all that's shown: the stages' Done rows went above the verdict.
+      While it runs, each stage says where it has got to. */}
       {checked ? (
         <CheckResult
           result={request.result}
@@ -356,7 +356,7 @@ const LiveProgress = ({
               }
               time={request.scanAt}
             >
-              {/* A refused create never reads as an open work item (audit 16 Nov, D3-3). */}
+              {/* A refused create never reads as an open work item. */}
               {scanned &&
                 (request.issueKey ? (
                   <Inline>
@@ -526,8 +526,8 @@ const RecordedCheck = ({
 
 /**
  * Live checks that already ran, for a site that can't run one now, or a judge who asks: the prompt as first written
- * (2 regressions), then the rules as steps in order (none), so both halves show without a check of one's own (Gate 3
- * review, 15 Nov 2026). Nothing about them is added to the site.
+ * (2 regressions), then the rules as steps in order (none), so both halves show without a check of one's own.
+ * Nothing about them is added to the site.
  */
 const RecordedChecks = ({
   recorded,
@@ -576,7 +576,7 @@ const ScenarioTable = ({
           cells: [
             {
               key: "scenario",
-              // The scenario's plain name with its id (C-08), then what changed in Modelpin's words (M-4).
+              // The scenario's plain name with its id, then what changed in Modelpin's words.
               content:
                 row.changed || row.name ? (
                   <Stack space="space.025">
@@ -625,7 +625,7 @@ const Source = ({
 
 /** "N of M checks agree": this result beside the repeat checks of the same setting (domain/repeats.ts). */
 // The counts and tables stay on screen; how the repeat checks ran, and how the two prompts compare, open on request
-// (audit 21 Nov 2026, E-03: about 200 words sat under the verdict, with one line and one link shown twice).
+// (about 200 words used to sit under the verdict, with one line and one link shown twice).
 const Agreement = ({
   agreement,
   label,
@@ -715,7 +715,7 @@ export const LiveCheck = ({
   const [cancelling, setCancelling] = useState(false);
   // null until the admin chooses: the recorded checks then show by default on a site with no live check of its own.
   const [showRecorded, setShowRecorded] = useState<boolean | null>(null);
-  // The dialog's "What leaves this site", closed until asked for (audit 16 Nov 2026, M-5: about 260 words before).
+  // The dialog's "What leaves this site", closed until asked for (it was about 260 words).
   const [showLeaves, setShowLeaves] = useState(false);
   // False while the dialog reads the default space again; Start waits for it.
   const [fresh, setFresh] = useState(true);
@@ -881,7 +881,7 @@ export const LiveCheck = ({
     }
   }, [target, fresh, variant, replacement, refresh, view?.limit]);
 
-  // A failed cancel says so (audit 16 Nov 2026, D5-4): Cancel is the page's own way to the recorded checks.
+  // A failed cancel says so: Cancel is the page's own way to the recorded checks.
   const cancel = useCallback(async () => {
     setCancelling(true);
     setProblem(null);
@@ -942,12 +942,12 @@ export const LiveCheck = ({
   const left = Math.max(0, view.limit - view.usedToday);
   // The resolver seals the link again while the check waits for its scan, so it survives a reload.
   const startPage = view.openUrl ?? openUrl;
-  // No dead end (Gate 2 review, 14 Nov 2026): when this site can't show a live check of its own, because
+  // No dead end: when this site can't show a live check of its own, because
   // its checks for today are used or its latest one ended without a result, the recorded one is shown by itself.
   // Otherwise it's one click away, and hidden while a check runs so only one result is on the page.
   const own = request?.stage === "checked";
   // A check that arrived but measured nothing (the pipeline's credit ran out, say) isn't a result to stand on: the
-  // recorded checks show beside it by themselves (audit 16 Nov 2026, G-1).
+  // recorded checks show beside it by themselves.
   const ownMeasured =
     own && (request?.outcome === "regression" || request?.outcome === "clean");
   const scanRunning =
@@ -955,11 +955,11 @@ export const LiveCheck = ({
   const usedUp = left === 0;
   const autoRecorded =
     !running && !ownMeasured && (usedUp || request?.stage === "expired" || own);
-  // A first-time visitor sees a result before spending one of the day's shared checks (final review, 21 Nov 2026:
-  // "show the recorded checks by default, the live check as the extra").
+  // A first-time visitor sees a result before spending one of the day's shared checks: the recorded checks show
+  // by default, the live check is the extra.
   const recordedOpen = showRecorded ?? !request;
   // While a check waits and nothing has arrived, there's no result on the page yet, so the recorded checks stay one
-  // click away (C3, F2): a refused start would otherwise leave nothing to look at until Cancel.
+  // click away: a refused start would otherwise leave nothing to look at until Cancel.
   const nothingYet = request?.stage === "waiting" && !request.received;
   const recordedShown =
     (!running && (autoRecorded || recordedOpen)) ||
@@ -1072,7 +1072,7 @@ export const LiveCheck = ({
             }
           />
         )}
-        {/* The recorded checks have no work item, so nothing on them can be decided (C3, F2): the sample's can. */}
+        {/* The recorded checks have no work item, so nothing on them can be decided: the sample's can. */}
         {recordedShown && !request?.issueKey && !sampleLoaded && (
           <Text size="small">
             To record a decision on a check like these, select Load sample
@@ -1080,7 +1080,7 @@ export const LiveCheck = ({
             on.
           </Text>
         )}
-        {/* Audit 16 Nov 2026 (M-16): no screen said how to get the same on your own feature. */}
+        {/* How to get the same on your own feature. */}
         {(own || recordedShown) && (
           <Text size="small">
             This checked a demo bot. To check your own feature, add Modelpin to
@@ -1095,7 +1095,7 @@ export const LiveCheck = ({
               </ModalHeader>
               <ModalBody>
                 <Stack space="space.150">
-                  {/* One sentence, the two choices, and the rest closed (audit 16 Nov 2026, M-5). */}
+                  {/* One sentence, the two choices, and the rest closed. */}
                   <Text>
                     {`A public pipeline replays a demo support bot on the replacement you choose and compares its answers with ${view.model}'s, recorded before Anthropic ${view.retired ? "retired" : "retires"} it on 30 Nov 2026. About ${view.expectedMinutes} minutes. Results go to one [Live demo] work item in ${target.projectName} (${target.issueTypeName}).`}
                   </Text>

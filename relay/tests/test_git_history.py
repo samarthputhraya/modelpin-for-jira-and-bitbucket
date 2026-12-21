@@ -133,7 +133,7 @@ def test_a_shallow_clone_is_detected(tmp_path: Path) -> None:
 
 
 def test_code_refs_keep_non_ascii_file_names_whole(tmp_path: Path) -> None:
-    """git quotes such names unless core.quotePath is off, which used to mangle them (defect review)."""
+    """git quotes such names unless core.quotePath is off, which used to mangle them."""
     root = repo(tmp_path)
     name = "app/réglage modèle.py"
     (root / "app").mkdir()

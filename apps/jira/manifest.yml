@@ -73,14 +73,14 @@ modules:
       render: native
       title: Model migration
       label: Modelpin
-      # The verdict beside the closed box's title, read as the viewer (handlers/status.ts; SPIKES W1).
+      # The verdict beside the closed box's title, read as the viewer (handlers/status.ts).
       dynamicProperties:
         function: context-status
       displayConditions:
         entityPropertyExists:
           entity: issue
           propertyKey: modelpin
-  # The agent (QUALITY_REVIEW_2 section 7): a thin layer over four actions that read and write exactly what the
+  # The agent: a thin layer over four actions that read and write exactly what the
   # panel and the Retiring models tab do, as the user who asks. No new scope.
   rovo:agent:
     - key: modelpin-agent
@@ -124,8 +124,8 @@ modules:
         - get-migration-evidence
         - record-migration-decision
         - move-switch-work
-  # The two read actions as tools for custom agents in Rovo Studio (Preview; cut on 10 Nov, approved by SAM on
-  # 11 Nov): "reusable ... that other agents can invoke as tools". No scope; a minor version (Forge versions page).
+  # The two read actions as tools for custom agents in Rovo Studio (Preview): "reusable ... that other agents can
+  # invoke as tools". No scope; a minor version (Forge versions page).
   # The write actions stay out until it's known whether Studio shows a review card before they run.
   rovo:mcp:
     - key: modelpin-mcp
@@ -326,9 +326,9 @@ modules:
     - key: modelpin-consumer
       queue: modelpin-events
       function: consume
-  # Release C (QUALITY_REVIEW_4, C-06): the daily date check (domain/datecheck.ts). Runs with no user, once a day per
+  # The daily date check (domain/datecheck.ts). Runs with no user, once a day per
   # installation; a Jira admin can also run it from the Retiring models tab (Check dates now).
-  # Release C (QUALITY_REVIEW_4, C-13): a change to a release plans the space's tracked models again
+  # The release watch: a change to a release plans the space's tracked models again
   # (domain/planwatch.ts); the app's own changes (the sample's [Sample] releases) are left out.
   trigger:
     - key: release-watch-trigger
@@ -397,7 +397,7 @@ app:
   id: ari:cloud:ecosystem::app/ce54356e-d910-4d01-9885-c08034f69d57
   # Required for apps with a rovo:mcp module from 5 Jan 2027, when deploys without it are blocked (Forge changelog,
   # 27 Nov 2026; manifest reference, "Rovo metadata": tag up to 8 characters, description up to 100, keywords up to
-  # 50 combined; read through the forge MCP on 6 Dec 2026). Agents find the tools by these words.
+  # 50 combined; read in the Forge docs on 6 Dec 2026). Agents find the tools by these words.
   rovo:
     tag: modelpin
     description: Retiring AI models your code calls, with dates, owners, releases and the switch's measured result
@@ -407,7 +407,7 @@ app:
       - llm-migration
   storage:
     entities:
-      # BUILD_BRIEF 7.5 as corrected in docs/DESIGN_SPEC.md section 7. Entities and attributes can never be
+      # Entities and attributes can never be
       # deleted once deployed. Times are float epoch milliseconds (an entity integer is 32-bit).
       - name: migration
         attributes:
@@ -535,7 +535,7 @@ permissions:
     - write:jira-work
     - read:jira-user
     - storage:app
-    # 3.0.0 (SAM, 12 Nov 2026): Load sample creates two [Sample] releases in the space and removal deletes them, as
+    # Since 3.0.0: Load sample creates two [Sample] releases in the space and removal deletes them, as
     # the Jira admin (POST /rest/api/3/version, POST /rest/api/3/version/{id}/removeAndSwap), so Move works on the
     # sample. A new scope is a major version: installed sites keep 2.x until an admin upgrades.
     - manage:jira-project

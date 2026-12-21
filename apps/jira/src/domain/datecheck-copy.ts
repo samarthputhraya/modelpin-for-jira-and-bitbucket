@@ -1,4 +1,4 @@
-// What the Retiring models tab says about the daily date check (datecheck.ts; release C, C-06). Pure and bundled with
+// What the Retiring models tab says about the daily date check (datecheck.ts). Pure and bundled with
 // the page, so it imports only types from datecheck.ts (which uses Node's crypto).
 
 import type { DateCheckRun } from "./datecheck";
@@ -20,7 +20,7 @@ function andList(items: string[]): string {
 }
 
 /** What every user's tab gets of the last run: when, who, and how many reminders; never a work item key, which would
- *  tell someone who can't browse a space that its work items exist (BUILD_BRIEF 7.6; security review of 57e9140). */
+ *  tell someone who can't browse a space that its work items exist. */
 export interface DateCheckSummary {
   at: number;
   by: DateCheckRun["by"];

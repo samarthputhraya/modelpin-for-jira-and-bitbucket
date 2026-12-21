@@ -1,4 +1,4 @@
-"""`modelpin-relay decision`: the merge gate reads the decision recorded in Jira (DECISIONS, 10 Dec 2026)."""
+"""`modelpin-relay decision`: the merge gate reads the decision recorded in Jira."""
 
 from __future__ import annotations
 

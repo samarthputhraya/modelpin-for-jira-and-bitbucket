@@ -1,4 +1,4 @@
-// The CI to App B event contract, schema v1 (BUILD_BRIEF 5).
+// The CI to App B event contract, schema v1.
 
 /** Value of the event's `schema` field. */
 export const SCHEMA_ID = "modelpin.atlassian/v1";

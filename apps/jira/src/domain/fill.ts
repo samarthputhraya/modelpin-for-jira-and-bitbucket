@@ -1,5 +1,5 @@
-// What a later scan adds to a work item a check opened before the retirement date was known (audit 16 Nov 2026, A-3;
-// QUALITY_REVIEW_4, C-01). A team's pipeline usually checks a pull request before any scan, so its work item opens
+// What a later scan adds to a work item a check opened before the retirement date was known.
+// A team's pipeline usually checks a pull request before any scan, so its work item opens
 // with an undated title, no due date and a two-line description (KAN-9 on production), while a scan's opens with all
 // three (the live demo's). Each field is filled only while it is still the app's own: the title while it's the
 // undated one, the due date while it's empty, the description while it's the check's short one; and never a field
@@ -89,8 +89,8 @@ const FILL_FIELDS: FillField[] = ["summary", "duedate", "description"];
 
 /**
  * Sets the fields in one edit; when Jira refuses that with 400 (a field the edit screen doesn't carry, the due date
- * or the description), sets each field alone and keeps the ones Jira takes (code review of release A, 18 Nov 2026,
- * M2). Any other refusal is passed on. Returns the fields set.
+ * or the description), sets each field alone and keeps the ones Jira takes. Any other refusal is passed on.
+ * Returns the fields set.
  */
 export async function setAccepted(
   update: FillUpdate,
@@ -125,7 +125,7 @@ export interface ChangelogEntry {
 /**
  * The fields anyone but an app has changed (field ids and names). `complete`: the history was read to its end; when
  * it wasn't (more than the pages read), every field the fill sets counts as a person's, so nothing is overwritten on
- * a guess (code review of release A, L3).
+ * a guess.
  */
 export function changedFields(
   entries: ChangelogEntry[],

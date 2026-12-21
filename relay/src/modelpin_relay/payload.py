@@ -1,4 +1,4 @@
-"""Builds the v1 event (BUILD_BRIEF 5.2) from Modelpin's files.
+"""Builds the v1 event from Modelpin's files.
 
 Every rule here comes from 5.2: the fresh-record rule, the outcome mapping, the not-compared rule, the coverage
 notes, the examples (tool call names only, never arguments) and the field caps. Modelpin's verdict and status
@@ -106,7 +106,7 @@ def map_outcome(
     """5.2: only exit 0 with a fresh record is clean, and not-compared scenarios turn clean into unmeasurable.
 
     So does a scenario list the relay couldn't read in full: then it can't tell whether Modelpin dropped one, and
-    "clean" would be a claim it can't back (defect review, 9 Nov 2026)."""
+    "clean" would be a claim it can't back."""
     if exit_code == 3:
         outcome = "unmeasurable"
     elif record_found and exit_code == 0:

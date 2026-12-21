@@ -1,4 +1,4 @@
-// Atlassian Document Format builders (BUILD_BRIEF 7.3), pure with snapshot tests. The root is
+// Atlassian Document Format builders, pure with snapshot tests. The root is
 // { type: "doc", version: 1, content }, a heading needs attrs.level, and the link mark needs attrs.href
 // (https://developer.atlassian.com/cloud/jira/platform/apis/document/structure/). Text nodes are never empty.
 // Model output never goes into a work item: comments carry Modelpin's verdicts, counts and explanations only.
@@ -125,15 +125,15 @@ const SOURCE_WORDS: Record<string, string> = {
 };
 
 /**
- * The first line of a migration work item's description once a check has come, kept to the latest check (audit 16
- * Nov 2026, M-2): Jira shows the Model migration box collapsed, last on the right, so the first screen showed no
+ * The first line of a migration work item's description once a check has come, kept to the latest check: Jira
+ * shows the Model migration box collapsed, last on the right, so the first screen showed no
  * outcome. The prefix marks the line as the app's, so the next check replaces it instead of adding another.
  */
 export const OUTCOME_PREFIX = "Latest check";
 
 /** "Latest check: No regression on 8 scenarios moving to claude-sonnet-5-5." and, for a live demo check, its prompt.
  *  No date: the description is written on the UTC day while the box and the comments show the viewer's, so the same
- *  check read as 20 Nov here and 21 Nov there (audit 21 Nov 2026, A1); its comment below carries the time. Lines
+ *  check read as 20 Nov here and 21 Nov there; its comment below carries the time. Lines
  *  written before ("Latest check, 18 Nov 2026: …") start with the same prefix, so the next check replaces them. */
 export function outcomeLine(event: CheckEvent, prompt: string | null): string {
   const on = prompt ? ` On ${prompt}.` : "";
@@ -176,7 +176,7 @@ function isDoc(value: unknown): value is Doc {
 
 /**
  * Still the short description a check opened the work item with, below at most the latest check's line: the one a
- * later scan may replace with the retirement facts (fill.ts; QUALITY_REVIEW_4, C-01).
+ * later scan may replace with the retirement facts (fill.ts).
  */
 export function isCheckDescription(description: unknown): description is Doc {
   if (!isDoc(description)) return false;
@@ -275,7 +275,7 @@ export const PANEL_POINTER =
 /**
  * The description of a work item opened from a watch event (7.3), worded for the day it opens. `scan`: a repository
  * scan a Jira admin started (domain/live.ts). Its repository isn't the site's, so no pull request there reports here
- * and no check ever reaches the work item (Gate 2 review, 14 Nov 2026).
+ * and no check ever reaches the work item.
  */
 export function watchDescription(
   repoKey: string,
@@ -316,7 +316,7 @@ export function watchDescription(
       ];
   const rows: [string, TextNode[]][] = [
     ["Model", [code(model.id)]],
-    // Once the date has passed the model is retired, whatever the vendor's announced status (Gate 2 follow-up).
+    // Once the date has passed the model is retired, whatever the vendor's announced status.
     ["Status", [text(retired ? "Retired" : statusWord(model.status))]],
     [
       retired ? "Retired" : "Retires",
@@ -346,7 +346,7 @@ export function watchDescription(
     ]);
   }
   // The files that name the model say more than how it was found; the finders are the fallback.
-  // A scanned repository is a stranger's: only plain paths are named (security review S1).
+  // A scanned repository is a stranger's: only plain paths are named.
   const files = (
     scan ? model.code_refs.filter(isPlainPath) : model.code_refs
   ).slice(0, 3);
@@ -363,7 +363,7 @@ export function watchDescription(
     ...switchNoteNodes(model.replacement_id),
   ];
   // No command for a scan: without Modelpin scenarios and a baseline, which a stranger's repository rarely has,
-  // `modelpin check` gives no verdict (BUILD_BRIEF A.2), and its result wouldn't come back here anyway. Nor for an
+  // `modelpin check` gives no verdict, and its result wouldn't come back here anyway. Nor for an
   // added model: a pipeline's check lands on that pipeline's own migration.
   if (scan || added) {
     content.push(
@@ -418,7 +418,7 @@ const SHOWN_SCENARIOS = 5;
 export function verdictComment(
   event: CheckEvent,
   prompt: string | null = null,
-  /** The live demo's: nothing measured never says to run it again (copy.ts, nextStep; H-1). */
+  /** The live demo's: nothing measured never says to run it again (copy.ts, nextStep). */
   live = false,
 ): Doc {
   const check = event.check;
@@ -471,7 +471,7 @@ export function verdictComment(
       ),
     );
 
-  // A run that compared nothing gets no row of zeros: it would read like a result (copy review, 9 Nov).
+  // A run that compared nothing gets no row of zeros: it would read like a result.
   const compared = comparedCount(check) + check.not_compared.length;
   if (compared > 0) {
     const m = unmeasurable(check);

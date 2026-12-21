@@ -1,4 +1,4 @@
-// The decision control in the work item panel (docs/DESIGN_SPEC.md 3.6) and the recorded line both surfaces show.
+// The decision control in the work item panel and the recorded line both surfaces show.
 // The form lives in a modal so the panel stays short; the warning before a go on a check that wasn't clean is shown
 // in the modal as soon as Go is selected, and the button then says "Record go". The modal keeps the run it was
 // opened on: if a newer check arrives meanwhile, the resolver refuses, the panel reloads, and nobody decides on
@@ -98,7 +98,7 @@ export function useReloadOnChange(
 const RETRY_MS = 1500;
 
 /** A reload that fails keeps the view already shown, whether the call threw or the resolver answered "failed":
- *  only a first load that fails shows the error (code review, 10 Nov 2026). */
+ *  only a first load that fails shows the error. */
 function settle(shown: PanelResult | null, next: PanelResult): PanelResult {
   return shown?.ok && !next.ok && next.error === "failed" ? shown : next;
 }
@@ -450,7 +450,7 @@ export const DecisionModal = ({
 };
 
 /**
- * The context box's Record decision (QUALITY_REVIEW_3 section 8 item 5): the same form as the panel's, on the
+ * The context box's Record decision: the same form as the panel's, on the
  * latest check, so a decision doesn't wait on the apps button. The server checks everything again.
  */
 export const DecisionButton = ({

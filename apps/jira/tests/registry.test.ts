@@ -1,4 +1,4 @@
-// Release B, "Add a model your team calls" (QUALITY_REVIEW_4, C-02): a model looked up in the app's copy of
+// "Add a model your team calls": a model looked up in the app's copy of
 // Modelpin 0.5.8's registry data (5 Dec 2026), read against the calendar exactly as 0.5.8's `modelpin watch` reads it
 // (modelpin/watcher/__init__.py: get_model, effective_status with NOTICE_DAYS = 90, days_remaining, affected;
 // modelpin/cli.py: _watch_check_command).

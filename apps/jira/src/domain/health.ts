@@ -1,4 +1,4 @@
-// The Setup tab's health record (BUILD_BRIEF 7.6 step 7): last event, last error, rejected events by reason,
+// The Setup tab's health record: last event, last error, rejected events by reason,
 // unmapped repository keys. Times, reasons, counts and repository keys only; never secrets or event content.
 
 export type RejectReason =

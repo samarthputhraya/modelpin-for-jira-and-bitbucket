@@ -11,7 +11,7 @@ import { switchNotes } from "./switch-notes";
  *  0.5.8's registry data (checked against it in tests/added-copy.test.ts) and on the vendor's page (OpenAI's deprecations
  *  page, read 20 Nov 2026: gpt-4o and gpt-4.1 "Jan 14, 2027", replacement gpt-6-luna; read 21 Nov 2026: gpt-5.4-nano
  *  "Apr 1, 2027", replacement gpt-6-luna). From 14 Jan the first two have retired, so the third still shows a visitor a
- *  plan against releases before its date (audit 21 Nov 2026, G1; it replaced gpt-4o-mini). In the order the page
+ *  plan against releases before its date (it replaced gpt-4o-mini). In the order the page
  *  shows them; same-day ones next to each other. gemini-3.7-flash was a suggestion until 20 Nov 2026: Google's
  *  deprecations page no longer gives it a shutdown date, while the registry, read 5 Nov, still says 28 Jan 2027. */
 export const SUGGESTIONS: readonly { id: string; retires: string }[] = [
@@ -44,7 +44,7 @@ function andList(items: string[]): string {
 /**
  * The line before the suggestions, in the right tense on `today` (the viewer's yyyy-mm-dd): a model is retired from
  * its date on (copy.ts, hasPassed). Each one gets a work item whichever side of its date it is, since Modelpin opens
- * one for a retired model too; one already added has it already (code review of release B, 19 Nov 2026).
+ * one for a retired model too; one already added has it already.
  */
 export function suggestionLine(today: string): string {
   const retired = SUGGESTIONS.filter((s) => s.retires <= today);
@@ -67,7 +67,7 @@ export function suggestionLine(today: string): string {
       date <= today ? "retired" : ids.length === 1 ? "retires" : "retire";
     return `${andList(ids)} ${verb} on ${displayDate(date)}`;
   });
-  // ", and " between the dates, so the two lists of models don't read as one (copy review, 19 Nov 2026).
+  // ", and " between the dates, so the two lists of models don't read as one.
   const dates =
     parts.length <= 1
       ? (parts[0] ?? "")

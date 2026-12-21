@@ -1,4 +1,4 @@
-// Entry point of the `resolver` function behind the global page "Modelpin" (BUILD_BRIEF 7.6). Thin: it wires the
+// Entry point of the `resolver` function behind the global page "Modelpin". Thin: it wires the
 // Forge ports into domain/setup.ts, where every action checks Administer Jira first, into domain/retiring.ts (any
 // user; rows limited to work items they can browse) and into domain/sample.ts (Jira admins only, checked here).
 //
@@ -122,7 +122,7 @@ export const handler = makeResolver<PageDefs>({
       const admin = setupPorts.isAdmin();
       const [view, isAdmin, status, dateCheck] = await Promise.all([
         loadRetiring(
-          // The grid's next step follows a recorded decision (C3, F1): one KVS read per row with a check.
+          // The grid's next step follows a recorded decision: one KVS read per row with a check.
           {
             ...retiringPorts,
             isAdmin: () => admin,
@@ -136,7 +136,7 @@ export const handler = makeResolver<PageDefs>({
         sampleStatus(samplePorts),
         // Only when it can be read: a failed read leaves the line out rather than the tab.
         readLastDateCheck().catch(() => null),
-        // Release C (C-13): the plans as the app sees them on the UTC day, recorded so a release changed after this
+        // The plans as the app sees them on the UTC day, recorded so a release changed after this
         // has one to compare with. Best effort, alongside the tab's own reads.
         watchPlans(
           planWatchPorts,
@@ -145,13 +145,13 @@ export const handler = makeResolver<PageDefs>({
           { seedOnly: true },
         ).catch(() => undefined),
       ]);
-      // The sample work item's key goes only to admins: others may not be able to browse that space (BUILD_BRIEF 7.6).
+      // The sample work item's key goes only to admins: others may not be able to browse that space.
       return {
         ok: true as const,
         view,
         isAdmin,
         sample: isAdmin ? status : { ...status, issueKey: null },
-        // Counts only: the record's work item keys stay out of every user's read (BUILD_BRIEF 7.6).
+        // Counts only: the record's work item keys stay out of every user's read.
         dateCheck: dateCheckSummary(dateCheck),
       };
     }),
@@ -191,7 +191,7 @@ export const handler = makeResolver<PageDefs>({
           viewerToday(Date.now(), payload?.today),
         );
         // A running check keeps its own space; a space is chosen only when a new one could start, so the page's
-        // 5-second polls while a check runs don't search for one each time (Gate 2 app review, 12 Nov 2026).
+        // 5-second polls while a check runs don't search for one each time.
         const stage = view.request?.stage;
         const target =
           view.configured && stage !== "waiting" && stage !== "scanned"
@@ -292,7 +292,7 @@ export const handler = makeResolver<PageDefs>({
         return result;
       }),
     ),
-  // Release C (C-06): the daily date check, run now by a Jira admin. A few reminders a run, so it ends well within
+  // The daily date check, run now by a Jira admin. A few reminders a run, so it ends well within
   // Jira's 25 seconds; the rest wait for the next run, and the answer says how many.
   checkDates: ({ payload }) =>
     guarded("checkDates", () =>

@@ -1,4 +1,4 @@
-"""`modelpin-relay decision`: Bitbucket's merge gate reads the decision recorded in Jira (DECISIONS, 10 Dec 2026).
+"""`modelpin-relay decision`: Bitbucket's merge gate reads the decision recorded in Jira.
 
 After a person records a decision on a failed check in Jira, a custom pipeline runs this step on the same commit. It
 reads this commit's `modelpin-check` report, asks Modelpin for Jira through the same web trigger and signature as

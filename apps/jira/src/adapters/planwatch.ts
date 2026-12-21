@@ -1,4 +1,4 @@
-// The release watch's ports (domain/planwatch.ts; release C, C-13). Jira is read as the app: the product trigger runs
+// The release watch's ports (domain/planwatch.ts). Jira is read as the app: the product trigger runs
 // with no user, and the tab's and the date check's records must compare with the trigger's like for like.
 
 import api, { route } from "@forge/api";

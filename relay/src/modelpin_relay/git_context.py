@@ -1,4 +1,4 @@
-"""Read-only git commands (BUILD_BRIEF 8.2). Skipped quietly when git or the repository is unavailable.
+"""Read-only git commands. Skipped quietly when git or the repository is unavailable.
 
 The repository's identity for `--ci local` (origin, commit, branch), and the git context of every event: Jira keys
 in the branch and the commit's subject, the files that name the model (`code_refs`), and the Jira keys in the

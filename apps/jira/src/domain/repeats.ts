@@ -1,11 +1,10 @@
-// "N of M checks agree" (HERO_PLAN 14, item 1). Before submission the demo repository ran each live setting's own
+// "N of M checks agree". Before submission the demo repository ran each live setting's own
 // command, `modelpin check --to <replacement>` with 5 runs per scenario, ten times. A live check's result is then
 // shown next to those checks: how many found exactly the same regressions, and which scenarios vary from check to
 // check, so one check of a model that varies is never read as the whole story.
 //
-// Every count here is Modelpin's own verdict ("regression"), read with scripts that print verdicts only
-// (docs/LIVE_RUNS.md: the stability study, and "Repeat checks on GitHub"). Copy reviewed 12 Nov 2026: a scenario
-// this check didn't measure is never shown as "didn't regress".
+// Every count here is Modelpin's own verdict ("regression"), read with scripts that print verdicts only.
+// A scenario this check didn't measure is never shown as "didn't regress".
 
 import { displayDate, plainExplanation, plural } from "./copy";
 import { VARIANT_LABELS, type LiveReplacement, type LiveVariant } from "./live";
@@ -33,7 +32,7 @@ const ten = (regressed: readonly string[]) =>
 export const REPEAT_CHECKS: readonly RepeatChecks[] = [
   {
     // "Modelpin repeat checks" on the public pipeline, 15 Nov 2026 (scripts/repeat_tally.py 43691196961). The same
-    // 10 of 10 as the 12 Nov stability study in SAM's Git Bash, which had no public run to link to.
+    // 10 of 10 as the 12 Nov stability study, run locally, which had no public run to link to.
     variant: "main",
     replacement: "claude-sonnet-5-5",
     date: "2026-11-15",
@@ -66,7 +65,7 @@ export const REPEAT_CHECKS: readonly RepeatChecks[] = [
     checks: Array.from({ length: 10 }, () => ["refund_outside_window"]),
   },
   {
-    // The two stricter rules, 15 Nov 2026, with SAM's yes to spend the month's credit on them (scripts/repeat_tally.py
+    // The two stricter rules, 15 Nov 2026 (scripts/repeat_tally.py
     // 43691189063). The 13 Nov live check on this setting found the same two.
     variant: "fixed-prompt",
     replacement: "claude-sonnet-5-5",
@@ -162,7 +161,7 @@ export interface ScenarioTable {
 
 /**
  * A check of another prompt (two stricter rules, or the rules as steps in order) beside the same replacement's repeat
- * checks on the prompt as first written (QUALITY_REVIEW_3 section 8 item 3): a prompt's changes differ scenario by
+ * checks on the prompt as first written: a prompt's changes differ scenario by
  * scenario, so only a per-scenario view is fair. Each prompt has its own baseline, which the intro says.
  */
 export interface Versus extends ScenarioTable {
@@ -236,8 +235,8 @@ function verdictIn(here: CheckVerdicts, id: string): string | undefined {
 /**
  * The rows: this check's verdict beside how many of the checks found a regression. `where` ends the rest sentence:
  * " repeat checks" or " repeat checks on the prompt as first written". With `markUnlike`, where this check measured
- * a scenario and checks of the same setting steadily say otherwise, the count says "unlike this check" (copy review,
- * 13 Nov 2026). Never across prompts: there a difference is what the table is for, not a sign of an odd check.
+ * a scenario and checks of the same setting steadily say otherwise, the count says "unlike this check". Never
+ * across prompts: there a difference is what the table is for, not a sign of an odd check.
  */
 function scenarioTable(
   here: CheckVerdicts,

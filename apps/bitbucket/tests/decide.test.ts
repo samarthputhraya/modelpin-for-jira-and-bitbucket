@@ -40,7 +40,7 @@ function report(
 const ok = (body: unknown, first: string | null = null) =>
   ({ kind: "report", status: 200, body, firstRegressed: first }) as const;
 
-describe("merge decision (BUILD_BRIEF section 6)", () => {
+describe("merge decision", () => {
   it("blocks a regression and names the first regressed scenario", () => {
     const d = decide(
       ok(

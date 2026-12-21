@@ -1,4 +1,4 @@
-// TypeScript shape of the v1 event (schema/modelpin-event.v1.schema.json, BUILD_BRIEF 5.2). The schema is the
+// TypeScript shape of the v1 event (schema/modelpin-event.v1.schema.json). The schema is the
 // source of truth; tests/schema.test.ts checks that typed examples of this shape validate against it.
 
 export type Verdict =

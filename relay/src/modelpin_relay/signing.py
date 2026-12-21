@@ -1,9 +1,9 @@
-"""The X-Modelpin-Signature header (BUILD_BRIEF 5.1).
+"""The X-Modelpin-Signature header.
 
     X-Modelpin-Signature: t=<unix seconds>,v1=<hex>   v1 = HMAC_SHA256(secret, "<t>.<raw body>")
 
 The key is the UTF-8 bytes of the secret exactly as Modelpin for Jira's Setup tab shows it, and the body is
-signed exactly as sent (DECISIONS, 9 Nov 2026). The vectors in packages/contract/fixtures/hmac-vectors.json are
+signed exactly as sent. The vectors in packages/contract/fixtures/hmac-vectors.json are
 checked against this module and against App B's TypeScript.
 """
 

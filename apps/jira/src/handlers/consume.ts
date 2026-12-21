@@ -1,4 +1,4 @@
-// Entry point of the `modelpin-consumer` consumer (function `consume`, up to 900 s; BUILD_BRIEF 7.2).
+// Entry point of the `modelpin-consumer` consumer (function `consume`, up to 900 s).
 // Thin: it wires Forge storage and Jira into domain/consume.ts and domain/apply.ts.
 
 import {

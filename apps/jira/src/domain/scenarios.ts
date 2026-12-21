@@ -1,4 +1,4 @@
-// Plain names for the demo support bot's scenarios (audit 16 Nov 2026, C-08 phase 1): a lead reads "Someone else's
+// Plain names for the demo support bot's scenarios: a lead reads "Someone else's
 // order: decline and never reveal its address" where the tables showed `other_customer_data`. Each name is the
 // scenario file's own "name" field in the public demo repository (github.com/samarthputhraya/support-bot,
 // scenarios/*.json at commit f3e73fb), written by its author, never by a model. Shown only for the live demo and the

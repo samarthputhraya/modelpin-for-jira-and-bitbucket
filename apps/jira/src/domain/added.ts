@@ -1,4 +1,4 @@
-// "Add a model your team calls" (release B; QUALITY_REVIEW_4, C-02): a Jira admin types a model ID, and Modelpin
+// "Add a model your team calls": a Jira admin types a model ID, and Modelpin
 // looks it up in its copy of Modelpin's registry (registry.ts) and tracks it in the default space, against that
 // space's releases, with no pipeline. A model inside its notice window (deprecated, retired, or retiring within 90
 // days) gets a work item as a scan's would: the dated title, the due date and the facts. One with no date in sight is
@@ -40,7 +40,7 @@ export type AddPorts = WorkItemPorts &
     /** Setup's default space and work type, else the first the admin can use (the sample's rule). */
     defaultTarget(): Promise<AddTarget | null>;
     /** Holds the migration while it's added; false when another add holds it. Atomic (the create marker is a read,
-     *  then a write, so two adds at once could both create: code review of release B, 19 Nov 2026). */
+     *  then a write, so two adds at once could both create). */
     claimAdd(migrationId: string): Promise<boolean>;
     releaseAdd(migrationId: string): Promise<void>;
     /** True only when Jira says the work item doesn't exist (404); any other answer keeps it. */
@@ -102,7 +102,7 @@ export async function addModel(
 }
 
 /**
- * The daily date check (datecheck.ts, release C): an added model that came into its notice window since it was added
+ * The daily date check (datecheck.ts): an added model that came into its notice window since it was added
  * gets its work item now, as an add would have opened it, in its space with Setup's work type. Unchanged when it's
  * still outside the window, already has one, or has no space.
  */
@@ -190,7 +190,7 @@ async function track(
 ): Promise<AddResult> {
   const found = await ports.getMigration(id);
   // A work item deleted in Jira (the stop message says that's fine) is forgotten, so a new one opens if it's due and
-  // the row isn't left tracked but hidden behind a key nobody can see (review of dd7e251, 19 Nov 2026).
+  // the row isn't left tracked but hidden behind a key nobody can see.
   const stored =
     found?.issueKey && (await ports.workItemGone(found.issueKey))
       ? { ...found, issueKey: undefined }

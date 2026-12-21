@@ -1,9 +1,7 @@
 # Modelpin for Jira and Bitbucket: source
 
 The source of the Codegeist 2026 entry Modelpin for Jira and Bitbucket, as deployed. It is a read-only copy for
-review: the working repository also holds planning notes, demo repositories and the film, which are not here, so
-comments sometimes cite a document by name (for example `DECISIONS`, `SPIKES` or `LIVE_RUNS`) that this copy does
-not include.
+review: the working repository also holds planning notes, demo repositories and the film, which are not here.
 
 The checks themselves are run by Modelpin, an open-source command-line tool by the same author, released before
 the contest (https://pypi.org/project/modelpin/). This copy is everything the entry adds around it.

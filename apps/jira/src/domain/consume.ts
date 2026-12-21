@@ -1,4 +1,4 @@
-// The queue consumer's logic (BUILD_BRIEF 7.2): load the stored event, skip it if already processed, apply it,
+// The queue consumer's logic: load the stored event, skip it if already processed, apply it,
 // mark it processed, delete it. An error is thrown, not swallowed, so the platform redelivers the event; every
 // step of `applyEvent` is idempotent for exactly that reason.
 

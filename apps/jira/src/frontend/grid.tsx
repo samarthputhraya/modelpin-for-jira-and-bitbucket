@@ -1,4 +1,4 @@
-// The Retiring models tab's first screen (domain/grid.ts; release B, layout A): one sentence, one primary action, and
+// The Retiring models tab's first screen (domain/grid.ts): one sentence, one primary action, and
 // a grid of months with each space's releases above its models and a next step for every model. Built from UI Kit's
 // DynamicTable, so it reads as a table to assistive technology: a row per model, a column per month.
 
@@ -26,7 +26,7 @@ import {
 } from "../domain/grid";
 import { StatusLozenge } from "./evidence";
 
-/** "Decision: [Go]" under the outcome's lozenge (C3, F1), in the grid and in the Models table. */
+/** "Decision: [Go]" under the outcome's lozenge, in the grid and in the Models table. */
 export const DecisionTag = ({ decision }: { decision: Status }) => (
   <Inline space="space.050" alignBlock="center" shouldWrap>
     <Text size="small" as="span">
@@ -40,8 +40,7 @@ export const DecisionTag = ({ decision }: { decision: Status }) => (
 const MODEL_WIDTH = 24;
 const STEP_WIDTH = 26;
 
-// Retires and Retired differ by colour as well as by a letter: a date to come is a warning, a date passed is red
-// (audit 21 Nov 2026, E-07).
+// Retires and Retired differ by colour as well as by a letter: a date to come is a warning, a date passed is red.
 const MARKER_APPEARANCE: Record<
   GridMarker["kind"],
   "moved" | "removed" | "success"
@@ -67,8 +66,8 @@ const Markers = ({ markers }: { markers: GridMarker[] }) => (
 );
 
 // The latest check's outcome and its decision sit under the model's name, so the first screen says what the
-// replacement changes (audit 21 Nov, E-01) beside the row they belong to. In the Next step column, at the top of a
-// tall row with no row lines, they read as the row above's (second review of 3.21.0, 27 Nov 2026).
+// replacement changes beside the row they belong to. In the Next step column, at the top of a
+// tall row with no row lines, they read as the row above's.
 const ModelName = ({ model }: { model: GridModel }) => (
   <Stack space="space.050">
     <Text weight="semibold">{softBreaks(model.model)}</Text>
@@ -88,7 +87,7 @@ const From = ({ from }: { from: GridFrom }) => (
       {from.repository && (
         <Text size="small">{softBreaks(from.repository)}</Text>
       )}
-      {/* Where a row comes from is a grey tag, so it never reads as a check's status (audit 21 Nov, E-05). */}
+      {/* Where a row comes from is a grey tag, so it never reads as a check's status. */}
       {from.sample && <Lozenge>Sample</Lozenge>}
       {from.origin === "live" && <Lozenge>Live demo</Lozenge>}
       {from.origin === "scan" && <Lozenge>Repository scan</Lozenge>}
@@ -101,12 +100,12 @@ const From = ({ from }: { from: GridFrom }) => (
   </>
 );
 
-// Who acts sits with the step, on the first screen, with where the app found them (C1; an inferred owner always
+// Who acts sits with the step, on the first screen, with where the app found them (an inferred owner always
 // shows its source).
 const Step = ({ model }: { model: GridModel }) => (
   <Stack space="space.050">
     {/* The link ends the step's sentence: on a line of its own, at the bottom of a centred cell, it sat just above
-        the next row's step and read as that row's (review, 6 Dec 2026). */}
+        the next row's step and read as that row's. */}
     {/* Empty in a group with no space, whose release row says why once. */}
     {(model.step.text || model.step.link) && (
       <Text size="small">

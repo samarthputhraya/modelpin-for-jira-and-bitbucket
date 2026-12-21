@@ -1,4 +1,4 @@
-// "Move SUP-4 to v2.3" (QUALITY_REVIEW section 7; DESIGN_SPEC 3.3): from the "Planned after retirement" warning,
+// "Move SUP-4 to v2.3": from the "Planned after retirement" warning,
 // the viewer moves the switch work item's fix version from the release after retirement to the last release before
 // it. Pure behind ports, like the decision.
 //
@@ -109,9 +109,9 @@ export async function moveSwitch(
     !row.sample && row.latestRunKey
       ? await ports.runRecord(row.latestRunKey)
       : null;
-  // Only the record of this migration's own repository and model names its switch work (security review, 10 Nov).
+  // Only the record of this migration's own repository and model names its switch work.
   const latest = stored && belongsTo(stored, row) ? stored : null;
-  // Never from the live demo's run: its keys are the shared demo repository's, never this site's (audit 16 Nov, D3-7).
+  // Never from the live demo's run: its keys are the shared demo repository's, never this site's.
   const named = (
     row.sample
       ? (sample?.switchKeys ?? [])

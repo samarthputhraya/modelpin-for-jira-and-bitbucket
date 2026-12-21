@@ -14,7 +14,7 @@ export async function daily(): Promise<void> {
       today,
     });
     // Each day's plans, so a release change has one to compare with (domain/planwatch.ts). Best effort, but a failure
-    // is logged by its class (audit 21 Nov 2026, D4).
+    // is logged by its class.
     await watchPlans(planWatchPorts, null, today).catch((error: unknown) =>
       console.log(
         JSON.stringify({
@@ -37,7 +37,7 @@ export async function daily(): Promise<void> {
     );
   } catch (error) {
     // Not retried by the platform: the next day's run tries again. Setup's Health says it failed, so the tab's "last
-    // checked" line isn't the only trace (audit 21 Nov 2026, D4).
+    // checked" line isn't the only trace.
     const outcome = error instanceof Error ? error.name : "error";
     console.log(JSON.stringify({ op: "date-check", by: "schedule", outcome }));
     await planWatchPorts

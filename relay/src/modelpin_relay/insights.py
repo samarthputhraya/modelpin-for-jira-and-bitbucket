@@ -1,6 +1,6 @@
-"""The `modelpin-check` Code Insights report (BUILD_BRIEF 5.3), Bitbucket Pipelines only.
+"""The `modelpin-check` Code Insights report, Bitbucket Pipelines only.
 
-Posted through the Pipelines proxy (`http://localhost:29418`, plain http, which adds the credentials; S3 showed PUT
+Posted through the Pipelines proxy (`http://localhost:29418`, plain http, which adds the credentials; a test run showed PUT
 200 for PENDING and PASSED reports). `pending` and `skip` delete the old report first, which removes its
 annotations, so a re-run never leaves annotations from an earlier run. Only `clean` and a skip are `PASSED`.
 """
@@ -61,7 +61,7 @@ def runs_per_scenario(check: dict[str, Any], config_runs: int | None) -> int | N
 
 
 def details_sentence(check: dict[str, Any], runs: int | None) -> str:
-    """One sentence from the event (5.3 and docs/DESIGN_SPEC.md section 5)."""
+    """One sentence from the event."""
     to_model = check["to_model"]
     outcome = check["outcome"]
     counts = check["counts"]

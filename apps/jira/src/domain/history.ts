@@ -1,4 +1,4 @@
-// What the panel says above a check opened from Run history or Candidates tested (docs/DESIGN_SPEC.md 3.5, 3.7):
+// What the panel says above a check opened from Run history or Candidates tested:
 // which check is on screen, and whether it is the latest. Pure, and imports nothing at run time, so the page can
 // call it with the date in the viewer's time zone.
 

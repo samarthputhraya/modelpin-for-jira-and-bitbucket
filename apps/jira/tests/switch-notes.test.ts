@@ -79,7 +79,7 @@ describe("switch notes", () => {
       );
   });
 
-  // docs/switch-notes-check/gpt-6.2-sol.md: four requests on 6 Dec 2026, each refused with HTTP 400.
+  // Four requests on 6 Dec 2026, each refused with HTTP 400.
   it("gives gpt-5's successor in Modelpin 0.5.8, gpt-6.2-sol, the notes its requests showed, read 6 Dec", () => {
     expect(registryModel("gpt-5", NOW).replacement_id).toBe("gpt-6.2-sol");
     const set = switchNotes("gpt-6.2-sol")!;

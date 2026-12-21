@@ -1,6 +1,6 @@
-"""Reads the files Modelpin 0.5.3 and 0.5.8 write (BUILD_BRIEF 5.2 and Appendix A).
+"""Reads the files Modelpin 0.5.3 and 0.5.8 write.
 
-The relay never imports modelpin (D3). Everything here reads plain files: the config, the scenario files, the
+The relay never imports modelpin. Everything here reads plain files: the config, the scenario files, the
 run records and reports under the store directory, and the committed baseline.
 """
 

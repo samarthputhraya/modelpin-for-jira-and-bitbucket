@@ -1,4 +1,4 @@
-// The daily date check under the grid of months (domain/datecheck.ts; release C, C-06): what it does, when it last ran,
+// The daily date check under the grid of months (domain/datecheck.ts): what it does, when it last ran,
 // and for a Jira admin, Check dates now, which runs it at once and says what it did.
 
 import React, { useCallback, useRef, useState } from "react";

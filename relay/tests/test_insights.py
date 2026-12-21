@@ -1,4 +1,4 @@
-"""The Code Insights report and annotations (BUILD_BRIEF 5.3), posted through a fake proxy (no network)."""
+"""The Code Insights report and annotations, posted through a fake proxy (no network)."""
 
 from __future__ import annotations
 

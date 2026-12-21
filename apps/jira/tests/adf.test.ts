@@ -287,7 +287,7 @@ describe("copy helpers", () => {
   });
 });
 
-describe("the outcome line (audit 16 Nov 2026, M-2)", () => {
+describe("the outcome line", () => {
   const para = (value: string) => ({
     type: "paragraph",
     content: [{ type: "text", text: value }],

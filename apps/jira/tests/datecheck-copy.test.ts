@@ -1,4 +1,4 @@
-// What the Retiring models tab says about the daily date check (release C, C-06): what it does, when it last ran and
+// What the Retiring models tab says about the daily date check: what it does, when it last ran and
 // who ran it, and what a Jira admin's Check dates now did.
 
 import { describe, expect, it } from "vitest";
@@ -28,8 +28,8 @@ describe("the daily date check on the tab", () => {
     );
   });
 
-  // Security review of 57e9140: the tab's read is every user's, and work item keys there would tell someone who can't
-  // browse a space that its work items exist (BUILD_BRIEF 7.6). The tab gets counts only.
+  // The tab's read is every user's, and work item keys there would tell someone who can't
+  // browse a space that its work items exist. The tab gets counts only.
   it("gives the tab counts only, never a work item key", () => {
     const summary = dateCheckSummary(
       run({ reminded: ["SECRET-1", "SECRET-2"], opened: ["SECRET-2"] }),

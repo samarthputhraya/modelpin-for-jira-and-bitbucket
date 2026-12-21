@@ -1,4 +1,4 @@
-// Pieces shared by the work item panel and the context box (docs/DESIGN_SPEC.md 3.0 to 3.2, 3.8). Everything shown
+// Pieces shared by the work item panel and the context box. Everything shown
 // comes from the resolver's view model; model output is rendered as plain Text, never as a link or markup.
 
 import React from "react";
@@ -189,7 +189,7 @@ export const Retirement = ({ line }: { line: RetirementLine }) => (
 );
 
 /** `releases`: false where no releases are shown (a check opened from Run history), so the note doesn't name them. */
-/** A [Live demo] work item says what it is, as the sample does (audit 16 Nov 2026, E2-7). */
+/** A [Live demo] work item says what it is, as the sample does. */
 export const LiveNote = ({ live }: { live?: boolean }) =>
   live ? (
     <SectionMessage appearance="information" title="Live demo">

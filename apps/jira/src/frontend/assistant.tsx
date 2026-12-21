@@ -1,8 +1,8 @@
 // "Ask the Modelpin assistant": opens Rovo chat with this app's agent and a starter question. Shown only where Rovo is
 // on (rovo.isEnabled), so sites without Rovo never see a button that can't work; the work item's panel says why in one
-// line at its end (`part="note"`), so the assistant the guide names isn't just missing (final review, 21 Nov
-// 2026) and the note doesn't sit in the panel's main flow (12 Dec plan, D5). Opened from the panel, the chat
-// carries the work item as its context (SPIKES S2 (f)), and the agent reads it as the user (handlers/agent.ts).
+// line at its end (`part="note"`), so the assistant the guide names isn't just missing, and the note doesn't sit in
+// the panel's main flow. Opened from the panel, the chat carries the work item as its context, and the agent reads it
+// as the user (handlers/agent.ts).
 
 import React, { useEffect, useState } from "react";
 import { Button, Inline, SectionMessage, Stack, Text } from "@forge/react";

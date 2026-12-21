@@ -44,7 +44,7 @@ export async function listRetiring(
       (payload as { withinDays?: unknown } | null)?.withinDays,
     );
     const today = new Date().toISOString().slice(0, 10);
-    // The next step follows a recorded decision, as on the page (C3, F1).
+    // The next step follows a recorded decision, as on the page.
     const view = await loadRetiring(
       { ...retiringPorts, decision: panelPorts.decisionRecord },
       false,

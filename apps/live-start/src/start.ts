@@ -21,27 +21,26 @@ export const SCAN_RUNS_PAGE = `https://github.com/${REPO}/actions/workflows/${SC
 /** Repository scans a Jira site can start in a UTC day (Modelpin for Jira counts the same 10). */
 export const SCANS_PER_SITE_PER_DAY = 10;
 /** Repository scans across every site in a UTC day: they call no model, so the cap is only against misuse; 30 sites
- *  at their own 10 reach it (security review of the scan, F4). */
+ *  at their own 10 reach it. */
 export const SCANS_PER_DAY = 300;
 /** The largest repository a scan clones, in GitHub's own measure (`size`, in KB): 250 MB. */
 export const MAX_SCAN_KB = 250_000;
 /**
  * Live checks the demo pipeline starts in one UTC day, across every site; each Jira site also caps its own at 5. At
  * about 0.44 USD a check, 15 a day keeps one busy day from using up the month's API credit, after which every check
- * fails until the next month (SAM, 12 Nov 2026).
+ * fails until the next month.
  */
 export const RUNS_PER_DAY = 15;
 /**
  * Live checks one Jira site can start in a UTC day. Modelpin for Jira counts the same 5, but its count is read and
  * written in two steps, so parallel starts could pass it; here each run takes a numbered slot that is written only if
- * it doesn't exist yet (security review, 14 Nov 2026, L1).
+ * it doesn't exist yet.
  */
 export const RUNS_PER_SITE_PER_DAY = 5;
 /**
  * From 1 Dec 2026 to about 15 Feb 2027 (the video, submission, judging and the weeks to the winners): 6 live checks a
  * day across all sites, about 2.64 USD a day and 82 USD a month, so no month's credit runs out under the 90 USD
- * workspace limit (H-1, QUALITY_REVIEW_4; SAM, 19 Nov 2026: "the January cap of about 6 live checks a day"; from 1 Dec
- * since the audit of 21 Nov, B2: at 15 a day three sites could use December's credit in 14 days), and 3 a site, so one
+ * workspace limit (at 15 a day, three sites could use a month's credit in 14 days), and 3 a site, so one
  * site can't use a day's checks and two judges a day can each run the guide's two. UTC days, inclusive. Modelpin for
  * Jira shows the same numbers (domain/live.ts).
  */
@@ -52,7 +51,7 @@ export const JUDGING_RUNS_PER_SITE_PER_DAY = 3;
 /**
  * In those weeks the day's live checks open 2 at a time, every 8 hours of the UTC day (00:00, 08:00, 16:00), and a
  * check not used stays open later in the day: a burst from one region can't take the whole day, so judges in other
- * time zones still find some (audit 21 Nov 2026, B1: two free sites could take all 6 in 10 minutes).
+ * time zones still find some (two free sites could once take all 6 in 10 minutes).
  */
 export const JUDGING_RUNS_PER_WINDOW = 2;
 export const JUDGING_WINDOW_HOURS = 8;
@@ -93,7 +92,7 @@ export function runsPerSitePerDay(utcDay: string): number {
     : RUNS_PER_SITE_PER_DAY;
 }
 /** A ticket with less left than this is refused, as the pipeline refuses it: a check takes about 2 minutes, and its
- *  results must reach Jira while the request is open (security review, 14 Nov 2026, L2). */
+ *  results must reach Jira while the request is open. */
 export const MIN_LEFT_MS = 5 * 60 * 1000;
 
 const REPLACEMENTS = [
@@ -148,7 +147,7 @@ function hmac(secret: string, text: string) {
 
 export function openTicket(secret: string, sealed: string): Ticket | null {
   // Only the exact form Modelpin for Jira writes: Node's base64url decoder skips stray characters, so without this a
-  // ticket with text added would still open and be forwarded as received (audit 16 Nov, B1-4; 21 Nov, B10).
+  // ticket with text added would still open and be forwarded as received.
   if (sealed.length > MAX_TICKET || !/^v1\.[A-Za-z0-9_-]+$/.test(sealed))
     return null;
   const raw = Buffer.from(sealed.slice(3), "base64url");
@@ -334,8 +333,8 @@ export async function start(
   const window = scan ? { open: SCANS_PER_DAY, nextHour: null } : runsOpen(now);
   const perDay = window.open;
   // Jira keeps "Open the start page" on screen while the check runs, so a second open is ordinary: it goes to the
-  // demo repository's runs instead of a page of text (Gate 2 review, 12 Nov 2026). Nothing starts.
-  // A storage error here answers like the slot claims below, never as an unhandled rejection (audit 16 Nov, D5-3).
+  // demo repository's runs instead of a page of text. Nothing starts.
+  // A storage error here answers like the slot claims below, never as an unhandled rejection.
   let claimed: boolean;
   try {
     claimed = await ports.claim(ticket.r);
@@ -354,7 +353,7 @@ export async function start(
     );
   }
   // After the claim, so a link opened again and again asks GitHub once at most and reloads can't spend the shared
-  // token's hourly limit (security review of the scan, 14 Nov 2026, F1). A refusal keeps the claim: the admin cancels
+  // token's hourly limit. A refusal keeps the claim: the admin cancels
   // in Jira and starts a new scan, which brings a new link.
   if (scan) {
     const refused = await checkRepository(ports, token, ticket.g);
@@ -363,7 +362,7 @@ export async function start(
   const day = scan ? `scan:${today}` : today;
   const site = siteOf(ticket);
   // Each run takes one numbered slot for its site and one for the day, each written only if it doesn't exist yet, so
-  // starts at the same moment can't both take the last one (automated security review, 12 Nov 2026; 14 Nov, L1).
+  // starts at the same moment can't both take the last one.
   let siteSlot = -1;
   let slot = -1;
   const giveBack = async () => {
@@ -379,7 +378,7 @@ export async function start(
         break;
       }
     // From slot 0 every time (at most 15 conditional writes for a live check): a slot given back after a failed start
-    // is found again (audit 21 Nov 2026, B11: starting from the day's count could pass it by).
+    // is found again (starting from the day's count could pass it by).
     if (siteSlot >= 0)
       for (let n = 0; n < perDay; n += 1)
         if (await ports.claimSlot(day, n)) {
@@ -387,7 +386,7 @@ export async function start(
           break;
         }
   } catch {
-    // A storage error must not leave the ticket marked as started when nothing ran (defect review, 12 Nov 2026).
+    // A storage error must not leave the ticket marked as started when nothing ran.
     await giveBack();
     ports.log({ op: "start", outcome: "storage-failed" });
     return text(
@@ -427,7 +426,7 @@ export async function start(
     });
   } catch {
     // No answer: GitHub may have started the run anyway (a timeout after it accepted). Keeping the ticket and both
-    // slots means a reload can't start a second run; the admin sees the runs and can cancel in Jira (14 Nov, L3).
+    // slots means a reload can't start a second run; the admin sees the runs and can cancel in Jira.
     ports.log({ op: "start", outcome: "dispatch-unknown" });
     return goTo(
       runsPage,
@@ -442,7 +441,7 @@ export async function start(
       status: answer.status,
     });
     // A refusal that won't pass (a revoked token, a missing workflow or branch) sends the admin back to
-    // Jira, where cancelling shows the recorded checks; only a passing failure says to reload (audit 16 Nov, D5-2).
+    // Jira, where cancelling shows the recorded checks; only a passing failure says to reload.
     // 403 isn't counted: GitHub also answers it for a secondary rate limit, which passes.
     const lasting = [401, 404, 422].includes(answer.status);
     return text(

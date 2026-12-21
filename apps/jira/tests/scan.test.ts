@@ -912,7 +912,7 @@ function textOf(node: unknown): string {
   return [n.text ?? "", ...(n.content ?? []).map(textOf)].join(" ");
 }
 
-describe("scan: its work items read as a scan's, not as a check still to come (Gate 2 review, 14 Nov 2026)", () => {
+describe("scan: its work items read as a scan's, not as a check still to come", () => {
   async function scanned() {
     const world = new FakeWorld();
     const event = scanEvent([SONNET]);
@@ -956,7 +956,7 @@ describe("scan: its work items read as a scan's, not as a check still to come (G
   });
 });
 
-describe("scan: a stranger's file names and branch can't put sentences on a work item (security review S1, 15 Nov 2026)", () => {
+describe("scan: a stranger's file names and branch can't put sentences on a work item", () => {
   it("lists only plain file paths under Found in", async () => {
     const world = new FakeWorld();
     const event = scanEvent([
@@ -998,7 +998,7 @@ describe("scan: a stranger's file names and branch can't put sentences on a work
   });
 });
 
-describe("ingest never undoes a cancel or overwrites a newer request (security review S5, 15 Nov 2026)", () => {
+describe("ingest never undoes a cancel or overwrites a newer request", () => {
   it("records the result on the request as it is when written, not as it was when read", async () => {
     const { ports, state } = ingestPorts();
     const read = ports.live!.readRequest;

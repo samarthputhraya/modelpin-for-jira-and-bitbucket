@@ -1,4 +1,4 @@
-// 3.22.0 (C3, F3; second review of 3.21.0, 27 Nov 2026): the empty tab's three ways in. Before, it said "Run a
+// Since 3.22.0: the empty tab's three ways in. Before, it said "Run a
 // live check below ..., or add a model your team calls." with no button, and Add a model and the sample sat two
 // screens down under the recorded checks.
 
@@ -43,7 +43,7 @@ describe("the empty tab's three ways in", () => {
     expect(START_OTHER).toBe(
       "To track another model, type its ID under Add a model your team calls, below.",
     );
-    // Each card is about 300 px wide at 1440 px, so its body stays near 30 words (design pass, 6 Dec 2026).
+    // Each card is about 300 px wide at 1440 px, so its body stays near 30 words.
     for (const step of [live, track, sample])
       expect(step.body.split(/\s+/).length).toBeLessThanOrEqual(40);
     expect(startSteps("2027-01-13")[1].body).toContain("retires on 14 Jan");

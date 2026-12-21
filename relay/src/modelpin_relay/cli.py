@@ -1,4 +1,4 @@
-"""The `modelpin-relay` command (BUILD_BRIEF 8.1).
+"""The `modelpin-relay` command.
 
 Exit codes: 0 done (or nothing to send), 2 usage error, 5 a send failed. The relay never changes the check's
 own exit code; the pipeline exits with that (8.3). Notes go to stderr; stdout carries only `--dry-run` output.

@@ -1,7 +1,6 @@
 // What else the switch to a vendor-named successor changes in a request, beyond the model id. Each set is read from
-// the vendor page it names, on the day it gives; the OpenAI sets were also sent as requests that day
-// (docs/OUTREACH.md, 29 Nov 2026, 08:40 and 09:45 IST, and docs/outreach-round7/tis-check/; gpt-6.2-sol on 6 Dec 2026,
-// docs/switch-notes-check/gpt-6.2-sol.md). A successor with no set here gets none: the work item says nothing rather
+// the vendor page it names, on the day it gives; the OpenAI sets were also sent as requests that day (29 Nov 2026,
+// and 6 Dec 2026 for gpt-6.2-sol). A successor with no set here gets none: the work item says nothing rather
 // than guess. Pure: no Forge imports.
 
 export type NotePart = { text: string } | { code: string };

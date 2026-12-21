@@ -1,4 +1,4 @@
-// Answers for the Rovo agent's actions (QUALITY_REVIEW_2 section 7). Pure: each answer is built from the same view
+// Answers for the Rovo agent's actions. Pure: each answer is built from the same view
 // model the panel or the Retiring models tab renders, read as the user, so the agent can't say anything the screens
 // don't. Owners are account ids on screen; here they become display names the agent can say, looked up as the user.
 //
@@ -113,7 +113,7 @@ function checkAnswer(check: CheckView): Record<string, unknown> {
   };
 }
 
-/** Each prompt's rows get their own count field, so the agent can't merge the two lists (copy review, 13 Nov). */
+/** Each prompt's rows get their own count field, so the agent can't merge the two lists. */
 function rowsAnswer(
   rows: Agreement["rows"],
   count: "repeatChecksWithRegression" | "asFirstWrittenWithRegression",

@@ -1,7 +1,7 @@
-// Sample data (docs/DESIGN_SPEC.md 2 and 4.4; QUALITY_REVIEW section 7; the demo-data skill): real Modelpin results
+// Sample data: real Modelpin results
 // for the demo repository support-bot (gpt-5.1-2025-11-13, which retires on 1 Apr 2027, checked against gpt-6-sol),
 // loaded on any site from inside the app, without CI or a key. Two checks: 9 Nov 2026, 3 confirmed regressions; and
-// 11 Nov 2026, after the prompt fix (PR #5's commit, run locally by SAM), 1 confirmed regression (policy_question).
+// 11 Nov 2026, after the prompt fix (PR #5's commit, run locally), 1 confirmed regression (policy_question).
 //
 // Rules:
 // - The events run through the same domain code as real ones (applyEvent), tagged "sample".
@@ -9,7 +9,7 @@
 //   keys are re-derived here, so loading or removing it can never touch a real row, run or comment.
 // - The work item keys a recorded run carries (branch, commits) belong to the demo site, so they're dropped here: the
 //   sample names only its own switch work item.
-// - Since 3.0.0 (QUALITY_REVIEW_3 section 8 item 5) step 5 creates two releases in the space, "[Sample] v2.3" before
+// - Since 3.0.0 step 5 creates two releases in the space, "[Sample] v2.3" before
 //   the model retires and "[Sample] v2.4" after it, as the admin (manage:jira-project), and plans the switch work
 //   item in the later one, so Move can be tried on real versions. Only those two versions are ever read as the
 //   sample's releases, and removal deletes only them. Where Jira won't create them or plan the switch, the sample
@@ -299,7 +299,7 @@ export type SampleResult =
       /** Releases removal kept (names): someone put work items in them, changed them, or Jira refused. */
       keptReleases?: string[];
       /** The space whose Releases feature the sample turned on and removal couldn't turn off again: Jira refused, or
-       *  its releases couldn't be read (code review of release A, 18 Nov 2026, L1). */
+       *  its releases couldn't be read. */
       releasesLeftOn?: string;
       /** How the release plan was made, once the release step has run. */
       plan?: SamplePlan;

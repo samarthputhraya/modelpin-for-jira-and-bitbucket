@@ -1,6 +1,6 @@
-// The CI snippets the Setup tab shows (BUILD_BRIEF 8.3, DESIGN_SPEC 4.3 step 3). The Bitbucket snippet is the one
+// The CI snippets the Setup tab shows. The Bitbucket snippet is the one
 // the demo repository runs, with relay 0.2.1's modelpin-decision step (the merge gate, domain/gate.ts); the GitHub one ran as written in samarthputhraya/support-bot-actions on 15 Nov 2026
-// (LIVE_RUNS), on relay 0.1.x. Each marks the one line to edit, MODELPIN_MODEL_FILE.
+// with relay 0.1.x. Each marks the one line to edit, MODELPIN_MODEL_FILE.
 
 export const MODEL_FILE_LINE = 'MODELPIN_MODEL_FILE="app/model.txt"';
 
@@ -47,10 +47,10 @@ pipelines:
             - modelpin-relay decision
 `;
 
-// Actions pinned to full commit SHAs (BUILD_BRIEF 8.3), looked up on 9 Nov 2026: actions/checkout v7.0.1 and
-// actions/setup-python v7.1.0; Modelpin's own action v0.5.8 by its tag's commit (audit V-2: the step that holds the
+// Actions pinned to full commit SHAs, looked up on 9 Nov 2026: actions/checkout v7.0.1 and
+// actions/setup-python v7.1.0; Modelpin's own action v0.5.8 by its tag's commit (the step that holds the
 // provider key never runs whatever the tag points to later), read on 6 Dec 2026 from PyPI's provenance for both 0.5.8
-// files: source ref refs/tags/v0.5.8 at e88a307 (docs/ENGINE_058_TEST.md, Sources). The Action's modelpin-spec still
+// files: source ref refs/tags/v0.5.8 at e88a307. The Action's modelpin-spec still
 // defaults to an unpinned install in 0.5.8, so the snippet pins it. pull-requests: write is the check's job's alone.
 export const GITHUB_SNIPPET = `name: Modelpin model check
 on:

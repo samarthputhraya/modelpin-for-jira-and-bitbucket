@@ -1,4 +1,4 @@
-// The work item's candidates and run history (docs/DESIGN_SPEC.md 3.8), shared by the panel and the context box's
+// The work item's candidates and run history, shared by the panel and the context box's
 // "Release plan and run history" modal (8 Dec 2026: the panel needs the apps button, which a first-time reader may
 // not find, so the box opens the same tables).
 
@@ -122,7 +122,7 @@ export const History = ({
       />
     )}
     {/* Four columns, so a date and a model ID don't wrap a word a line in the work item's main column on a laptop
-        (six columns did at 1298 px, Gate 2): the candidate sits under the date, the pull request over the build. */}
+        (six columns did at 1298 px): the candidate sits under the date, the pull request over the build. */}
     <DynamicTable
       caption="Run history"
       head={{

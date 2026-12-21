@@ -1,4 +1,4 @@
-// When to retry a Jira REST call (BUILD_BRIEF 7.2; https://developer.atlassian.com/cloud/jira/platform/rate-limiting/):
+// When to retry a Jira REST call (https://developer.atlassian.com/cloud/jira/platform/rate-limiting/):
 // a 429 only when the response carries Retry-After, at most 4 attempts, with jitter. A read may retry 429 and 503
 // (a 503 with or without Retry-After); a call that creates something retries only 429, which Jira sends before it
 // processes the request.
@@ -6,7 +6,7 @@
 export const MAX_ATTEMPTS = 4;
 /**
  * All the waiting one call may do, across its attempts. A resolver has 25 s (Forge's invocation limits), and Load
- * sample and Setup call Jira from one, so the budget leaves room for the requests themselves (audit 16 Nov 2026, D1-3).
+ * sample and Setup call Jira from one, so the budget leaves room for the requests themselves.
  * A longer Retry-After fails at once: the queue retries a result later, and a page says to try again.
  */
 export const MAX_WAIT_MS = 10_000;

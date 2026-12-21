@@ -1,4 +1,4 @@
-// A section's intro as one line, the rest behind Show more (8 Dec 2026 review: the Retiring models tab read as
+// A section's intro as one line, the rest behind Show more (the Retiring models tab used to read as
 // paragraphs). The lead says on its own what the section does; nothing a reader must know before acting goes in more.
 
 import React, { useState } from "react";

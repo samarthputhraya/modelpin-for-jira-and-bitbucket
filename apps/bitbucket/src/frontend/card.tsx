@@ -1,4 +1,4 @@
-// The Modelpin card on a pull request (module `modelpin-pr-card`; DESIGN_SPEC 5). Everything shown comes from the
+// The Modelpin card on a pull request (module `modelpin-pr-card`). Everything shown comes from the
 // `getCard` resolver, which reads the same report as the merge check; this file only lays it out.
 
 import React, { useEffect, useState } from "react";

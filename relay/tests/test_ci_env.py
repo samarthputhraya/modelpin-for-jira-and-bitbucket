@@ -1,4 +1,4 @@
-"""Bitbucket Pipelines and GitHub Actions environments (BUILD_BRIEF 8.2)."""
+"""Bitbucket Pipelines and GitHub Actions environments."""
 
 from __future__ import annotations
 

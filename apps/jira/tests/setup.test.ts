@@ -449,7 +449,7 @@ describe("setup: health", () => {
     ]);
   });
 
-  // Audit 21 Nov 2026 (D4): a failed scheduled date check left no trace but a log line.
+  // A failed scheduled date check left no trace but a log line.
   it("says when the daily date check couldn't finish, and what to do", () => {
     const view = healthView(
       withNote(emptyHealth(), "date-check-failed", 1, "TypeError"),
@@ -459,7 +459,7 @@ describe("setup: health", () => {
     ]);
   });
 
-  // Audit 16 Nov 2026 (D3-4): a repository scan opens at most 5 work items, but its note said the limit was 10.
+  // A repository scan opens at most 5 work items, but its note said the limit was 10.
   it("names the cap a deferred note was written under, and none for a note from before", () => {
     const view = healthView(
       withNote(
@@ -562,7 +562,7 @@ describe("CI snippets", () => {
 
   it("pins every action, Modelpin's own included, to a commit SHA and keeps expressions out of run lines", () => {
     const uses = GITHUB_SNIPPET.split("\n").filter((l) => l.includes("uses: "));
-    // checkout and setup-python in both jobs, and Modelpin's action in the check job (audit 21 Nov 2026, V-2)
+    // checkout and setup-python in both jobs, and Modelpin's action in the check job
     expect(uses).toHaveLength(5);
     for (const line of uses) expect(line).toMatch(/@[0-9a-f]{40}\s/);
     // Only the check's job may write to the pull request; the workflow and the scan job read only.

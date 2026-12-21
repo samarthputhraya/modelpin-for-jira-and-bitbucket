@@ -1,4 +1,4 @@
-// Release C (QUALITY_REVIEW_4, C-06; red team: the reminder must reach a person): once a day, and when a Jira admin
+// The daily date check (the reminder must reach a person): once a day, and when a Jira admin
 // selects Check dates now, Modelpin reads each tracked model's date and, at 90, 30, 14 and 7 days before it and on the
 // day, posts one comment on its work item that mentions the owner (with where that owner comes from), says the date,
 // the next step (the grid's own), the latest check and the decision. Never twice for one step on one work item.
@@ -221,7 +221,7 @@ describe("the daily date check", () => {
     expect(plain(comments[0]!.body)).not.toContain('"type":"mention"');
   });
 
-  // Code review of release C (M2): a read that failed once (Jira busy) used up the step for good, posting a reminder
+  // A read that failed once (Jira busy) used up the step for good, posting a reminder
   // that reached nobody. Now it waits for the next run.
   it("when the owner or the releases can't be read just now, leaves the reminder for the next run", async () => {
     const rows = [{ id: "m:added", row: row({}) }];
@@ -260,7 +260,7 @@ describe("the daily date check", () => {
     }
   });
 
-  // M1: the step's marker didn't name the date, so a date the vendor moved later never got its steps again.
+  // The step's marker didn't name the date, so a date the vendor moved later never got its steps again.
   it("a date the vendor moved later gets each step again for the new date", async () => {
     const markers = new Map<string, Record<string, unknown>>();
     const shared = {
@@ -286,7 +286,7 @@ describe("the daily date check", () => {
     );
   });
 
-  // M3: one work item's error stopped the whole run, every day, and no record was written.
+  // One work item's error stopped the whole run, every day, and no record was written.
   it("one work item's error is counted, and the rest of the run goes on and is recorded", async () => {
     let calls = 0;
     const { ports, runs } = world(

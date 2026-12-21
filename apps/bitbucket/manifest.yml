@@ -10,7 +10,7 @@ modules:
       description: Fails unless Modelpin's check on the head commit passed. Blocks the merge where the check is Required
       triggers:
         - on-merge
-  # Feature 7 (BUILD_BRIEF 6): reads the same report as the merge check. Adds no scope.
+  # The pull request card: reads the same report as the merge check. Adds no scope.
   bitbucket:repoPullRequestCard:
     - key: modelpin-pr-card
       resource: card

@@ -15,7 +15,7 @@ REPORT = Path(__file__).parent / "fixtures" / "report-provider-refused.md"
 #: (what a person wrote, what the relay gives back, Modelpin 0.5.3's `_md_inline` of it, 0.5.8's). Both columns
 #: of Modelpin output were written by each version's real `_md_inline` (modelpin/report/__init__.py), run once on
 #: 6 Dec 2026 under `python -I` with provider keys unset (0.5.3 in relay/.venv, 0.5.8 in a scratch venv), and
-#: pasted here unchanged. 0.5.8 escapes differently (docs/ENGINE_058_TEST.md row 13); the relay must give back the
+#: pasted here unchanged. 0.5.8 escapes differently; the relay must give back the
 #: same text from either.
 ESCAPED_REASONS = [
     (

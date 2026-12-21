@@ -1,4 +1,4 @@
-// Storage keys (BUILD_BRIEF 7.5). KVS and Custom Entity keys must match KEY_PATTERN and be at most 500 characters,
+// Storage keys. KVS and Custom Entity keys must match KEY_PATTERN and be at most 500 characters,
 // so no key ever holds a raw repo_key or model id: those are hashed (the project's hard rules).
 
 import { createHash } from "crypto";
@@ -25,9 +25,9 @@ function checked(key: string): string {
 
 export const keys = {
   /** The migration id: entity key of `migration`, also `checkrun.migrationKey`. Sample data has its own ids, so
-   *  loading or removing it never touches a real migration of the same repository and model (defect review 4).
+   *  loading or removing it never touches a real migration of the same repository and model.
    *  So do repository scans: a scan of a repository the site's own pipeline also reports never writes, links or
-   *  removes the pipeline's rows (security review of the scan, 14 Nov 2026, F2). */
+   *  removes the pipeline's rows. */
   migrationId: (
     repoKey: string,
     currentModel: string,

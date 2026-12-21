@@ -1,10 +1,10 @@
-// The context box "Modelpin" on migration work items (docs/DESIGN_SPEC.md 3.0): the outcome, the models, the
+// The context box "Modelpin" on migration work items: the outcome, the models, the
 // summary with the release deadline, and the retirement line, visible without opening the panel, then one short
-// line on where the full evidence is (since 3.40.0, only when the panel names work items the box doesn't). Revision 3 (copy review, 9 Nov 2026): the lozenge keeps its width, the
+// line on where the full evidence is (since 3.40.0, only when the panel names work items the box doesn't). Revision 3 (9 Nov 2026): the lozenge keeps its width, the
 // pointer is one sentence, and sample data is said last. Revision 4 (10 Nov 2026): the recorded decision, and a
 // reload when the work item gets a comment or the panel records a decision. Revision 5 (11 Nov 2026): View evidence
-// opens the latest check in a modal. Revision 6 (13 Nov 2026, QUALITY_REVIEW_3 section 8 item 5): Record decision
-// here too, so a judge doesn't need the apps button to decide. 3.21.0 (C3, F6 and F7): who owns the switch, with where
+// opens the latest check in a modal. Revision 6 (13 Nov 2026): Record decision
+// here too, so a judge doesn't need the apps button to decide. 3.21.0: who owns the switch, with where
 // that comes from, and Record decision at the foot of View evidence. 3.33.0 (8 Dec 2026): Move in the box, and the
 // release plan and run history in a modal, so nothing a judge needs sits only behind the apps button.
 
@@ -45,12 +45,12 @@ import { MoveSwitch } from "./move";
 
 const Context = () => {
   const [result, load] = useMigration(true);
-  // The latest check opens here in a modal, so the evidence is one click from the box (design review, 11 Nov
-  // 2026): the panel needs the apps button, which a first-time reader may not find.
+  // The latest check opens here in a modal, so the evidence is one click from the box: the panel needs the apps
+  // button, which a first-time reader may not find.
   const [opened, setOpened] = useState<RunTarget | null>(null);
   // The form opened from View evidence's footer, captured as the DecisionButton does: a reload never changes its run.
   const [deciding, setDeciding] = useState<DecisionForm | null>(null);
-  // The release plan and run history, which only the panel showed (8 Dec 2026 review: the panel sits behind
+  // The release plan and run history, which only the panel showed (the panel sits behind
   // the apps button; Jira shows it by default only where an admin chose "Show for all work items").
   const [planOpen, setPlanOpen] = useState(false);
 
@@ -90,7 +90,7 @@ const Context = () => {
         {view.check && (
           <Stack space="space.025">
             {/* One model ID a line: the box is about 300 px wide, and a pair on one line broke the second ID at a
-                hyphen (review, 6 Dec 2026). */}
+                hyphen. */}
             {/* Spans: two paragraphs in a row got a paragraph's gap between them. */}
             <Text
               weight="semibold"
@@ -99,7 +99,7 @@ const Context = () => {
             <Text weight="semibold" as="span">
               {view.check.toModel}
             </Text>
-            {/* A live demo work item holds checks of every prompt: say which one this result is (Gate 3, 15 Nov). */}
+            {/* A live demo work item holds checks of every prompt: say which one this result is. */}
             {view.check.prompt && (
               <Text size="small" color="color.text.subtle">
                 {view.check.prompt}
@@ -108,7 +108,7 @@ const Context = () => {
           </Stack>
         )}
         <Text>{view.summary}</Text>
-        {/* What the check didn't measure, always beside its verdict (design pass, 6 Dec 2026, item 8). */}
+        {/* What the check didn't measure, always beside its verdict. */}
         {view.check?.notMeasuredBrief && (
           <Text size="small">
             {latest
@@ -121,7 +121,7 @@ const Context = () => {
         <RecordedBrief recorded={view.decision.recorded} />
       )}
       {/* The next step, then both of a reader's next clicks, before the dates and the owner: the box sits below
-          Details on a 1440 x 810 screen, so the buttons must be in its first view (design pass, 6 Dec 2026). */}
+          Details on a 1440 x 810 screen, so the buttons must be in its first view. */}
       {view.decisionStep && <Text weight="semibold">{view.decisionStep}</Text>}
       {view.decision?.unavailable && view.decision.form && (
         <Text size="small">
@@ -166,7 +166,7 @@ const Context = () => {
       {owner?.user ? (
         <Stack space="space.025">
           {/* The source beside the name, as the page's grid shows it: on a line of its own it sat a line's height
-              below the avatar (review, 6 Dec 2026). */}
+              below the avatar. */}
           <Inline space="space.075" alignBlock="center" shouldWrap>
             <Text as="span">Owner:</Text>
             <User accountId={owner.user} />

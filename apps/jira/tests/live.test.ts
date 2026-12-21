@@ -393,7 +393,7 @@ describe("live: starting a check", () => {
     expect((await startLive(expired, input)).ok).toBe(true);
   });
 
-  // H-1 (QUALITY_REVIEW_4; SAM, 19 Nov 2026), from 1 Dec since the audit of 21 Nov (B2): the start page runs 6 a day
+  // From 1 Dec the start page runs 6 a day
   // across all sites and 3 a site (apps/live-start, runsPerDay); the page counts and shows the same, so it never offers
   // a check the start page refuses for the site.
   it("from 1 Dec to 15 Feb, 3 a site and 6 across all sites, as the start page counts them", async () => {
@@ -404,7 +404,7 @@ describe("live: starting a check", () => {
     expect(liveRunsPerDay("2027-02-16")).toBe(LIVE_RUNS_PER_DAY);
     expect(livePipelinePerDay("2026-11-30")).toBe(LIVE_PIPELINE_PER_DAY);
     expect(livePipelinePerDay("2026-12-01")).toBe(6);
-    // The intro's tense follows the viewer's date, as the Models table does (audit 21 Nov, G5).
+    // The intro's tense follows the viewer's date, as the Models table does.
     const lateOn29th = Date.parse("2026-11-29T20:00:00Z");
     expect(liveDemoRetired("2026-11-30", lateOn29th)).toBe(true);
     expect(liveDemoRetired("2026-11-29", lateOn29th)).toBe(false);
@@ -755,7 +755,7 @@ describe("live: the stages the page shows", () => {
     ).toBe(request().createdAt + LIVE_SCAN_DUE_MS);
   });
 
-  // Audit 16 Nov 2026 (D5-1): a result the web trigger let in, but Jira hadn't applied (no work item yet), read as
+  // A result the web trigger let in, but Jira hadn't applied (no work item yet), read as
   // "the start page may have refused".
   it("tells a result that arrived but isn't applied yet from one that never came", () => {
     const waiting = liveRequestView(request(), undefined, undefined, NOW_MS);
@@ -864,7 +864,7 @@ describe("live: cancelling it", () => {
     expect(view).toMatchObject({ stage: "expired", cancelled: true });
   });
 
-  // Audit 16 Nov 2026 (D3-1, D4-5): a check that never came after its scan held the site for 30 minutes, with no way
+  // A check that never came after its scan held the site for 30 minutes, with no way
   // to close it and no other live check or scan possible.
   it("closes a check whose scan arrived but whose check is late, keeping its work item", async () => {
     const scannedAt = NOW_MS + 4 * 60_000 - LIVE_CHECK_LATE_MS;
@@ -1060,8 +1060,8 @@ describe("live: the recorded live check", () => {
   });
 
   it("also shows the first production live check, on the rules as steps in order, beside the first prompt", () => {
-    // A judge at a cap still sees both halves of the story: the default's 2 regressions, then a setting with none
-    // (Gate 3 review, 15 Nov 2026). Production, 15 Nov 2026, 15:19 IST, run 43701101659 (docs/LIVE_RUNS.md).
+    // A judge at a cap still sees both halves of the story: the default's 2 regressions, then a setting with none.
+    // Production, 15 Nov 2026, 15:19 IST, run 43701101659.
     const views = recordedLiveViews();
     expect(views.map((v) => [v.variant, v.date, v.regression])).toEqual([
       ["main", "14 Nov 2026", true],
@@ -1105,7 +1105,7 @@ describe("live: the recorded live check", () => {
           check.counts[verdict],
         );
       // Never a reply: each result is the scenario, its verdict and whether it was confirmed, and only a regression
-      // keeps Modelpin's one-line explanation, copied from the run's public log (audit 16 Nov 2026, M-4).
+      // keeps Modelpin's one-line explanation, copied from the run's public log.
       for (const r of check.results) {
         const keys = Object.keys(r).sort();
         expect(keys).toEqual(

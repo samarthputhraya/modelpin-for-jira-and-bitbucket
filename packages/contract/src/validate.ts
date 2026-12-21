@@ -1,5 +1,5 @@
-// Validates a parsed event against the v1 schema with the precompiled validator (src/generated, DECISIONS,
-// 9 Nov 2026). Error strings carry JSON paths and ajv's message only, never instance values.
+// Validates a parsed event against the v1 schema with the precompiled validator (src/generated).
+// Error strings carry JSON paths and ajv's message only, never instance values.
 
 import validate from "./generated/validate-event";
 import type { ModelpinEvent } from "./types";

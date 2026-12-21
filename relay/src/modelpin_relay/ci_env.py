@@ -1,7 +1,7 @@
-"""Which CI the relay runs in, and the event's `source` block (BUILD_BRIEF 8.2).
+"""Which CI the relay runs in, and the event's `source` block.
 
 Bitbucket Pipelines is detected by `BITBUCKET_BUILD_NUMBER`, GitHub Actions by `GITHUB_ACTIONS=true`; anything
-else is `local`. URL shapes for Bitbucket were confirmed in spike S3 (`<origin>/pipelines/results/<build>`,
+else is `local`. URL shapes for Bitbucket were confirmed in a test pipeline (`<origin>/pipelines/results/<build>`,
 `<origin>/pull-requests/<id>`). On GitHub `pull_request` events, `GITHUB_SHA` is a merge commit, so the head
 commit, number and URL come from the event payload file.
 """

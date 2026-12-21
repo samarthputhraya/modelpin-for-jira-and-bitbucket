@@ -1,4 +1,4 @@
-// Shared copy rules (BUILD_BRIEF 3.6, docs/DESIGN_SPEC.md sections 3.1, 3.2 and 8). Pure functions only.
+// Shared copy rules. Pure functions only.
 
 import type { CheckPayload, EventSource, Outcome } from "@modelpin/contract";
 
@@ -136,7 +136,7 @@ export function allRegressionsConfirmed(check: CheckPayload): boolean {
   );
 }
 
-/** The outcome sentence (design spec 3.1) without the release part, which needs context (phase 2). */
+/** The outcome sentence without the release part, which needs context. */
 /** `which`: "this" when an earlier check is opened from Run history, so a check that gave no result isn't called the
  *  last one. */
 export function outcomeSentence(
@@ -146,7 +146,7 @@ export function outcomeSentence(
   const to = check.to_model;
   const n = comparedCount(check);
   const outcome: Outcome = check.outcome;
-  // When some scenarios couldn't be measured, N counts only measured ones and the rest are named (copy review).
+  // When some scenarios couldn't be measured, N counts only measured ones and the rest are named.
   const missing = unmeasurable(check);
   const measured = missing > 0 ? n - check.counts.insufficient_evidence : n;
   const more =
@@ -160,7 +160,7 @@ export function outcomeSentence(
         ? ", confirmed on a second set of runs"
         : ", each confirmed on a second set of runs"
       : "";
-    // "3 of 8 scenarios regressed": a ratio a manager reads at once (copy review, 9 Nov 2026).
+    // "3 of 8 scenarios regressed": a ratio a manager reads at once.
     return `${r} of ${plural(measured, "scenario")} regressed moving to ${to}${confirmed}.${more}`;
   }
   if (outcome === "clean") {
@@ -214,12 +214,12 @@ export function logName(
   return runLabel(source.ci, source.build_number);
 }
 
-/** A live demo check that measured nothing spends the demo pipeline's shared credit if it's run again (H-1). */
+/** A live demo check that measured nothing spends the demo pipeline's shared credit if it's run again. */
 const LIVE_NOTHING_MEASURED =
   "If Anthropic refused the demo pipeline's calls, another live check may fail the same way. The recorded live checks on the Modelpin page show what a check finds.";
 
 /** What to do after a run that couldn't be measured or gave no result, named for the CI it ran in. `live`: the live
- *  demo's, where running it again spends another of the site's checks on the demo pipeline's credit (H-1). */
+ *  demo's, where running it again spends another of the site's checks on the demo pipeline's credit. */
 export function nextStep(
   check: CheckPayload,
   source: Pick<EventSource, "ci" | "build_number"> | null | undefined,
@@ -366,7 +366,7 @@ export function plainCoverageNotes(notes: readonly string[]): string[] {
     let plain: string;
     if (RELAY_JUDGE_NOTE.test(n)) {
       if (modelpinSaysWhy) continue;
-      // The relay infers this note from missing scores, so it can't say why they're missing (ux copy review, 6 Dec).
+      // The relay infers this note from missing scores, so it can't say why they're missing.
       plain = MEANING_NO_SCORES;
     } else if (/^semantic judge \(no `?judge_model`? configured\)/i.test(n))
       plain = MEANING_NOT_SET;
@@ -393,7 +393,7 @@ export function plainCoverageNotes(notes: readonly string[]): string[] {
 }
 
 /**
- * The work item box's one line of what a check didn't measure (design pass, 6 Dec 2026, item 8), from the same notes
+ * The work item box's one line of what a check didn't measure, from the same notes
  * as plainCoverageNotes, as short phrases: "changes in meaning", "what 2 of 8 scenarios say (they call no tool)".
  * A note it has no phrase for, and the `others` lines the full list adds (match overrides, a shortened run), are
  * counted, never dropped. Null when there is nothing to say.
@@ -440,7 +440,7 @@ export function briefCoverage(
 /**
  * A pull request or build URL, only if it points into the repository the event names: bitbucket.org/<workspace>/
  * <repo>/ or github.com/<owner>/<repo>/. Anything else is shown as text, never linked, so an event can't put a
- * link to some other site into an app-authored comment (security review F1).
+ * link to some other site into an app-authored comment.
  */
 export function repositoryUrl(
   repoKey: string,
@@ -471,7 +471,7 @@ export function repositoryUrl(
 /**
  * An identifier (a model ID, a repository name) with a zero-width break chance after "/", "." and "_" and inside camel
  * case, but only in a run of more than 18 characters with no hyphen or space to wrap at, so it wraps in a narrow table
- * cell instead of widening its column past the page (Gate 2, 15 Nov 2026: one scanned class name pushed Owner and Work
+ * cell instead of widening its column past the page (one scanned class name once pushed Owner and Work
  * item off a laptop screen). Hyphenated IDs, which wrap already, keep their exact characters when copied (copy
  * review: "gpt-5.4-nano-2026-03-17" must paste as written). Display only: never stored or compared.
  */
@@ -490,7 +490,7 @@ export function softBreaks(text: string): string {
 
 /**
  * A file path or branch from a repository a Jira admin scanned is a stranger's text: it may hold spaces, sentences or
- * bidirectional controls that read as Modelpin's own words on a work item (security review S1, 15 Nov 2026). Shown
+ * bidirectional controls that read as Modelpin's own words on a work item. Shown
  * only when it is plain: letters, digits and . _ @ + - in "/"-separated parts, at most 200 characters (a branch also
  * at most 100).
  */

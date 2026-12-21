@@ -1,4 +1,4 @@
-// Bitbucket's merge gate reads the decision recorded in Jira (DECISIONS, 10 Dec 2026, item 3). `modelpin-relay
+// Bitbucket's merge gate reads the decision recorded in Jira. `modelpin-relay
 // decision` sends a signed query (schema/modelpin-decision-query.v1.schema.json) from the pipeline; this answers it
 // from what Jira already stores, and nothing is written. Pure: the adapter reads the three rows.
 //

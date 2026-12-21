@@ -1,4 +1,4 @@
-// QUALITY_REVIEW_4, C-01: a team's pipeline usually checks a pull request before any scan, so its work item opens
+// A team's pipeline usually checks a pull request before any scan, so its work item opens
 // with an undated title, no due date and a two-line description (KAN-9 on production, 18 Nov 2026), while the live
 // demo's opens from a scan with all three. A later scan completes it, touching only what is still the app's own.
 
@@ -173,7 +173,7 @@ describe("a check that opens the work item once the date is known", () => {
   });
 });
 
-// Code review of release A, 18 Nov 2026 (M2): a 400 for a field the edit screen doesn't carry, the due date or the
+// A 400 for a field the edit screen doesn't carry, the due date or the
 // description, used to stop the whole fill, or every scan after it.
 describe("setting what Jira accepts", () => {
   const update: FillUpdate = {
@@ -245,7 +245,7 @@ describe("who changed what, from Jira's changelog", () => {
     ).toEqual(new Set(["duedate"]));
   });
 
-  // Code review of release A (L3): only 1,000 entries are read, oldest first.
+  // Only 1,000 entries are read, oldest first.
   it("counts every field as a person's when the history wasn't read to its end", () => {
     expect(changedFields([entry("app", "summary")], false)).toEqual(
       new Set(["summary", "duedate", "description"]),

@@ -1,4 +1,4 @@
-// The `migration` and `checkrun` Custom Entity rows (BUILD_BRIEF 7.5 as corrected in docs/DESIGN_SPEC.md 7):
+// The `migration` and `checkrun` Custom Entity rows:
 // times are float epoch milliseconds, and an attribute with no value is left out, never written as "".
 
 import type { CheckEvent, WatchModel } from "@modelpin/contract";
@@ -97,7 +97,7 @@ export function baseSummary(repoKey: string, model: string): string {
 
 /**
  * The model as an earlier scan described it, from the facts its row keeps, for a check that opens the work item once
- * the retirement date is known (QUALITY_REVIEW_4, C-01): the work item then opens as a scan's would. Null before any
+ * the retirement date is known: the work item then opens as a scan's would. Null before any
  * scan gave a date. The row keeps neither the files that name the model nor who named the successor, so those are left
  * out; the command tests the named successor, as Modelpin's own does.
  */

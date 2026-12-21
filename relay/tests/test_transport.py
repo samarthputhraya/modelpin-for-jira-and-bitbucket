@@ -1,4 +1,4 @@
-"""Sending: retries, signatures and what is never retried (BUILD_BRIEF 8.1). No network: a fake opener."""
+"""Sending: retries, signatures and what is never retried. No network: a fake opener."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-// The ingest queue (BUILD_BRIEF 7.2): only the event id is pushed; the event itself waits in KVS, because async
+// The ingest queue: only the event id is pushed; the event itself waits in KVS, because async
 // events carry at most 100 KB each for consumers with a timeout over 55 seconds.
 
 import { Queue } from "@forge/events";

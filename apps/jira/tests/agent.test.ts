@@ -568,7 +568,7 @@ describe("Rovo agent answers", () => {
     ).toBe(
       "Nothing was recorded. A go on SUP-6 needs its warning read first, because the latest check's outcome isn't No regression. Select Record decision in the work item's Model migration box or panel.",
     );
-    // From the retirement day on there's no pin, from chat either (review of 27 Nov 2026).
+    // From the retirement day on there's no pin, from chat either.
     expect(
       decisionAnswer("SUP-6", { ok: false, error: "no-pin" }).message,
     ).toBe(

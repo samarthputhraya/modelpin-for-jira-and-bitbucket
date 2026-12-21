@@ -1,5 +1,5 @@
 // Finding the migration behind a work item, shared by the panel (domain/panel.ts) and the decision control
-// (domain/decision.ts). BUILD_BRIEF 7.6 read rule: the browse check runs as the user before anything stored is
+// (domain/decision.ts). The read rule: the browse check runs as the user before anything stored is
 // read, so a user who can't see the work item learns nothing, not even whether it is a migration.
 
 import type { MigrationRow } from "./migration";
@@ -50,7 +50,7 @@ export async function findMigration(
   const row =
     id && MIGRATION_ID.test(id) ? await ports.migrationById(id) : null;
   // The property is only a hint: the row must belong to this very work item, checked as the user, so a
-  // property copied onto another work item shows nothing (security review, 9 Nov 2026).
+  // property copied onto another work item shows nothing.
   const bound =
     row?.issueKey && ISSUE_KEY.test(row.issueKey)
       ? await ports.sameWorkItem(row.issueKey, issueKey)
@@ -61,7 +61,7 @@ export async function findMigration(
 }
 
 /** Only a record from this migration's own repository and model is used: the panel, getRun, the decision and the
- *  move all check it (security reviews, 10 Nov 2026). */
+ *  move all check it. */
 export function belongsTo(record: RunRecord, row: MigrationRow): boolean {
   return (
     record.source.repo_key === row.repoKey &&

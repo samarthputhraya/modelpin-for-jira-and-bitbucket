@@ -162,7 +162,7 @@ describe("start page", () => {
         .statusCode,
     ).toBe(400);
     expect((await start(ports().p, get("v1.abc"))).statusCode).toBe(400);
-    // Only the exact form: stray characters, which Node's decoder would skip, refuse the ticket (21 Nov, B10).
+    // Only the exact form: stray characters, which Node's decoder would skip, refuse the ticket.
     expect((await start(ports().p, get(`${SEALED}!`))).statusCode).toBe(400);
     expect(
       (await start(ports().p, get(`v1.${"=".repeat(4)}${SEALED.slice(3)}`)))
@@ -208,7 +208,7 @@ describe("start page", () => {
     expect((await start(flaky.p, get())).statusCode).toBe(303);
   });
 
-  // Audit 16 Nov 2026 (D5-2, G-5): a revoked token, a disabled workflow or a missing branch said "Reload this page in a
+  // A revoked token, a disabled workflow or a missing branch said "Reload this page in a
   // minute", which can't help; a 401 happened on production on 15 Nov. Only a passing failure says to reload.
   it("sends the admin back to cancel when GitHub refuses for good, and to reload only when it may pass", async () => {
     for (const status of [401, 404, 422]) {
@@ -241,8 +241,7 @@ describe("start page", () => {
     expect(dispatched).toHaveLength(1);
   });
 
-  // H-1 (QUALITY_REVIEW_4; SAM, 19 Nov 2026: "the January cap of about 6 live checks a day"), from 1 Dec since the audit
-  // of 21 Nov (B2): to 15 Feb 2027 the demo pipeline runs 6 live checks a day across all sites and 3 a site, so no
+  // From 1 Dec 2026 to 15 Feb 2027 the demo pipeline runs 6 live checks a day across all sites and 3 a site, so no
   // month's credit runs out and one site can't use a day's checks by itself.
   it("from 1 Dec to 15 Feb, caps the day at 6 live checks across all sites and each site at 3", async () => {
     expect(runsPerDay("2026-11-30")).toBe(RUNS_PER_DAY);
@@ -278,14 +277,14 @@ describe("start page", () => {
     const refused = await start(full.p, get(ticket(9)));
     expect(refused.statusCode).toBe(429);
     expect(refused.body).toContain("until 16:00 UTC");
-    // A slot given back earlier in the day is found again, whatever was taken after it (audit 21 Nov, B11).
+    // A slot given back earlier in the day is found again, whatever was taken after it.
     const gap = ports({ nowMs: () => jan });
     for (const n of [0, 2, 3]) gap.slots.add(`${day}:${n}`);
     expect((await start(gap.p, get(ticket(9)))).statusCode).toBe(303);
     expect(gap.slots.has(`${day}:1`)).toBe(true);
   });
 
-  // Audit 21 Nov 2026, B1: two free sites could take all 6 of a January day in minutes. The day's checks open 2 at a
+  // Two free sites could take all 6 of a January day in minutes. The day's checks open 2 at a
   // time, every 8 hours of the UTC day, and one not used stays open for later.
   it("opens the capped day's live checks 2 at a time, every 8 hours (UTC), keeping unused ones", async () => {
     expect(runsOpen(Date.parse("2026-11-30T23:00:00Z"))).toEqual({
@@ -421,7 +420,7 @@ describe("start page", () => {
     expect((await start(broken.p, get())).statusCode).toBe(503);
     expect(broken.claimed.size).toBe(0);
     expect(broken.dispatched).toHaveLength(0);
-    // Audit 16 Nov 2026 (D5-3): a storage error on the ticket's own claim escaped as an unhandled rejection, so the
+    // A storage error on the ticket's own claim escaped as an unhandled rejection, so the
     // visitor got no sentence at all.
     const unclaimable = ports({
       claim: async () => {

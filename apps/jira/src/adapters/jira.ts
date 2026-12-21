@@ -1,5 +1,5 @@
-// Jira REST calls the consumer makes as the app (asUser() isn't available in consumers; BUILD_BRIEF 7.3).
-// Endpoints and scopes were looked up with the Forge MCP on 9 Nov 2026; all need read:jira-work or write:jira-work.
+// Jira REST calls the consumer makes as the app (asUser() isn't available in consumers).
+// Endpoints and scopes were looked up in Atlassian's API reference on 9 Nov 2026; all need read:jira-work or write:jira-work.
 
 import api, { route, type Route } from "@forge/api";
 import { withOutcomeLine, type Doc } from "../domain/adf";

@@ -1,8 +1,8 @@
-// App A: the merge check (module `modelpin-merge-check`, BUILD_BRIEF section 6, on merge only) and the pull request
-// card (module `modelpin-pr-card`, feature 7). Both read the same report the same way.
+// App A: the merge check (module `modelpin-merge-check`, on merge only) and the pull request
+// card (module `modelpin-pr-card`). Both read the same report the same way.
 //
-// Reads the pull request's head commit, resolves its full hash (a 12-character hash isn't guaranteed unique;
-// DECISIONS, 8 Nov 2026), then the `modelpin-check` Code Insights report on that commit and, for a regression, its
+// Reads the pull request's head commit, resolves its full hash (a 12-character hash isn't guaranteed unique),
+// then the `modelpin-check` Code Insights report on that commit and, for a regression, its
 // annotations for the first regressed scenario. The decision and the card are the pure `decide` and `cardView` in
 // ./domain. Logs carry the outcome and HTTP statuses only: no hashes, names or report text.
 

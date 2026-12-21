@@ -6,7 +6,7 @@ const MODEL = "gpt-5.4-nano-2026-03-17";
 const EVENT_ID = "9b2f6c1e-4a7d-4e3b-8f10-2c3d4e5f6a7b";
 const RUN_KEY = "a".repeat(64);
 
-describe("storage keys (BUILD_BRIEF 7.5)", () => {
+describe("storage keys", () => {
   const built: [string, string][] = [
     ["migration id", keys.migrationId(REPO, MODEL)],
     ["checkrun", keys.checkrun(RUN_KEY)],

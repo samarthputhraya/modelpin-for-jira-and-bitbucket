@@ -1,4 +1,4 @@
-// Release C (QUALITY_REVIEW_4, C-13): the plan, watched. A product trigger on release changes (created, updated,
+// The plan, watched. A product trigger on release changes (created, updated,
 // released, unreleased, deleted; the app's own changes left out) plans each tracked model in that space again with
 // the grid's own rule (grid.ts nextStepText). When the plan differs from the one Modelpin last saw, one comment on the
 // model's work item mentions the owner and says the new plan: "a change to the release v2.3 in KAN changed the plan
@@ -53,7 +53,7 @@ export function planHash(step: string): string {
 }
 
 const DAY_MS = 86_400_000;
-/** Comments one release change may post (forge-verifier, 19 Nov 2026: a product trigger has 25 seconds). */
+/** Comments one release change may post (a product trigger has 25 seconds). */
 export const PLAN_COMMENTS_PER_EVENT = 5;
 
 function inScope(row: MigrationRow, today: string): boolean {
@@ -150,7 +150,7 @@ export async function watchPlans(
   event: ReleaseEvent | null,
   today: string,
   /** The tab's read: only records a plan with none yet, so it can't take the change a release event is about to
-   *  compare with (audit 21 Nov 2026, D1). The daily run, without it, keeps every record current. */
+   *  compare with. The daily run, without it, keeps every record current. */
   { seedOnly = false }: { seedOnly?: boolean } = {},
 ): Promise<{
   commented: string[];
@@ -181,7 +181,7 @@ export async function watchPlans(
   answer.considered = tracked.length;
   const releases = new Map<string, Promise<Release[] | null>>();
   // The tab's read seeds only missing records: every record is read first, all at once, so the tab spends no release
-  // read and no waiting on a model already recorded (audit 21 Nov 2026, D1; code review, 21 Nov).
+  // read and no waiting on a model already recorded.
   const todo = seedOnly
     ? (
         await Promise.all(
@@ -201,7 +201,7 @@ export async function watchPlans(
   const markerOf = (id: string, issueKey: string, hash: string) =>
     keys.comment(commentKeyOf(id, issueKey, hash));
   for (const { id, row } of todo) {
-    // One model's failure (Jira or storage) leaves the others watched (code review, 21 Nov 2026).
+    // One model's failure (Jira or storage) leaves the others watched.
     try {
       const key = row.projectKey!;
       if (!releases.has(key))
@@ -228,7 +228,7 @@ export async function watchPlans(
           continue;
         }
         // Two release changes at once (Load sample creates two releases) would both see the old plan and both post the
-        // same comment: one holds the migration, and reads the record again once it does (audit 21 Nov 2026, B4).
+        // same comment: one holds the migration, and reads the record again once it does.
         if (!(await ports.claimPlan(id))) continue;
         try {
           const now = await ports.getPlan(id);
@@ -241,7 +241,7 @@ export async function watchPlans(
             .then((o) => ({ owner: o, failed: false }))
             .catch(() => ({ owner: null, failed: true }));
           const commentKey = commentKeyOf(id, issueKey, hash);
-          // A plan that comes back after moving away is a new change to tell (code review, 21 Nov 2026).
+          // A plan that comes back after moving away is a new change to tell.
           await ports
             .deleteMarker(markerOf(id, issueKey, now?.hash ?? seen.hash))
             .catch(() => undefined);

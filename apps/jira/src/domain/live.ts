@@ -1,4 +1,4 @@
-// The live demo (docs/HERO_PLAN.md section 7; docs/LIVE_RUNS.md): a Jira admin starts a real Modelpin check of the
+// The live demo: a Jira admin starts a real Modelpin check of the
 // public demo repository from the Modelpin page. The app makes no outside call: the admin's browser opens a small
 // trigger page, which starts the public pipeline, and the pipeline reports here through the signed web trigger.
 //
@@ -35,7 +35,7 @@ import {
 
 /** The public demo repository the pipeline checks. Results for it are accepted only through a live request. */
 export const LIVE_DEMO_REPO = "github:samarthputhraya/support-bot";
-/** The model the demo repository declares: Anthropic retires it on 30 Nov 2026 (docs/LIVE_RUNS.md). */
+/** The model the demo repository declares: Anthropic retired it on 30 Nov 2026. */
 export const LIVE_DEMO_MODEL = "claude-sonnet-4-5-20250929";
 /** Anthropic's retirement date for it (deprecations page, read 12 Nov 2026). */
 export const LIVE_DEMO_RETIRES = "2026-11-30";
@@ -59,26 +59,26 @@ export const LIVE_WINDOW_MS = 30 * 60_000;
 export const LIVE_RUNS_PER_DAY = 5;
 /** A scan from the demo repository lists one model; a few more are tolerated, never hundreds. */
 export const LIVE_MAX_MODELS = 3;
-/** From the click to the evidence: 1 min 55 s and 2 min 26 s on the first two live checks, 12 Nov 2026 (LIVE_RUNS). */
+/** From the click to the evidence: 1 min 55 s and 2 min 26 s on the first two live checks, 12 Nov 2026. */
 export const LIVE_EXPECTED_MINUTES = 2;
 /**
  * The scan arrived 46 and 55 seconds after the click. With none 3 minutes after the click, the start page most likely
  * refused (the demo pipeline's daily limit, or GitHub didn't start the run), and Jira can't learn that, so the page
- * says so and offers to cancel instead of waiting 30 minutes (defect review, 12 Nov 2026).
+ * says so and offers to cancel instead of waiting 30 minutes.
  */
 export const LIVE_SCAN_DUE_MS = 3 * 60_000;
 /**
- * The check arrives about a minute after the scan (1 min 49 s to 2 min 26 s after the click, LIVE_RUNS). With none 10
+ * The check arrives about a minute after the scan (1 min 49 s to 2 min 26 s after the click). With none 10
  * minutes after the scan, the run most likely stopped (a failed send, or the job's 15-minute limit), so the page says
- * so and lets the admin close it instead of holding the site for 30 minutes (audit 16 Nov 2026, D3-1 and D4-5).
+ * so and lets the admin close it instead of holding the site for 30 minutes.
  */
 export const LIVE_CHECK_LATE_MS = 10 * 60_000;
 /** Live checks the demo pipeline runs in one UTC day across every site (apps/live-start, RUNS_PER_DAY). */
 export const LIVE_PIPELINE_PER_DAY = 15;
 /**
  * From 1 Dec 2026 to the weeks after judging (UTC days, inclusive): the start page runs 6 live checks a day across all
- * sites, opening 2 every 8 hours, and 3 a site, so no month's credit runs out (H-1, QUALITY_REVIEW_4; SAM, 19 Nov
- * 2026; from 1 Dec since the audit of 21 Nov, B1 and B2). The page counts and says the same numbers (apps/live-start,
+ * sites, opening 2 every 8 hours, and 3 a site, so no month's credit runs out.
+ * The page counts and says the same numbers (apps/live-start,
  * runsPerDay, runsPerSitePerDay and runsOpen), so it never offers a check the site can't start.
  */
 export const LIVE_JUDGING_FROM = "2026-12-01";
@@ -99,7 +99,7 @@ export function livePipelinePerDay(utcDay: string): number {
 
 /**
  * Whether the live demo's model has retired for the viewer: on their own date when the page sent it (the Models table
- * uses the same), else on the UTC date, so the live check's intro and the table never disagree (audit 21 Nov, G5).
+ * uses the same), else on the UTC date, so the live check's intro and the table never disagree.
  */
 export function liveDemoRetired(
   viewerDay: string | undefined,
@@ -113,7 +113,7 @@ export function liveDemoRetired(
 export const LIVE_SUMMARY_PREFIX = "[Live demo]";
 
 /** How a comment about a model starts when the model isn't the team's own: "Sample data: " or "Live demo: " (the demo
- *  bot's; code review, 21 Nov 2026), so a mention never reads as the team's own deadline. */
+ *  bot's), so a mention never reads as the team's own deadline. */
 export function originNote(row: { sample: boolean; repoKey: string }): Node[] {
   if (row.sample) return [text("Sample data: ")];
   return isLiveRepo(row.repoKey) ? [text("Live demo: ")] : [];
@@ -138,8 +138,8 @@ export function withLiveNote(description: Doc): Doc {
 //
 // A Jira admin names a public GitHub repository, and the demo pipeline runs `modelpin watch --scan` on it: Modelpin
 // reads the repository's files for model IDs and gives each the retirement facts in the registry shipped with it. No
-// model is called, so a scan spends no API credit (Gate 2 review, 14 Nov 2026, item 3: the work item is
-// about the visitor's own code, not a demo bot). It travels like a live check: a request, a sealed ticket, the start
+// model is called, so a scan spends no API credit, and the work item is about the visitor's own code, not a demo bot.
+// It travels like a live check: a request, a sealed ticket, the start
 // page, one result signed for that request. Its work items say "[Repository scan]" and can be removed from Setup.
 
 /** Repository scans a site may start in one UTC day. They call no model, so the cap is only against misuse. */
@@ -152,9 +152,9 @@ export const LIVE_SCAN_EXPECTED_MINUTES = 1;
 export const LIVE_SCAN_ROWS_SHOWN = 20;
 export const SCAN_SUMMARY_PREFIX = "[Repository scan]";
 /**
- * Public LLM apps to scan in one click, for a visitor with no repository of their own to hand (second review, 14
- * Nov 2026, item 4). From the 11 Nov study (docs/STUDY_RETIRING_MODELS.md), each scanned through the pipeline on 14
- * Nov with SAM's yes, at the study's own commit (LIVE_RUNS "Repository scans"): runs 43612914258 (3631d65: gpt-4o and
+ * Public LLM apps to scan in one click, for a visitor with no repository of their own to hand. From the 11 Nov
+ * study of public apps that call retiring models, each scanned through the pipeline on 14 Nov, at the study's
+ * own commit: runs 43612914258 (3631d65: gpt-4o and
  * gpt-4o-mini, 14 Jan 2027; gpt-3.5-turbo retired) and 43613547750 (a74ac65: gpt-4o, 14 Jan 2027; gpt-3.5-turbo
  * retired). om-ai-lab/OmAgent held too but is left out: most of its 11 IDs were class names.
  */
@@ -765,7 +765,7 @@ export interface LiveRequestView {
   checkDueBy: number | null;
   /**
    * The web trigger let a result in. With the stage still "waiting", Jira hasn't finished applying it, so the start
-   * page didn't refuse (audit 16 Nov 2026, D5-1).
+   * page didn't refuse.
    */
   received: boolean;
 }
@@ -798,7 +798,7 @@ export function checkSentence(check: unknown): string | null {
 
 /**
  * The outcome lozenge, in the panel's status words (panel.ts statusOf), and the panel's sentence beside it, so the
- * block always says what wasn't measured (copy review, 13 Nov 2026). `sentence` is null when the check can't be read.
+ * block always says what wasn't measured. `sentence` is null when the check can't be read.
  */
 export function liveResult(
   outcome: string,
@@ -847,13 +847,13 @@ export function liveResult(
 /**
  * A finished live check, kept for a site that can't run one: live checks aren't set up, its 5 for the day are used, or
  * one ended without a result because the start page refused (the demo pipeline's 15 a day, or its credit). Without it
- * the page was a dead end there (Gate 2 review, 14 Nov 2026, item 4).
+ * the page was a dead end there.
  *
- * The fifth live check: 14 Nov 2026, 16:36 IST, from Modelpin's development site, GitHub run 43588435474
- * (docs/LIVE_RUNS.md). Only Modelpin's verdicts, read from that site's page the same day: 2 regressions, each
+ * The fifth live check: 14 Nov 2026, 16:36 IST, from Modelpin's development site, GitHub run 43588435474.
+ * Only Modelpin's verdicts, read from that site's page the same day: 2 regressions, each
  * confirmed on a second set of runs, and the other 6 scenarios unchanged. No reply is kept. The two regressions'
  * explanations are Modelpin's own words, copied from that run's public log (step "Check the replacement", read 17 Nov 2026), so the
- * table can say what changed (audit 16 Nov 2026, M-4).
+ * table can say what changed.
  */
 export const RECORDED_LIVE_CHECK = {
   date: "2026-11-14",
@@ -906,9 +906,9 @@ export const RECORDED_LIVE_CHECK = {
 
 /**
  * The first production live check: 15 Nov 2026, 15:19 IST, on a production install of Modelpin for Jira 3.1.0, the
- * rules as steps in order against claude-sonnet-5-5, GitHub run 43701101659 (docs/LIVE_RUNS.md). Its verdicts, read
+ * rules as steps in order against claude-sonnet-5-5, GitHub run 43701101659. Its verdicts, read
  * from the check's comment through Jira's API the same day: all 8 scenarios unchanged, none unmeasured. Shown after
- * the first, so a site that can't run a live check still sees a setting with no regression (Gate 3 review).
+ * the first, so a site that can't run a live check still sees a setting with no regression.
  */
 export const RECORDED_PASSING_CHECK: typeof RECORDED_LIVE_CHECK = {
   date: "2026-11-15",
@@ -977,7 +977,7 @@ export function recordedLiveView(
       checkSentence(check),
       !!runUrl,
     ),
-    // Its columns say recorded, so it never reads as this site's check when both are on the page (copy review).
+    // Its columns say recorded, so it never reads as this site's check when both are on the page.
     agreement: compared && {
       ...compared,
       hereColumn: "Recorded check",
@@ -1052,7 +1052,7 @@ export function liveRequestView(
     run.createdAt >= request.createdAt &&
     run.toModel === request.replacement;
   // A scan without its check stays "scanned" only while the request is open: after 30 minutes the page stops waiting
-  // and offers a new check (defect review, 12 Nov 2026: it used to wait forever).
+  // and offers a new check (it used to wait forever).
   const stage: LiveStage = applied
     ? "checked"
     : !isOpen(request, nowMs)
@@ -1175,7 +1175,7 @@ export async function removeLiveStep(
     !request
   )
     return { ok: false, error: "not-loaded" };
-  // Removing while a check runs would bring its results back without their work item (defect review, 12 Nov 2026).
+  // Removing while a check runs would bring its results back without their work item.
   if (request && isRunning(request, ports.nowMs()))
     return { ok: false, error: "running" };
   if (step === 1) {

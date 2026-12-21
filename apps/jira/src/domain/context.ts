@@ -1,5 +1,5 @@
-// The context block (docs/DESIGN_SPEC.md 3.3): who owns the switch, which work item makes it, and which work was
-// built on the model. Every row carries its source label (brief 2 rule 6). Pure: owners and work item summaries
+// The context block: who owns the switch, which work item makes it, and which work was
+// built on the model. Every row carries its source label. Pure: owners and work item summaries
 // are read as the viewing user, so a row never shows or hints at something they can't see. No name or account id
 // is stored; the frontend renders the owner from the account id with UI Kit's User component.
 

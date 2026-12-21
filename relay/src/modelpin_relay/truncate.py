@@ -1,4 +1,4 @@
-"""Keeps the event body under 180,000 bytes (BUILD_BRIEF 5.2).
+"""Keeps the event body under 180,000 bytes.
 
 Order: shorten migration_report_markdown (down to nothing), then the example strings (then the examples
 themselves), then drop unchanged results. Counts always describe the whole run. Whatever was cut is listed in

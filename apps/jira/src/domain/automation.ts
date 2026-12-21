@@ -1,4 +1,4 @@
-// Outputs of the two Jira Automation actions (automation:actionProvider; QUALITY_REVIEW_2 section 7, decision 3). They
+// Outputs of the two Jira Automation actions (automation:actionProvider). They
 // answer what the Rovo agent's two read actions answer, from the same views the panel and the Retiring models tab
 // render, read as the rule's connection user. Automation accepts only flat outputs (string, integer, number, boolean),
 // so lists become one line per item, and every line keeps its source, what wasn't measured, and the verdict's own word.
@@ -17,7 +17,7 @@ export function failure(message: string): AutomationFailure {
   return { errors: [{ message }] };
 }
 
-// Each message says what happened, what it means for the rule, and the next step (copy review, 10 Nov 2026).
+// Each message says what happened, what it means for the rule, and the next step.
 export const CONSENT_MESSAGE =
   "Modelpin can't read Jira as the user this rule runs as, so the rule stopped. Ask that user to open Apps, then Modelpin, and allow access when Jira asks; then run the rule again.";
 
@@ -50,7 +50,7 @@ function source(text: string): string {
 /**
  * Automation outputs are plain text, but a rule can put them where markup renders: a comment (wiki markup), a Slack
  * message or an email. Scenario ids, model ids and explanations come from CI, so the characters that build a link,
- * a mention, an image, a macro, a table or an HTML tag are swapped for plain ones (security review, 10 Nov 2026).
+ * a mention, an image, a macro, a table or an HTML tag are swapped for plain ones.
  * A bare URL can still be auto-linked where it's posted, but it can't be disguised as other text.
  */
 const MARKUP: Record<string, string> = {
@@ -194,7 +194,7 @@ const SAMPLE_NOTE =
 const CONFIRMED_ALL = "Each regression was confirmed on a second set of runs.";
 
 /** "3 regressions, 1 minor change, 4 unchanged, 0 not compared", from the panel's badges. "Not compared" counts
- *  scenarios, so it isn't read against the Not measured paragraph about what the check can't see (D1, 11 Nov 2026). */
+ *  scenarios, so it isn't read against the Not measured paragraph about what the check can't see. */
 const COUNT_WORDS: Record<string, [string, string]> = {
   Regressions: ["regression", "regressions"],
   "Minor changes": ["minor change", "minor changes"],
@@ -276,7 +276,7 @@ export function evidenceOutputs(
   // Sample data says so first, so no output can pass it off as this site's (agent, 10 Nov 2026).
   const summary = v.sample ? `${SAMPLE_NOTE} ${v.summary}` : v.summary;
   const counts = run ? countsText(run) : null;
-  // A live demo work item holds checks of every prompt, so its check says which one (code review, 15 Nov 2026).
+  // A live demo work item holds checks of every prompt, so its check says which one.
   const on = run?.prompt
     ? `, on the ${run.prompt.charAt(0).toLowerCase()}${run.prompt.slice(1)}`
     : "";

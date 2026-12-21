@@ -1,4 +1,4 @@
-"""Repository identity for `--ci local` (BUILD_BRIEF 5.2), against a throwaway git repository."""
+"""Repository identity for `--ci local`, against a throwaway git repository."""
 
 from __future__ import annotations
 

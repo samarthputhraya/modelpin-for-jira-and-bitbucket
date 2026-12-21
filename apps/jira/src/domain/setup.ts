@@ -1,4 +1,4 @@
-// The Setup tab's logic (BUILD_BRIEF 7.6, docs/DESIGN_SPEC.md 4.3), pure behind ports so the admin gate is
+// The Setup tab's logic, pure behind ports so the admin gate is
 // tested for every action. Only Jira admins (Administer Jira) see the URL, the secret state or health, or change
 // anything; the check runs server-side on every call, never through display conditions.
 // Nothing here logs a secret, the web trigger URL or a user: log lines carry the action and its outcome only.
@@ -55,7 +55,7 @@ export interface SetupPorts {
     value: string,
     mode: "create" | "rotate",
   ): Promise<"stored" | "exists">;
-  /** 32 random bytes, hex-encoded (BUILD_BRIEF 5.1). */
+  /** 32 random bytes, hex-encoded. */
   randomSecret(): string;
   readConfig(): Promise<StoredConfig>;
   writeConfig(config: StoredConfig): Promise<void>;
@@ -88,7 +88,7 @@ const INVALID = {
   next: `Check that the pipeline installs modelpin-relay ${RELAY_VERSION} as in step 3.`,
 };
 
-/** DESIGN_SPEC 4.3 step 7. Reasons that mean the same thing to an admin share a label and a next step. */
+/** Reasons that mean the same thing to an admin share a label and a next step. */
 export const REJECT_LABELS: Record<
   RejectReason,
   { label: string; next: string }

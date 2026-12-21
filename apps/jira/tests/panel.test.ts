@@ -117,7 +117,7 @@ describe("work item panel: check outcomes", () => {
     expect(check.message?.lines.at(-1)).toBe(
       "Fix the prompt or code and run the pipeline again, or test another model, before the switch ships.",
     );
-    // The table doesn't repeat it either (copy pass, 10 Nov 2026).
+    // The table doesn't repeat it either.
     expect(
       check.scenarios.filter((s) => /confirmed/i.test(s.whatChanged)),
     ).toEqual([]);
@@ -171,7 +171,7 @@ describe("work item panel: check outcomes", () => {
     expect(view.check!.notMeasured).toContain(
       "refund_request accepted with superset matching, set in its scenario file.",
     );
-    // The box's one line counts the override it has no phrase for (design pass, 6 Dec 2026, item 8).
+    // The box's one line counts the override it has no phrase for.
     expect(view.check!.notMeasuredBrief).toBe(
       "Not measured: changes in meaning, what 2 of 4 scenarios say (they call no tool), and 1 more.",
     );
@@ -216,7 +216,7 @@ describe("work item panel: check outcomes", () => {
     });
   });
 
-  // H-1 (QUALITY_REVIEW_4): a live demo check that measured nothing (Anthropic refused the demo pipeline's calls, its
+  // A live demo check that measured nothing (Anthropic refused the demo pipeline's calls, its
   // credit used up, say) told the admin to run it again, which spends another of the site's checks on the same refusal.
   it("for the live demo, says another live check may fail the same way, and where the recorded ones are", () => {
     const event = checkFrom("setup-failure");
@@ -312,7 +312,7 @@ describe("work item panel: rules", () => {
       "Retires 10 Nov 2026 · 1 day left",
     );
     // The vendor switches the model off that day (copy.ts, hasPassed), as the status and the title already say
-    // (audit 16 Nov 2026, D3-5: "Retired" and "Retires today" side by side on 30 Nov).
+    // ("Retired" and "Retires today" were side by side on 30 Nov).
     expect(retirementLine(row("2026-11-09"), NOW)?.text).toBe(
       "Retired 9 Nov 2026",
     );
@@ -442,7 +442,7 @@ describe("work item panel: loading and access", () => {
   });
 
   // The lozenge on the closed box (handlers/status.ts): the box's own status, and nothing for a viewer who can't
-  // browse the work item or a malformed key, whoever sends it (SPIKES W1).
+  // browse the work item or a malformed key, whoever sends it.
   it("gives the closed box the status the open box shows, and nothing without access", async () => {
     const world = await storedWorld();
     const key = world.migrations.get(MIGRATION)!.issueKey!;
@@ -472,7 +472,7 @@ describe("work item panel: loading and access", () => {
     expect(calls).toEqual([]);
   });
 
-  // Code review of release B, 19 Nov 2026 (finding 8): a space with a component named like its key ("KAN") must not
+  // A space with a component named like its key ("KAN") must not
   // make that component's lead the owner of a model added by hand.
   it("looks up an added model's owner as the space lead, never a component named after the space", async () => {
     const world = new FakeWorld();
@@ -591,7 +591,7 @@ describe("work item panel: loading and access", () => {
         error: "not-migration",
       });
   });
-  it("still shows the evidence when the releases or the owner can't be read (defect review, 9 Nov 2026)", async () => {
+  it("still shows the evidence when the releases or the owner can't be read", async () => {
     const world = await storedWorld();
     const key = world.migrations.get(MIGRATION)!.issueKey!;
     const failing = {
@@ -684,7 +684,7 @@ describe("work item panel: loading and access", () => {
   });
 });
 
-// C3, U6 and the copy pass: on the [Live demo] work item a judge can't open a pull request on the demo repository, nor
+// On the [Live demo] work item a judge can't open a pull request on the demo repository, nor
 // run its workflow again.
 describe("work item panel: the live demo", () => {
   const liveRow: MigrationRow = {
@@ -740,7 +740,7 @@ describe("work item panel: the live demo", () => {
   });
 });
 
-// Second review of 3.21.0 (27 Nov 2026): after a no-go the box said "Add one so the switch can ship in time" while
+// After a no-go the box said "Add one so the switch can ship in time" while
 // the grid said "Try another replacement or prompt", and after the date a go left the box with no next step.
 describe("the box after a decision on the latest check", () => {
   async function parts() {

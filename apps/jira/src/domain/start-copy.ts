@@ -1,7 +1,7 @@
-// What the Retiring models tab says on its first open, while it tracks nothing (3.22.0; C3, F3, and the second judge
-// read of 3.21.0 on 27 Nov 2026): three ways in, each with its own button, above the live check. Before this the
+// What the Retiring models tab says on its first open, while it tracks nothing (since 3.22.0): three ways in, each
+// with its own button, above the live check. Before this the
 // empty tab said "Run a live check below ..., or add a model your team calls." with no button, and Add a model and the
-// sample sat two screens down, under the recorded checks. Copy reviewed by ux-copy-reviewer the same night. Pure and
+// sample sat two screens down, under the recorded checks. Pure and
 // bundled with the page.
 
 import { displayDate } from "./copy";
@@ -14,8 +14,8 @@ export interface StartStep {
 
 /**
  * The model the second step adds on `today` (yyyy-mm-dd, the viewer's): the first suggestion under Add a model that
- * hasn't retired yet, so the step shows a switch planned against releases rather than "ship now" (review of 27
- * Nov 2026: from 14 Jan, 20 of the 29 judging days, gpt-4o has retired). gpt-4o until 14 Jan 2027, then gpt-5.4-nano
+ * hasn't retired yet, so the step shows a switch planned against releases rather than "ship now" (from 14
+ * Jan, 20 of the 29 judging days, gpt-4o has retired). gpt-4o until 14 Jan 2027, then gpt-5.4-nano
  * (1 Apr 2027); the last one when all have retired.
  */
 export function startModel(today: string): (typeof SUGGESTIONS)[number] {
@@ -36,7 +36,7 @@ export const START_OTHER =
 
 /**
  * The three steps, in the tense `today` (yyyy-mm-dd, the viewer's) needs for the model's date. Each is a card about
- * 300 px wide at 1440 px, so each body stays near 30 words (design pass, 6 Dec 2026); how a live check runs, and that
+ * 300 px wide at 1440 px, so each body stays near 30 words; how a live check runs, and that
  * its replacement can be chosen, are said again in the Live check section and its dialog on the same screen.
  */
 export function startSteps(today: string): [StartStep, StartStep, StartStep] {
@@ -45,8 +45,7 @@ export function startSteps(today: string): [StartStep, StartStep, StartStep] {
   const days = Math.round((Date.parse(retires) - Date.parse(today)) / DAY_MS);
   return [
     {
-      // What no tester that calls both models can do after the date: the old model's runs were recorded before it
-      // (review of 27 Nov 2026, Innovation: the idea sat under "Challenges").
+      // What no tester that calls both models can do after the date: the old model's runs were recorded before it.
       title: "1. See what a replacement changes",
       body: "Replays a demo support bot's 8 scenarios on a replacement and compares them with runs recorded before the old model retired. Opens a [Live demo] work item. About 2 minutes.",
     },
@@ -104,7 +103,7 @@ interface ProgressRow {
 }
 
 /**
- * The three steps once the tab tracks something (3.23.0; review of 27 Nov 2026: the guided path ended after its
+ * The three steps once the tab tracks something (since 3.23.0: the guided path used to end after its
  * first click, when the grid took the tab and Add a model and the sample dropped below the live check). Each step is
  * marked done with the work item it made. Null when the steps shouldn't show: nothing done yet (the empty tab shows
  * them in full), all three done, or a pipeline of the site's own has sent a check, so the team is past trying

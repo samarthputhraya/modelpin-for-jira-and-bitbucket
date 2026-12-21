@@ -1,4 +1,4 @@
-// Audit 16 Nov (V-5, B1-2) and 21 Nov 2026 (B7): the server-side admin check on the page's actions had no test, so a
+// The server-side admin check on the page's actions had no test, so a
 // change could drop it with every test still green. Each action behind asAdmin is called as a non-admin: the answer is
 // "not-admin", and no adapter (Jira, storage, the start page) is touched.
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -15,7 +15,7 @@ vi.mock("../src/adapters/live");
 vi.mock("../src/adapters/sample");
 vi.mock("../src/adapters/datecheck");
 vi.mock("../src/adapters/planwatch");
-// getRetiring reads decisions through the panel's adapter (C3, F1); mocked like the others, so no real adapter runs.
+// getRetiring reads decisions through the panel's adapter; mocked like the others, so no real adapter runs.
 vi.mock("../src/adapters/panel");
 
 import * as entities from "../src/adapters/entities";

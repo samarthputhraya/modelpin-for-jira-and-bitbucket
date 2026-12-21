@@ -1,4 +1,4 @@
-// Release B, the first screen as a grid of months (QUALITY_REVIEW_4, C-03 and C-05; layout A, SAM, 18 Nov 2026):
+// The first screen as a grid of months:
 // models down the side, months across, each space's releases as a row above its models, one sentence and one primary
 // action, and a next step for every model.
 
@@ -308,7 +308,7 @@ describe("the grid of months", () => {
       "2026-12-10",
       0,
     )!.groups[0]!;
-    // A repository scan put "gptme, Repository scan, Scan only" on every row (design pass, 10 Dec 2026).
+    // A repository scan put "gptme, Repository scan, Scan only" on every row.
     expect(group.from).toEqual({
       repository: "gptme",
       sample: false,
@@ -436,7 +436,7 @@ describe("the grid of months", () => {
     });
     const grid = monthGrid([nowhere], NOV, 0)!;
     expect(grid.groups[0]!.label).toBe("No space yet");
-    // Why, and what opens one, is said once on the group, so each row's step stays short (design pass, 10 Dec 2026).
+    // Why, and what opens one, is said once on the group, so each row's step stays short.
     expect(grid.groups[0]!.note).toBe(
       "No work item yet, so no space to plan in: a scan of the model's repository opens its work item within 90 days of the date. Setup, step 7 Health, says if Jira refused one.",
     );
@@ -553,7 +553,7 @@ describe("the grid of months", () => {
     expect(grid.groups[0]!.unread).toBe(true);
   });
 
-  // Code review of release B, 19 Nov 2026 (finding 1): an added model has a space from the start, so the "no space"
+  // An added model has a space from the start, so the "no space"
   // rule never caught one without a work item, and the grid planned it as if all were well.
   it("inside its 90 days with a space but no work item: says so, and how to get one", () => {
     const v1 = [{ name: "v1", releaseDate: "2026-12-20", released: false }];
@@ -645,8 +645,8 @@ describe("the grid of months", () => {
     );
   });
 
-  // Finding 4: rows that look alike (one model, two repositories with the same name) still get keys of their own.
-  // Audit 21 Nov 2026, E-01: the first screen says what the replacement changes, not only the dates.
+  // Rows that look alike (one model, two repositories with the same name) still get keys of their own.
+  // The first screen says what the replacement changes, not only the dates.
   it("carries each model's latest outcome into its row, and none where the input has none", () => {
     const checked = input({
       outcome: { text: "2 regressions", appearance: "removed" },
@@ -685,7 +685,7 @@ describe("the grid of months", () => {
   });
 });
 
-// C3, F1 and U8: the live demo's row said "2 regressions" beside "Ship the switch now", while Modelpin's own comment on
+// The live demo's row said "2 regressions" beside "Ship the switch now", while Modelpin's own comment on
 // the work item says to review first; and no row ever showed the decision.
 describe("the grid's next step after a check", () => {
   const JAN = "2027-01-08";
@@ -844,7 +844,7 @@ describe("the grid's next step after a check", () => {
     ).toBe(`Go recorded on 3 Dec 2026. ${SHIP_NOW}`);
   });
 
-  // C3, U8, second half (review of 3.21.0): the row said "2 regressions to review" while the tab's sentence and
+  // The row said "2 regressions to review" while the tab's sentence and
   // button above it followed the date alone ("Plan the switch in KAN-2").
   it("the tab's sentence and button follow the lead model's check", () => {
     const grid = (model: GridInput, today = JAN) =>
@@ -896,7 +896,7 @@ describe("the grid's next step after a check", () => {
   });
 });
 
-// C3, F4: on a new space the grid can't show a switch planned against a release, so it says where to see one.
+// On a new space the grid can't show a switch planned against a release, so it says where to see one.
 describe("the grid with no upcoming release", () => {
   it("names the team's spaces with none, never the sample's", () => {
     const grid = monthGrid([live, added, sample], NOV, 0)!;
@@ -1005,7 +1005,7 @@ describe("the grid on the Retiring models tab", () => {
     });
   });
 
-  // Design pass, 6 Dec 2026 (C1): who acts is on the first screen, with the source the Models table's Owner cell shows.
+  // Who acts is on the first screen, with the source the Models table's Owner cell shows.
   it("carries each model's owner and its source into the grid, as the table's row has them", async () => {
     const view = await loadRetiring(
       {
@@ -1046,7 +1046,7 @@ describe("the grid on the Retiring models tab", () => {
       if (byModel.has(r.model)) expect(byModel.get(r.model)).toEqual(r.owner);
   });
 
-  // Code review of release B, 19 Nov 2026 (finding 5): "21 other models have no retirement date" counted rows.
+  // "21 other models have no retirement date" counted rows.
   it("counts undated models, not rows", async () => {
     const view = await loadRetiring(
       {
@@ -1125,7 +1125,7 @@ describe("the grid on the Retiring models tab", () => {
   });
 });
 
-// C3, F1: one decision read per row whose latest check can carry one; the grid and the table follow it.
+// One decision read per row whose latest check can carry one; the grid and the table follow it.
 describe("the Retiring models tab and recorded decisions", () => {
   const RUN = "a".repeat(64);
   const liveRow: MigrationRow = {

@@ -1,4 +1,4 @@
-// The decision control (docs/DESIGN_SPEC.md 3.6): a go, no-go or pin recorded on the latest check, posted once as a
+// The decision control: a go, no-go or pin recorded on the latest check, posted once as a
 // comment by the person deciding. Pure: Jira and storage sit behind ports (adapters/panel.ts).
 //
 // Rules:
@@ -13,7 +13,7 @@
 // - Stored: the decision, when, on which run, the comment's id and a hash of the reason, under `decision:<id>`. Not
 //   the reason (it's in the comment) and not who decided: that is read from the comment's author when the panel is
 //   shown, so no personal data is stored. The decision fields on the `migration` row stay unused: the consumer
-//   rewrites that row while it works, so a copy there could be lost or could undo a newer check (code review).
+//   rewrites that row while it works, so a copy there could be lost or could undo a newer check.
 
 import type { CheckPayload } from "@modelpin/contract";
 import { decisionComment, type Doc } from "./adf";
@@ -118,7 +118,7 @@ export function retiresWord(retiredAt: string, today: string): string {
 }
 
 /** Go, no-go and pin; from the retirement day on, no pin: there is no staying on a model its vendor has switched
- *  off (copy.ts, hasPassed, counts the day itself). Audit 16 Nov 2026, D3-6. */
+ *  off (copy.ts, hasPassed, counts the day itself). */
 export function decisionOptions(
   fromModel: string,
   toModel: string,
@@ -405,7 +405,7 @@ export async function recordDecision(
   )
     return { ok: false, error: "needs-confirmation" };
   // From the retirement day on there is no pin (decisionOptions): the form doesn't offer one, and a request from
-  // elsewhere (the Rovo agent) is refused here too (review of 27 Nov 2026: the agent recorded a pin on a retired
+  // elsewhere (the Rovo agent) is refused here too (the agent once recorded a pin on a retired
   // model, and the grid then said "Pinned on … Ship the switch now.").
   if (
     decision === "pin" &&
@@ -443,7 +443,7 @@ export async function recordDecision(
         .sort((a, b) => b.createdAt - a.createdAt)
         .slice(0, PROMPTS_READ);
       // These reads only name the other checks' prompts: one that fails leaves its check out of "Also tested" and
-      // never stops the decision (code review, 15 Nov 2026).
+      // never stops the decision.
       const records = await Promise.all(
         newest.map((r) =>
           r.runKey === runKey

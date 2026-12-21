@@ -1,7 +1,7 @@
-// Release C (QUALITY_REVIEW_4, C-06): the daily date check. Once a day (a scheduled trigger), and when a Jira admin
+// The daily date check. Once a day (a scheduled trigger), and when a Jira admin
 // selects Check dates now, Modelpin reads each tracked model's retirement date and, at 90, 30, 14 and 7 days before it
 // and on the day, posts one comment on its work item. The comment mentions the owner, so the reminder reaches a
-// person (red team, 16 Nov 2026: an unassigned work item notifies nobody), and names where that owner comes from; it
+// person (an unassigned work item notifies nobody), and names where that owner comes from; it
 // says the date, the next step (the grid's own, grid.ts), the latest check and the decision. Each step is posted once
 // per work item (the comment marker, keyed by migration, work item and step), so a retry or a second run is a no-op.
 // An added model that came into its 90 days gets its work item first (added.ts left that to "add it again").
@@ -98,7 +98,7 @@ function inScope(row: MigrationRow, by: DateCheckRun["by"]): boolean {
 }
 
 /** The reminder's comment key: one per migration, work item, date and step, so a date the vendor moves later gets
- *  its steps again (code review of release C, M1). */
+ *  its steps again. */
 function reminderKey(
   id: string,
   issueKey: string,
@@ -115,7 +115,7 @@ function urgency(days: number): number {
   return days >= 0 ? days : 1000 - days;
 }
 
-/** Reads in parallel, a few at a time, so 200 rows fit the button's 25 seconds (code review of release C, M4). */
+/** Reads in parallel, a few at a time, so 200 rows fit the button's 25 seconds. */
 async function inChunks<T, R>(
   items: T[],
   read: (item: T) => Promise<R>,
@@ -294,7 +294,7 @@ async function check(
       if (outcome === "later") run.more += 1;
       else if (outcome === "failed") run.failed += 1;
     } catch {
-      // One work item's error never stops the rest (code review of release C, M3).
+      // One work item's error never stops the rest.
       run.failed += 1;
     }
   }
@@ -363,7 +363,7 @@ async function refreshRetired(
   }
 }
 
-/** One model's reminder: "later" when something it needs couldn't be read just now (code review of release C, M2). */
+/** One model's reminder: "later" when something it needs couldn't be read just now. */
 async function remind(
   ports: DateCheckPorts,
   entry: { id: string; row: MigrationRow; step: number | null },
@@ -423,7 +423,7 @@ async function remind(
     releases: row.sample ? read.filter((r) => r.sample) : ownReleases(read),
     releasesLabel: `Releases in ${space}`,
     // Switch work planned after the date is the panel's warning, on this same work item; the reminder plans by
-    // release (code review of release C, M5: not read here, to keep a run within its time).
+    // release (not read here, to keep a run within its time).
     late: null,
     lateUnread: false,
   };

@@ -1,7 +1,7 @@
 // The contract between the Setup tab (src/frontend) and its resolver (src/handlers/resolver.ts), used by both
 // through makeResolver and makeInvoke. Types only: this file imports nothing, so either side can load it.
 
-/** Create-screen fields Modelpin sets when they are on the screen (DESIGN_SPEC 4.3 step 4). */
+/** Create-screen fields Modelpin sets when they are on the screen. */
 export type FieldId = "duedate" | "labels" | "assignee";
 
 export type RefusalReason =

@@ -1,4 +1,4 @@
-"""The 180,000-byte cap and the truncation order (BUILD_BRIEF 5.2)."""
+"""The 180,000-byte cap and the truncation order."""
 
 from __future__ import annotations
 
@@ -75,6 +75,6 @@ def test_an_event_that_cannot_fit_is_refused(version: str) -> None:
 
 
 def test_the_relay_cap_is_below_the_web_trigger_cap() -> None:
-    web_trigger_cap = 190_000  # BUILD_BRIEF 5.1, packages/contract MAX_BODY_BYTES
+    web_trigger_cap = 190_000  # packages/contract MAX_BODY_BYTES
     assert MAX_BODY_BYTES == 180_000
     assert MAX_BODY_BYTES < web_trigger_cap

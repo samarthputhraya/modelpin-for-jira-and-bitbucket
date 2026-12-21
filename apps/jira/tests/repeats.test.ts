@@ -43,7 +43,7 @@ const SOURCE_5_5 =
 const RUN_5_5 =
   "https://github.com/samarthputhraya/support-bot/actions/runs/43691196961";
 
-// Audit 16 Nov 2026 (QUALITY_REVIEW_4, M-4): the result table named scenarios by their ids only; what the replacement
+// The result table named scenarios by their ids only; what the replacement
 // did differently was two clicks down, in the work item's evidence.
 describe("what changed, in the result table", () => {
   const CONFIRMED =
@@ -369,7 +369,7 @@ describe("N of M checks agree", () => {
   });
 
   it("puts a check with the stricter rules beside its own repeat checks and the first prompt's", () => {
-    // The 13 Nov live check of claude-sonnet-5-5 on fixed-prompt (docs/LIVE_RUNS.md), beside the 15 Nov repeat checks.
+    // The 13 Nov live check of claude-sonnet-5-5 on fixed-prompt, beside the 15 Nov repeat checks.
     const stricter = check({
       policy_question: "regression",
       refund_outside_window: "regression",

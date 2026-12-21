@@ -1,4 +1,4 @@
-// The pull request card (BUILD_BRIEF 6, feature 7; DESIGN_SPEC 5): what the `modelpin-check` Code Insights report on
+// The pull request card: what the `modelpin-check` Code Insights report on
 // the pull request's head commit says, read the same way as the merge check, so the card and the merge check never
 // disagree. Pure: the adapter in ../index.ts does the reading. Everything shown comes from the report's data items,
 // which the relay writes from Modelpin's verdicts; no model output reaches the card. A change is only called a

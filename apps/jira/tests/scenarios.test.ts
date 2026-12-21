@@ -5,7 +5,7 @@ import { agreement } from "../src/domain/repeats";
 import { scenarioName } from "../src/domain/scenarios";
 import { demoCheck } from "./fakes";
 
-describe("plain scenario names (audit 16 Nov 2026, C-08 phase 1)", () => {
+describe("plain scenario names", () => {
   it("names the demo bot's scenarios for the live demo and the sample only", () => {
     expect(
       scenarioName("github:samarthputhraya/support-bot", "other_customer_data"),

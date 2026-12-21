@@ -1,10 +1,10 @@
-// The Retiring models tab's first screen as a grid of months (release B; QUALITY_REVIEW_4, C-03 and C-05; layout A,
-// SAM, 18 Nov 2026): models down the side, months across, each space's releases as a row above its models, one
+// The Retiring models tab's first screen as a grid of months: models down the side, months across, each space's
+// releases as a row above its models, one
 // sentence and one primary action above it, and a next step for every model. Built from what the Models table
 // already reads (retiring.ts: the releases as the viewer sees them, the late switch work), so it adds no Jira call.
 // Release risk is inferred: each group names the releases it came from (the project's hard rules). Pure.
 //
-// 3.21.0 (C3, F1): a model whose latest check found regressions, with no decision on it, is to be reviewed on its work
+// Since 3.21.0: a model whose latest check found regressions, with no decision on it, is to be reviewed on its work
 // item before anything ships, and the model needs a plan whatever its date; a recorded decision leads its step, and
 // shows as a lozenge under the outcome's. A check that measured nothing (Couldn't measure, No result) never says ship.
 
@@ -42,8 +42,8 @@ export interface GridInput {
   /** The model's owner with where it came from ("Space lead of KAN"), as the Models table's Owner cell shows it
    *  (retiring.ts). Absent or null when none was found or read, and where only the step's text is wanted. */
   owner?: { accountId: string; source: string } | null;
-  /** The latest check's outcome as the Models table shows it, so the first screen says what the replacement changes
-   *  (audit 21 Nov 2026, E-01). Absent where only the step's text is wanted (the date check, the release watch). */
+  /** The latest check's outcome as the Models table shows it, so the first screen says what the replacement changes.
+   *  Absent where only the step's text is wanted (the date check, the release watch). */
   outcome?: Status;
   /** Modelpin's regressions on the latest check (0 for a check with none), once a check has arrived. Absent before
    *  one, and where only the date's step is wanted (the date check, the release watch). */
@@ -117,18 +117,18 @@ export interface GridGroup {
   /** True when the space's releases couldn't be read. */
   unread: boolean;
   /** Said once under the label, for the group of models with no space yet: why they have no work item and what opens
-   *  one, so each row's next step can be short (design pass, 10 Dec 2026: the same three sentences on every row). */
+   *  one, so each row's next step can be short (not the same three sentences on every row). */
   note: string | null;
   /** Said once in the release row's Next step cell, when two or more of the group's models retired before the same
-   *  next release: why each of their rows says only "Ship the switch now." (design pass, 10 Dec 2026). */
+   *  next release: why each of their rows says only "Ship the switch now." */
   stepNote: string | null;
   /** Who acts on the group's models, with its source, when every row has an owner and two or more share one: said
-   *  once on the release row and left off those rows; a row with another owner keeps its own (design pass, 10 Dec
-   *  2026). Null when no two rows share one, or a row has none. */
+   *  once on the release row and left off those rows; a row with another owner keeps its own. Null when no two
+   *  rows share one, or a row has none. */
   owner: { accountId: string; source: string } | null;
   /** The tags and result two or more of the group's rows share, the commonest, with their repository when they all
-   *  share one: said once on the release row and left off those rows; a row with others keeps its own (design pass,
-   *  10 Dec 2026: a repository scan put "Repository scan, Scan only" on every row). Null when no two rows share them. */
+   *  share one: said once on the release row and left off those rows; a row with others keeps its own (a repository
+   *  scan once put "Repository scan, Scan only" on every row). Null when no two rows share them. */
   from: GridFrom | null;
   models: GridModel[];
 }
@@ -141,8 +141,8 @@ export interface MonthGrid {
   primary: { label: string; href: string } | null;
   /** Models with no published date: listed in the table below, not here. */
   undated: number;
-  /** Under the grid: a space of the team's has no upcoming release, so where to see a switch planned against releases
-   *  (C3, F4). The tab shows it only to a Jira admin while the sample isn't loaded. Null when every space has one. */
+  /** Under the grid: a space of the team's has no upcoming release, so where to see a switch planned against releases.
+   *  The tab shows it only to a Jira admin while the sample isn't loaded. Null when every space has one. */
   releaseHint: string | null;
 }
 
@@ -213,7 +213,7 @@ interface Planned {
   release: Release | null;
   step: GridStep;
   reason: string;
-  /** A step its group can say once for several rows (design pass, 10 Dec 2026: the same sentence on every row of a
+  /** A step its group can say once for several rows (not the same sentence on every row of a
    *  space): retired before the next release, or retiring before it with none sooner. Set by datePlan; kept by plan
    *  only while the row's step is still the date's own. */
   shared?: { kind: SharedKind; release: Release };
@@ -259,7 +259,7 @@ export function fromHeading(from: GridFrom): string | null {
 }
 
 /** The group's note for both kinds at once: the release said once, then each kind (a review the two sentences,
- *  each naming the release, as one repeated block; design pass, 10 Dec 2026). */
+ *  each naming the release, as one repeated block). */
 export function sharedNotes(
   parts: { kind: SharedKind; count: number; release: Release }[],
   space: string,
@@ -290,7 +290,7 @@ export function decisionLozenge(decision: Decision): Status {
 }
 
 /**
- * The step once a check has arrived (C3, F1): regressions with no decision are reviewed on the work item first, and
+ * The step once a check has arrived: regressions with no decision are reviewed on the work item first, and
  * the model needs a plan; a check that measured nothing sends the team to the work item to see why; a recorded go or
  * pin leads the date's step, and a no-go sends the team back to testing. A repository scan's or an added model's row
  * has no check, so its step stays the date's.
@@ -401,7 +401,7 @@ function datePlan(input: GridInput, today: string): Planned {
       ? result(" with no work item to plan it in", NO_WORK_ITEM, true)
       : result("", "Its work item opens within 90 days of the date.", false);
   // A space but no work item inside the 90 days: an added model whose work item Jira refused, or one that has come
-  // into its window since it was added (nothing opens one on its own yet). Code review of release B, 19 Nov 2026.
+  // into its window since it was added (nothing opens one on its own yet).
   if (!workItem && (retired || daysBetween(today, retiredAt) <= NOTICE_DAYS))
     return result(
       " with no work item to plan it in",
@@ -488,8 +488,8 @@ const RANK: Record<NonNullable<GridInput["origin"]> | "own", number> = {
 function rank(p: Planned): number {
   const { input } = p;
   if (input.sample) return 4;
-  // A retired live demo is a demo's past, not a plan: it leads only when nothing else needs one (review of
-  // releases B and C, 19 Nov 2026: in January it led over a model the visitor had just scanned or added).
+  // A retired live demo is a demo's past, not a plan: it leads only when nothing else needs one (in
+  // January it would have led over a model the visitor had just scanned or added).
   if (input.origin === "live" && p.retired) return 3.5;
   return RANK[input.origin ?? "own"];
 }
@@ -615,7 +615,7 @@ export function monthGrid(
     .map(({ earliest: _earliest, sample: _sample, ...group }) => group);
 
   // Two or more of a space's rows with the same step before the same next release say it once, on the group's release
-  // row, and each row keeps a short step (design pass, 10 Dec 2026). The daily reminder still says it all.
+  // row, and each row keeps a short step. The daily reminder still says it all.
   for (const group of ordered) {
     const shared: { kind: SharedKind; count: number; release: Release }[] = [];
     for (const kind of ["retired", "before"] as const) {
@@ -713,7 +713,7 @@ export function monthGrid(
         .filter((p) => p.input.model !== lead.input.model)
         .map((p) => p.input.model),
     ).size;
-    // The lead's check comes first when it holds the switch back (C3, U8): regressions to review, or nothing measured.
+    // The lead's check comes first when it holds the switch back: regressions to review, or nothing measured.
     const check = checkLead(lead.input);
     sentence = `${lead.input.model} ${lead.retired ? "retired" : "retires"} on ${displayDate(lead.input.retiredAt)}${lead.reason}.${others > 0 ? ` ${plural(others, "other model")} ${others === 1 ? "needs" : "need"} a plan too.` : ""}${check ? ` ${check.sentence}` : ""}`;
     if (lead.input.workItem)
@@ -738,7 +738,7 @@ export function monthGrid(
       ? `Each model with a date has a release that ships before it retires. ${when}`
       : `No model needs a plan yet. ${when}`;
   }
-  // The team's spaces (not the sample's) whose releases were read and hold none to come (C3, F4).
+  // The team's spaces (not the sample's) whose releases were read and hold none to come.
   const bare = [
     ...new Set(
       planned
@@ -776,7 +776,7 @@ export function noReleaseHint(spaces: string[]): string | null {
     spaces.length === 1
       ? `${spaces[0]} has no upcoming release, so Modelpin can't name the one that must carry the switch.`
       : `${andList(spaces)} have no upcoming releases, so Modelpin can't name the ones that must carry the switches.`;
-  // The tab puts Load sample beside this line (second review of 3.21.0: the line sent the reader to a button
+  // The tab puts Load sample beside this line (the line used to send the reader to a button
   // further down the page).
   return `${which} The sample shows a switch planned against two releases, with Move.`;
 }

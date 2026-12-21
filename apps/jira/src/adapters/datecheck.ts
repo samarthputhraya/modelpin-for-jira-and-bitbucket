@@ -1,4 +1,4 @@
-// The daily date check's ports (domain/datecheck.ts; release C, C-06). Jira is read and written as the app: the
+// The daily date check's ports (domain/datecheck.ts). Jira is read and written as the app: the
 // scheduled trigger runs with no user, and the button's run says the same as the schedule's. The last run's record
 // (when, by whom: the schedule or a Jira admin, and counts; no names or model IDs) is kept for the tab and Health.
 
@@ -70,7 +70,7 @@ export function dateCheckPorts(): DateCheckPorts {
       )
         return row;
       // An admin's add or stop holds the same claim (domain/added.ts), so the two can't both open a work item, and
-      // the row is read again once it's held (code review, 21 Nov 2026).
+      // the row is read again once it's held.
       if (!(await claimAdd(id))) return row;
       try {
         const current = (await entities.getMigration(id)) ?? row;

@@ -1,4 +1,4 @@
-// The merge decision (BUILD_BRIEF section 6, steps 3 to 5): a pure function of what the Bitbucket API returned for
+// The merge decision: a pure function of what the Bitbucket API returned for
 // the pull request's head commit. It never calls a change a regression unless the report's Outcome says so, and
 // every message is at most 200 characters. No @forge import: the adapter in ../index.ts does the reading.
 
@@ -198,7 +198,7 @@ export function firstRegressed(annotations: unknown): string | null {
   if (!Array.isArray(values)) return null;
   for (const a of values) {
     if (!isObject(a) || a.result !== "FAILED") continue;
-    // The read schema doesn't promise `title` (forge-verifier, 9 Nov 2026), so the summary the relay writes,
+    // The read schema doesn't promise `title` (API reference, read 9 Nov 2026), so the summary the relay writes,
     // "Regression in <id> moving to <model>", is the fallback.
     const title = typeof a.title === "string" ? a.title : "";
     const summary = typeof a.summary === "string" ? a.summary : "";

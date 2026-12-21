@@ -1,4 +1,4 @@
-"""The check event built from Modelpin's files: BUILD_BRIEF 5.2 and the 8.4 outcome table."""
+"""The check event built from Modelpin's files, and its outcome."""
 
 from __future__ import annotations
 
@@ -54,7 +54,7 @@ def test_exit_0_with_a_skipped_scenario_is_unmeasurable(version: str, tmp_path: 
     ]
 
 
-#: docs/ENGINE_058_TEST.md row 4: 0.5.8 leaves scenarios it skipped (no usable baseline) out of its own coverage
+#: 0.5.8 leaves scenarios it skipped (no usable baseline) out of its own coverage
 #: line, so the relay's copy of that line names only the two scenarios that ran. The two skipped ones are the two
 #: that declare `tools`, so the tool-trajectory note changes with them.
 EDITED_SCENARIO_MODELPIN_NOTES = {
@@ -319,7 +319,7 @@ def test_run_key_is_stable_and_differs_without_a_record(version: str, tmp_path: 
     assert later != no_record  # two failed local runs stay two runs
 
 
-# --- a scenario list the relay can't read in full is never "clean" (defect review, 9 Nov 2026) -------------
+# --- a scenario list the relay can't read in full is never "clean" --------------------------------------
 
 
 def test_clean_needs_a_complete_scenario_list() -> None:

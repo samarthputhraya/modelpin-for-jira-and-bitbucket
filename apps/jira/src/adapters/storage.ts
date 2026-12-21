@@ -1,4 +1,4 @@
-// App storage through @forge/kvs (BUILD_BRIEF 7.5). The only place App B touches KVS for the ingest path.
+// App storage through @forge/kvs. The only place App B touches KVS for the ingest path.
 
 import { ForgeKvsAPIError, kvs, WhereConditions } from "@forge/kvs";
 import type { ModelpinEvent } from "@modelpin/contract";
@@ -36,7 +36,7 @@ export async function isRepoMapped(repoKey: string): Promise<boolean> {
   return (await kvs.get(keys.repoMap(repoKey))) !== undefined;
 }
 
-/** S1 (DECISIONS, 8 Nov 2026): a second write with FAIL_IF_EXISTS throws ForgeKvsAPIError, code KEY_CONFLICT. */
+/** A second write with FAIL_IF_EXISTS throws ForgeKvsAPIError, code KEY_CONFLICT (checked 8 Nov 2026). */
 export function isKeyConflict(error: unknown): boolean {
   return error instanceof ForgeKvsAPIError && error.code === "KEY_CONFLICT";
 }
@@ -81,8 +81,8 @@ export async function releaseNonce(eventId: string): Promise<void> {
 }
 
 /** The event waits here for the consumer, which deletes it. The queue gives up after 24 hours, so a 3-day TTL
- *  removes an event (it can hold model outputs) that was never consumed (red team, 11 Nov 2026; TTL options
- *  checked in the KVS reference with the forge MCP the same night). */
+ *  removes an event (it can hold model outputs) that was never consumed (TTL options checked in the KVS
+ *  reference, 11 Nov 2026). */
 export async function storeEvent(event: ModelpinEvent): Promise<void> {
   await kvs.set(keys.event(event.event_id), event, {
     ttl: { unit: "DAYS", value: 3 },

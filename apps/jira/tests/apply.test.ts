@@ -76,7 +76,7 @@ describe("watch events", () => {
     });
   });
 
-  // BUILD_BRIEF 7.3. SangnanWu's test on 4 Dec 2026 (developer community thread 103885): the panel named an owner,
+  // SangnanWu's test on 4 Dec 2026 (developer community thread 103885): the panel named an owner,
   // but the work items were unassigned, so they weren't in the owner's assigned work.
   it("assign the new work item to the space lead when the create screen has Assignee", async () => {
     const world = new FakeWorld();
@@ -247,7 +247,7 @@ describe("check events", () => {
       retiredAt: "2027-04-01",
       registryKnown: true,
     });
-    // Audit 16 Nov 2026 (A-3): the work item itself got neither the due date nor the dated title, so Jira's own
+    // The work item itself got neither the due date nor the dated title, so Jira's own
     // boards and filters never saw the deadline.
     expect(world.issues.get(opened!.key)).toMatchObject({
       summary:
@@ -263,7 +263,7 @@ describe("check events", () => {
     expect(world.issues.get(opened!.key)!.summary).toBe("Our own title");
   });
 
-  // Audit 16 Nov 2026 (M-2): the Model migration box starts collapsed, so a work item's first screen showed no outcome.
+  // The Model migration box starts collapsed, so a work item's first screen showed no outcome.
   describe("the latest check's outcome, first in the description", () => {
     const firstLine = (key: string, world: FakeWorld) => {
       const first = world.issues.get(key)!.description.content[0] as {
@@ -364,7 +364,7 @@ describe("check events", () => {
     });
   });
 
-  // QUALITY_REVIEW_4, C-01: a pipeline's work item as complete as the live demo's (KAN-9 against SUP-27, 18 Nov).
+  // A pipeline's work item as complete as the live demo's (KAN-9 against SUP-27, 18 Nov).
   describe("a pipeline's work item as complete as the demo's", () => {
     const text = (key: string, world: FakeWorld) =>
       JSON.stringify(world.issues.get(key)!.description);
@@ -469,7 +469,7 @@ describe("check events", () => {
       expect(world.fillCalls).toBe(0);
     });
 
-    // Code review of release A, 18 Nov 2026 (M1): the same first 10 took every scan's reads, so an 11th never filled.
+    // The same first 10 took every scan's reads, so an 11th never filled.
     it("reads at most 10 work items a scan, each once, so the next scan reaches the rest", async () => {
       const world = new FakeWorld();
       const models = Array.from({ length: 12 }, (_, i) => `model-${i}`);
@@ -495,7 +495,7 @@ describe("check events", () => {
       expect(world.fillCalls).toBe(12);
     });
 
-    // Code review of release A (M2): these were retried, and noted as refused, at every scan.
+    // These were retried, and noted as refused, at every scan.
     it("a deleted work item is looked at once, with no note in Health", async () => {
       const world = new FakeWorld();
       await applyEvent(world.ports(), demoCheck());
@@ -707,8 +707,8 @@ describe("redelivery after a crash", () => {
   });
 });
 
-// Defect review, 9 Nov 2026: each case below was a way to get a wrong or missing result in Jira.
-describe("security review, 10 Nov 2026", () => {
+// Each case below was a way to get a wrong or missing result in Jira.
+describe("security checks", () => {
   it("never lets one repository's event take over another repository's run", async () => {
     const world = new FakeWorld();
     const runKey = "e".repeat(64);

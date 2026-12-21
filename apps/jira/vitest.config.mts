@@ -1,4 +1,4 @@
-// Vitest for App B (BUILD_BRIEF 10 and 14): tests live in tests/, and domain/ must keep 85% statement coverage.
+// Vitest for App B: tests live in tests/, and domain/ must keep 85% statement coverage.
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({

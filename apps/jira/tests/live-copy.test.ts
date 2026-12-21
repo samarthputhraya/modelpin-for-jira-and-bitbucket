@@ -1,4 +1,4 @@
-// C3, U3 and U4: what the live check says about its limits. "3 of 3 left today" counted this site only and never said
+// What the live check says about its limits. "3 of 3 left today" counted this site only and never said
 // the day is UTC; in the judging weeks the demo pipeline opens its checks for all sites 2 at a time, and the waiting
 // text named only its daily total.
 

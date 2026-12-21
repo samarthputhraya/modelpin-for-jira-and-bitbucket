@@ -5,7 +5,7 @@ import type { DecisionForm } from "./decision";
 
 /**
  * The panel's line while nothing is recorded: it names only the options the form offers. From the retirement day on
- * there is no pin (decision.ts, decisionOptions), so it says "Go or No-go" then (C3, U1).
+ * there is no pin (decision.ts, decisionOptions), so it says "Go or No-go" then.
  */
 export function decisionPrompt(options: DecisionForm["options"]): string {
   return options.some((o) => o.value === "pin")

@@ -49,7 +49,7 @@ function report(
 const ok = (body: unknown, first: string | null = null) =>
   ({ kind: "report", status: 200, body, firstRegressed: first }) as const;
 
-describe("pull request card (BUILD_BRIEF 6, feature 7)", () => {
+describe("pull request card", () => {
   it("shows PR #1: the lozenge, the pair, the counts, the first regression and where to find what wasn't measured", () => {
     expect(
       cardView(

@@ -1,12 +1,12 @@
-// The Retiring models tab (docs/DESIGN_SPEC.md 4.1): every model the reporting repositories use, when it retires, the
+// The Retiring models tab: every model the reporting repositories use, when it retires, the
 // release that must carry the switch, who owns it, and its work item. Pure behind ports.
 //
-// Read rule (BUILD_BRIEF 7.6): a row is shown only when the viewer can browse its work item (bulk fetch as the user;
+// Read rule: a row is shown only when the viewer can browse its work item (bulk fetch as the user;
 // work items they can't see are left out of Jira's answer), so the list tells nobody about migrations they can't
 // see. A migration with no work item yet is shown to Jira admins only. Releases and owners are read as the viewer.
 // Sample rows use only the sample's releases (the [Sample] ones its load created, else the bundled example plan) and
 // are labelled.
-// Decisions (3.21.0, C3 F1): one read per row whose latest check can carry one, so the grid's next step and both
+// Decisions (since 3.21.0): one read per row whose latest check can carry one, so the grid's next step and both
 // tables' lozenges follow what was decided; a decision on an older check than the latest is left out.
 
 import {
@@ -94,7 +94,7 @@ export interface RetiringPorts {
   /** The newest migration rows (at most 200), sample ones included. */
   migrations(): Promise<MigrationRow[]>;
   /** The keys among these the calling user can browse (as the user), each mapped to its key today: a work item moved
-   *  to another space answers under its new key (red team, 11 Nov 2026: moved migrations dropped out). */
+   *  to another space answers under its new key, so moved migrations don't drop out. */
   visibleIssues(issueKeys: string[]): Promise<Map<string, string>>;
   isAdmin(): Promise<boolean>;
   /** The space's versions, read as the user; null when they can't be read. */
@@ -134,7 +134,7 @@ const NOT_IN_REGISTRY: Status = {
 /**
  * The registry's status for a model, except that a model whose retirement date has passed is "Retired": the registry
  * keeps the status the vendor announced ("deprecated"), and "Deprecated" beside "Retired 22 days ago" read as a
- * contradiction (Gate 2 follow-up, 15 Nov 2026). Modelpin's own effective status does the same.
+ * contradiction. Modelpin's own effective status does the same.
  */
 export function vendorStatus(row: MigrationRow, nowMs: number): Status {
   if (row.registryKnown === false) return NOT_IN_REGISTRY;
@@ -165,7 +165,7 @@ export function leftText(
   if (!retiredAt) return inRegistry ? "No date published" : NOT_KNOWN;
   const days = daysUntil(retiredAt, nowMs);
   if (days === null) return inRegistry ? "No date published" : NOT_KNOWN;
-  // The vendor switches the model off that day (copy.ts, hasPassed), as vendorStatus says (audit 16 Nov, D3-5).
+  // The vendor switches the model off that day (copy.ts, hasPassed), as vendorStatus says.
   if (days === 0) return "Retired today";
   if (days < 0) return `Retired ${plural(-days, "day")} ago`;
   return `${plural(days, "day")} left`;
@@ -396,7 +396,7 @@ export async function loadRetiring(
           project &&
           row.retiredAt &&
           !hasPassed(row.retiredAt, now)
-            ? // A failed read says so, never reads as "no risk" (audit 16 Nov 2026, D5-5).
+            ? // A failed read says so, never reads as "no risk".
               await ports.lateSwitch(row, now, releasesRead).catch(() => ({
                 unread: true,
                 text: "Modelpin couldn't read when the switch work is planned.",
@@ -405,8 +405,8 @@ export async function loadRetiring(
             : null;
         const inRegistry = row.registryKnown !== false;
         const component = repoName(row.repoKey);
-        // An added model has no repository, so no component of its name: the space lead owns it (code review of
-        // release B, 19 Nov 2026: a component named like the space key would have been taken for its owner).
+        // An added model has no repository, so no component of its name: the space lead owns it (a component
+        // named like the space key would have been taken for its owner).
         const read = project
           ? await ownerOf(project, isAddedRepo(row.repoKey) ? null : component)
           : { owner: null, failed: false };
@@ -564,7 +564,7 @@ export async function loadRetiring(
     grid: monthGrid(
       rows.flatMap((r) => (r.grid ? [r.grid] : [])),
       today,
-      // Models, not rows (code review of release B, 19 Nov 2026).
+      // Models, not rows.
       new Set(active.filter((r) => !r.grid).map((r) => r.row.model)).size,
     ),
   };

@@ -1,4 +1,4 @@
-// "Add a model your team calls" on the Retiring models tab (domain/added.ts; release B, QUALITY_REVIEW_4 C-02): a Jira
+// "Add a model your team calls" on the Retiring models tab (domain/added.ts): a Jira
 // admin types a model ID, and Modelpin tracks its retirement date against the default space's releases, with no
 // pipeline. No model is called and the model ID stays on the site: the registry is the app's own copy of Modelpin's.
 
@@ -65,7 +65,7 @@ export const AddModel = ({ onAdded }: { onAdded: () => void }) => {
   const [fieldKey, setFieldKey] = useState(0);
   const [adding, setAdding] = useState(false);
   // Set at once, so a second click before the button re-renders as loading doesn't add twice (the server holds the
-  // model too: code review of release B, 19 Nov 2026).
+  // model too).
   const busy = useRef(false);
   const [result, setResult] = useState<{
     outcome: Outcome;

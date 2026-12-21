@@ -1,4 +1,4 @@
-// The work item panel "Model migration" (docs/DESIGN_SPEC.md 3.1 to 3.8): the outcome, the release deadline, the
+// The work item panel "Model migration": the outcome, the release deadline, the
 // decision control (frontend/decision.tsx), the context block, the evidence (frontend/check.tsx) and the run
 // history, whose View results opens an earlier check in a modal (frontend/run.tsx). It reloads when
 // the work item gets a comment, so a new check or decision shows without reloading the page.

@@ -3,7 +3,7 @@
 
 /**
  * The demo repository's branches: the prompt as first written, with two stricter rules, or with the first prompt's
- * rules as steps to take in turn (added 15 Nov 2026, after 10 clean repeat checks on each replacement; docs/LIVE_RUNS.md).
+ * rules as steps to take in turn (added 15 Nov 2026, after 10 clean repeat checks on each replacement).
  */
 export const LIVE_VARIANTS = ["main", "fixed-prompt", "explicit-rules"] as const;
 export type LiveVariant = (typeof LIVE_VARIANTS)[number];

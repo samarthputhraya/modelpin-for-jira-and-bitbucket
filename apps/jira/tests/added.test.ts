@@ -1,4 +1,4 @@
-// Release B, "Add a model your team calls" (QUALITY_REVIEW_4, C-02): a Jira admin types a model ID, and Modelpin looks
+// "Add a model your team calls": a Jira admin types a model ID, and Modelpin looks
 // it up in its registry (domain/registry.ts) and tracks it against the space's releases, with no pipeline. A model
 // inside its notice window gets a work item as a scan's would; the panel and the Models table say it's tracked by
 // date only, and how to test a replacement.
@@ -191,7 +191,7 @@ describe("adding a model your team calls", () => {
     ).toMatchObject({ ok: true, daysLeft: 57 });
   });
 
-  // Code review of release B, 19 Nov 2026 (finding 3): the work item's create marker is a read then a write, so two
+  // The work item's create marker is a read then a write, so two
   // adds at once (a double click, two tabs, two admins) could both create. One holds the model while it's added.
   it("one add at a time per model: a second at the same moment opens nothing and says so", async () => {
     const { w, ports, claims } = world();
@@ -318,7 +318,7 @@ describe("adding a model your team calls", () => {
     expect(w.migrations.get(id)?.state).toBe("watching");
   });
 
-  // Release C (C-06): added more than 90 days out, a model got no work item, and nothing opened one later.
+  // Added more than 90 days out, a model got no work item, and nothing opened one later.
   it("the daily date check opens an added model's work item once it's inside its 90 days, dated as a scan's", async () => {
     const { w, ports } = world();
     w.now = Date.parse("2026-11-19T12:00:00Z");
@@ -405,7 +405,7 @@ describe("an added model on the work item and in the Models table", () => {
   });
 
   it("is listed as added in Modelpin, planned against the space's releases", async () => {
-    // Code review of release B, 19 Nov 2026 (finding 8): no component is looked up by the space key's name.
+    // No component is looked up by the space key's name.
     const asked: (string | null)[] = [];
     const ports: RetiringPorts = {
       migrations: async () => [row],

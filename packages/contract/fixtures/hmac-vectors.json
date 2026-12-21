@@ -1,5 +1,5 @@
 {
-  "description": "HMAC test vectors for X-Modelpin-Signature (BUILD_BRIEF 5.1). v1 = hex(HMAC_SHA256(key, '<timestamp>.<body>')), key = the UTF-8 bytes of the secret string as shown in the Setup tab. The secret here is a test value only. Both the TypeScript and the Python test suites must reproduce every expected_v1.",
+  "description": "HMAC test vectors for X-Modelpin-Signature. v1 = hex(HMAC_SHA256(key, '<timestamp>.<body>')), key = the UTF-8 bytes of the secret string as shown in the Setup tab. The secret here is a test value only. Both the TypeScript and the Python test suites must reproduce every expected_v1.",
   "vectors": [
     {
       "name": "ascii",

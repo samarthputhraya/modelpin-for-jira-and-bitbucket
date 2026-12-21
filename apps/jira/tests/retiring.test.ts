@@ -168,7 +168,7 @@ describe("Retiring models", () => {
     ).toEqual({ own: null, sampled: null, live: "live", scanned: "scan" });
   });
 
-  it("says Retired, not Deprecated, once the retirement date has passed (Gate 2 follow-up, 15 Nov 2026)", async () => {
+  it("says Retired, not Deprecated, once the retirement date has passed", async () => {
     const view = await loadRetiring(
       ports([
         row({
@@ -302,7 +302,7 @@ describe("Retiring models", () => {
     });
     // An already-retired model isn't asked about: there's no release left to move the switch into.
     expect(asked).toEqual(["2027-04-01"]);
-    // A failed read says so instead of reading as "no risk" (audit 16 Nov 2026, D5-5); the row stays.
+    // A failed read says so instead of reading as "no risk"; the row stays.
     p.lateSwitch = async () => {
       throw new Error("boom");
     };
@@ -316,7 +316,7 @@ describe("Retiring models", () => {
     ).toBeNull();
   });
 
-  // Audit 16 Nov 2026 (QUALITY_REVIEW_4, M-6): from 30 Nov the live demo's row read "No release before it retires"
+  // From 30 Nov the live demo's row read "No release before it retires"
   // for a model that had already retired, for every judge in January.
   it("names the next release for a model that has already retired, never 'before it retires'", async () => {
     const p = ports([row({ retiredAt: "2026-10-01" })]);
@@ -481,7 +481,7 @@ describe("Retiring models", () => {
     expect(retired.summary).toBe("1 model has already retired.");
   });
 
-  // Audit 16 Nov 2026 (D3-5): on the retirement day the status said Retired and the days column "Retires today".
+  // On the retirement day the status said Retired and the days column "Retires today".
   it("counts the retirement day as retired, in the summary and the days column", () => {
     expect(retiringSummary([{ model: "m", retiredAt: TODAY }], NOW)).toBe(
       "1 model has already retired.",

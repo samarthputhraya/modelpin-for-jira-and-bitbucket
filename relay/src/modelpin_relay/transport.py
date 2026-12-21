@@ -1,8 +1,8 @@
-"""Sends the signed event to Modelpin for Jira's web trigger (BUILD_BRIEF 8.1).
+"""Sends the signed event to Modelpin for Jira's web trigger.
 
 At most 2 retries, on network errors and 5xx responses only, with the same event_id and a fresh timestamp and
 signature, after 2 s and then 5 s. 20 s timeout per request. A 4xx is never retried. The URL and the secret are
-never printed or logged: anyone with the URL can call the trigger (DECISIONS P4).
+never printed or logged: anyone with the URL can call the trigger.
 """
 
 from __future__ import annotations
@@ -86,6 +86,6 @@ def send_event(
                 return SendResult(False, status, app_status, attempts, None)
         except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException, ValueError) as exc:
             # The class name only: a URLError's or InvalidURL's text can contain the host or the path, which are
-            # part of the secret URL (defect review, 9 Nov 2026).
+            # part of the secret URL.
             status, app_status, error = None, None, type(exc).__name__
     return SendResult(False, status, app_status, attempts, error)

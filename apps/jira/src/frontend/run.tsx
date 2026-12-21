@@ -1,4 +1,4 @@
-// A check opened from Run history or Candidates tested (docs/DESIGN_SPEC.md 3.5, 3.7). It opens in a modal over the
+// A check opened from Run history or Candidates tested. It opens in a modal over the
 // panel, so the panel keeps showing the latest check; the modal says which check it is and whether it's the latest.
 // Its example opens in the same modal, with a way back to the check, rather than in a second modal on top.
 
@@ -135,7 +135,7 @@ export const RunModal = ({
 }: {
   target: RunTarget;
   onClose: () => void;
-  /** The context box's Record decision (C3, F7), offered once the latest check's evidence is on screen. */
+  /** The context box's Record decision, offered once the latest check's evidence is on screen. */
   decide?: { label: string; onSelect: () => void } | null;
 }) => {
   const [result, setResult] = useState<RunResult | null>(null);
@@ -172,8 +172,8 @@ export const RunModal = ({
           <Stack space="space.250">
             <SampleNote sample={run.sample} releases={false} />
             <LiveNote live={run.live} />
-            {/* The latest check needs no notice: the title, the verdict and its line already say which check it is
-                (design review, 11 Nov 2026; audit 21 Nov, E-06). An earlier check, or one no longer tracked, keeps it. */}
+            {/* The latest check needs no notice: the title, the verdict and its line already say which check it is.
+                An earlier check, or one no longer tracked, keeps it. */}
             {(!run.latest || run.stoppedTracking) && <Notice run={run} />}
             {example ? (
               <ExampleBody row={example} check={run.check} />

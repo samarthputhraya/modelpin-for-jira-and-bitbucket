@@ -1,4 +1,4 @@
-"""The command line (BUILD_BRIEF 8.1): flags, exit codes, --dry-run, --out, and the secret never shown."""
+"""The command line: flags, exit codes, --dry-run, --out, and the secret never shown."""
 
 from __future__ import annotations
 
@@ -304,7 +304,7 @@ def test_a_failed_report_post_exits_5_but_the_event_still_goes(
 
 
 def test_a_url_with_a_line_break_is_refused_without_printing_it(version: str, tmp_path: Path, sent: list[dict[str, Any]]) -> None:
-    """A wrapped paste used to raise InvalidURL and print the URL's path in the traceback (defect review)."""
+    """A wrapped paste used to raise InvalidURL and print the URL's path in the traceback."""
     root = workspace(version, "regression", tmp_path)
     env = {"MODELPIN_WEBHOOK_URL": "https://example.invalid/x1/secret-\npath", "MODELPIN_WEBHOOK_SECRET": SECRET}
     code, out, err = run(publish_args(), root, env)

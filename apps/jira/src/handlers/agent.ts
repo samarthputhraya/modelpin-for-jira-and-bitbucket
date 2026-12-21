@@ -1,4 +1,4 @@
-// Entry points of the Rovo agent's four actions (manifest `action` modules; QUALITY_REVIEW_2 section 7). Thin wiring
+// Entry points of the Rovo agent's four actions (manifest `action` modules). Thin wiring
 // over the domain: every read and write runs as the user who asked, through the same functions the panel and the
 // Retiring models tab use, so the agent can see and do exactly what that user can on screen.
 //
@@ -69,7 +69,7 @@ function rethrowConsent(error: unknown): void {
 
 /**
  * The site's own URL, for work item addresses in answers (an agent in an MCP client has no Jira page to link from).
- * GET /rest/api/3/serverInfo needs no scope (forge MCP, 6 Dec 2026); its displayUrl is the address people browse when
+ * GET /rest/api/3/serverInfo needs no scope (API reference, 6 Dec 2026); its displayUrl is the address people browse when
  * the site has a custom domain, else baseUrl. Null when it can't be read: the answer then names the key only.
  */
 async function siteUrl(): Promise<string | null> {
@@ -112,7 +112,7 @@ export async function listRetiring(
         ? raw
         : null;
     const today = new Date().toISOString().slice(0, 10);
-    // The next step follows a recorded decision, as on the page (C3, F1).
+    // The next step follows a recorded decision, as on the page.
     const [view, site] = await Promise.all([
       loadRetiring(
         { ...retiringPorts, decision: panelPorts.decisionRecord },
@@ -252,7 +252,7 @@ export async function recordDecisionAction(
       return decisionAnswer(issueKey, { ok: false, error: "no-form" });
     }
     // A go on a check that wasn't clean is never recorded from chat: the agent's inputs come from a model that also
-    // reads CI text, so the panel, which shows the warning, is the only place for it (security review, 10 Nov 2026).
+    // reads CI text, so the panel, which shows the warning, is the only place for it.
     const result = await recordDecision(decisionPorts, issueKey, {
       decision,
       reason: typeof p.reason === "string" ? p.reason : "",

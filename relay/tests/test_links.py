@@ -1,4 +1,4 @@
-"""The relay never follows a link out of the files Modelpin wrote (security review of task 4, 9 Nov 2026).
+"""The relay never follows a link out of the files Modelpin wrote.
 
 `.modelpin/` and `scenarios/` come from the pull request being checked. A committed link to a file the CI job can
 read (for example `/proc/self/environ`, which holds the secured variables) must never reach the event or the log.
@@ -118,7 +118,7 @@ def test_a_linked_scenarios_subfolder_cannot_lead_outside(version: str, tmp_path
 
 
 def test_a_linked_store_folder_is_not_read_at_all(version: str, tmp_path: Path) -> None:
-    # The second security review: `.modelpin` itself is a link the pull request committed.
+    # `.modelpin` itself is a link the pull request committed.
     real = workspace(version, "regression", tmp_path / "elsewhere")
     secret_file(real / ".modelpin", "migration-report.md")
     root = tmp_path / "repo"

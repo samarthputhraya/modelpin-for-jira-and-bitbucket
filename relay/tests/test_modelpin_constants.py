@@ -1,4 +1,4 @@
-"""The relay copies a few Modelpin facts instead of importing Modelpin (D3). These tests, run with the dev extra's
+"""The relay copies a few Modelpin facts instead of importing Modelpin. These tests, run with the dev extra's
 pinned modelpin==0.5.3, fail if the installed Modelpin disagrees."""
 
 from __future__ import annotations

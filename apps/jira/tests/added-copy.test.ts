@@ -13,9 +13,9 @@ import { registryModel } from "../src/domain/registry";
 const at = (day: string) => Date.parse(`${day}T12:00:00Z`);
 
 describe("the suggestions for an admin with no model ID to hand", () => {
-  // Code review of release B, 19 Nov 2026 (finding 9): "Each of these retires in January 2027 and opens a work item"
+  // "Each of these retires in January 2027 and opens a work item"
   // was untrue once one was added, and reads wrong from 14 Jan, inside judging (5 Jan to 3 Feb 2027).
-  // Audit 21 Nov 2026 (G1): from 14 Jan all three suggestions had retired, for 21 of the 30 judging days, so none
+  // From 14 Jan all three suggestions had retired, for 21 of the 30 judging days, so none
   // showed a plan against releases before its date. One now retires after judging.
   it("names each date in the right tense, before and after it, and one date is after judging", () => {
     expect(SUGGESTIONS.map((s) => s.id)).toEqual([
@@ -123,7 +123,7 @@ describe("what an add says", () => {
     });
   });
 
-  // Release C: the daily date check opens the work item once the model is within 90 days of its date.
+  // The daily date check opens the work item once the model is within 90 days of its date.
   it("added more than 90 days out: says the daily date check opens its work item later", () => {
     const far = addedOutcome(
       {

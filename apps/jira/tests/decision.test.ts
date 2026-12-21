@@ -203,7 +203,7 @@ describe("decision: what the panel offers", () => {
     });
   });
 
-  // Audit 16 Nov 2026 (QUALITY_REVIEW_4, D3-6): after the date the form still offered "Pin: stay on <model> for now
+  // After the date the form still offered "Pin: stay on <model> for now
   // (retired ...)", and a pin's comment said "Stay on <model> for now" about a model its vendor no longer serves.
   it("offers no pin once the old model's retirement date has come, the day itself included", async () => {
     const world = await storedWorld();
@@ -600,7 +600,7 @@ describe("decision: recording one", () => {
   });
 });
 
-describe("decision: posted once, and only when allowed (code review, 10 Nov 2026)", () => {
+describe("decision: posted once, and only when allowed", () => {
   const pin = { decision: "pin", runKey: FIRST_RUN };
 
   it("checks the Add comments permission before posting", async () => {
@@ -844,7 +844,7 @@ describe("decision: in the panel", () => {
 
 describe("a live check's prompt, named wherever its result shows", () => {
   // A judge runs the default prompt (2 regressions), then the rules as steps in order (no regression), on the same
-  // work item. Every place that shows one of the two results says which prompt it was (Gate 3 review, 15 Nov).
+  // work item. Every place that shows one of the two results says which prompt it was.
   function liveWatchEvent(): WatchEvent {
     const event = golden<WatchEvent>("watch");
     event.event_id = "11111111-1111-4111-8111-111111111111";
@@ -1014,7 +1014,7 @@ describe("a live check's prompt, named wherever its result shows", () => {
     );
   });
 
-  // Code review, 15 Nov 2026: the panel and a decision read prompts for the 10 newest checks only, so an older check
+  // The panel and a decision read prompts for the 10 newest checks only, so an older check
   // of the same replacement used to come back as a row with no prompt at all.
   async function twelveChecks(): Promise<FakeWorld> {
     const world = new FakeWorld();
@@ -1111,7 +1111,7 @@ describe("a live check's prompt, named wherever its result shows", () => {
   });
 });
 
-// C3, U1: before the date the form offers go, no-go and pin; from the retirement day on only go and no-go, and the
+// Before the date the form offers go, no-go and pin; from the retirement day on only go and no-go, and the
 // panel's line said "record go, no-go or pin" all the same.
 describe("decision: the line before any decision", () => {
   it("names go, no-go and pin while the form offers a pin", () => {

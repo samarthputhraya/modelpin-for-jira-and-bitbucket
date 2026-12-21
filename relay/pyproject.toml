@@ -10,7 +10,7 @@ readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
-# No runtime dependency on modelpin (BUILD_BRIEF 8): the pipelines pin both side by side.
+# No runtime dependency on modelpin: the pipelines pin both side by side.
 dependencies = ["pyyaml>=6.0"]
 
 [project.optional-dependencies]

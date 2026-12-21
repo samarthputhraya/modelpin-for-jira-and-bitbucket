@@ -1,10 +1,10 @@
 // Forge side of the sample data (domain/sample.ts) and the Retiring models tab (domain/retiring.ts). The sample's
 // work items are created and deleted as the app, which already creates migration work items; everything the tab
-// shows is read as the viewer. Endpoints and scopes were checked with the Forge MCP on 10 Nov 2026: POST
+// shows is read as the viewer. Endpoints and scopes were checked in Atlassian's API reference on 10 Nov 2026: POST
 // /rest/api/3/issue/bulkfetch (read:jira-work; work items the user can't see are left out of the answer) and DELETE
 // /rest/api/3/issue/{key} (write:jira-work).
 //
-// The sample's releases (3.0.0) are made and removed as the admin who loads the sample, checked with the Forge MCP on
+// The sample's releases (3.0.0) are made and removed as the admin who loads the sample, checked in the API reference on
 // 13 Nov 2026: GET /rest/api/3/project/{key} (read:jira-work) for the numeric id; POST /rest/api/3/version
 // (manage:jira-project; Administer Jira or Administer Projects; takes `projectId`; 201); GET
 // /rest/api/3/version/{id} and /relatedIssueCounts (read:jira-work; issuesFixedCount, issuesAffectedCount,
@@ -117,7 +117,7 @@ async function createSampleIssue(
 /**
  * Deletes a [Sample] or [Live demo] work item as the app. It reads the work item first and deletes it only when its
  * summary still starts with the label and it has no subtasks: anything else someone added or changed is kept and
- * reported, so an admin decides (security review, 10 Nov 2026).
+ * reported, so an admin decides.
  */
 export async function deleteLabelledIssue(
   issueKey: string,
@@ -322,7 +322,7 @@ async function planSwitch(
 /**
  * How many work items Jira's search finds with the release as a fix or affected version (at most 1 is asked for), as
  * the app, which can browse every space; null when the search fails. POST /rest/api/3/search/jql, read:jira-work
- * (checked with the Forge MCP on 19 Nov 2026).
+ * (checked in the API reference on 19 Nov 2026).
  */
 async function workItemsIn(
   versionId: string,
@@ -389,7 +389,7 @@ async function deleteRelease(
   // Jira's counts lag a deletion by minutes, so a search decides when they say work items are in it (releaseHeld);
   // the domain still reads an in-use release again before keeping it.
   // As the app and as the admin: a work item either can't see (issue security) keeps the release, and a failed search
-  // keeps it too (audit 21 Nov 2026, B3).
+  // keeps it too.
   const searched =
     inRelease.fixed + inRelease.affected > 0
       ? await Promise.all([
@@ -494,7 +494,7 @@ async function newestMigrations(): Promise<MigrationRow[]> {
 /**
  * The keys among these the user can browse, each with its key today: bulk fetch as the user leaves out the rest (at
  * most 100 per call). A moved work item answers bulk fetch under its new key, so the stored key is missing from the
- * answer; up to 10 such keys are read one by one, as the user, which follows the move (red team, 11 Nov 2026).
+ * answer; up to 10 such keys are read one by one, as the user, which follows the move.
  */
 async function visibleIssues(
   issueKeys: string[],

@@ -1,4 +1,4 @@
-// Release C (QUALITY_REVIEW_4, C-13): the plan is watched. When a release in a space changes (created, moved,
+// The plan is watched. When a release in a space changes (created, moved,
 // released, unreleased or deleted), each tracked model in that space is planned again with the grid's own rule
 // (grid.ts), and when its plan differs from the one Modelpin last saw, one comment on its work item mentions the owner
 // and says the new plan. What Modelpin keeps of a plan is a hash of it, never a release's name or date.
@@ -129,7 +129,7 @@ describe("the plan, watched", () => {
     expect(moved.comments).toHaveLength(1);
   });
 
-  // Audit 21 Nov 2026, D1: the tab's read recorded the new plan, so a reload before the release trigger ran took the
+  // The tab's read recorded the new plan, so a reload before the release trigger ran took the
   // change the trigger compares with, and the comment never came. The tab now only records a plan with none yet.
   it("the tab's read only records a plan with none yet, so the release change still gets its comment", async () => {
     const rows = [{ id: "m:added", row: row({}) }];
@@ -159,7 +159,7 @@ describe("the plan, watched", () => {
     ]);
   });
 
-  // Code review, 21 Nov 2026: a plan that came back to one it had before was never told again.
+  // A plan that came back to one it had before was never told again.
   it("a plan that moves away and comes back is told each time", async () => {
     const rows = [{ id: "m:added", row: row({}) }];
     const seen = world(rows, BEFORE);
@@ -190,7 +190,7 @@ describe("the plan, watched", () => {
     expect(before.comments).toHaveLength(1);
   });
 
-  // Code review, 21 Nov 2026: one model's failed comment stopped the watch for every model after it.
+  // One model's failed comment stopped the watch for every model after it.
   it("one model's failure leaves the others watched", async () => {
     const rows = [
       { id: "m:a", row: row({ issueKey: "KAN-10" }) },
@@ -211,7 +211,7 @@ describe("the plan, watched", () => {
     expect(answer.failed).toBe(1);
   });
 
-  // Audit 21 Nov 2026, B4: two release changes at once both saw the old plan and both posted the same comment.
+  // Two release changes at once both saw the old plan and both posted the same comment.
   it("two release changes at once post one comment", async () => {
     const rows = [{ id: "m:added", row: row({}) }];
     const seen = world(rows, BEFORE);
@@ -281,7 +281,7 @@ describe("the plan, watched", () => {
     expect(answer.commented).toEqual([]);
   });
 
-  // forge-verifier, 19 Nov 2026: a product trigger's function should finish within 25 seconds, so one release change
+  // A product trigger's function should finish within 25 seconds, so one release change
   // posts at most a few comments; the rest keep their old record and are said at the next change.
   it("one release change posts at most 5 comments", async () => {
     const rows = Array.from({ length: 7 }, (_, n) => ({

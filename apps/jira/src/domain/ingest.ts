@@ -1,4 +1,4 @@
-// The ingest web trigger's logic (BUILD_BRIEF 5.1, 7.2), with storage and the queue behind ports so it stays pure
+// The ingest web trigger's logic, with storage and the queue behind ports so it stays pure
 // and testable. Order: size, signature, JSON, schema, sample, mapping, nonce, store, push, health, accepted.
 // A live result (domain/live.ts: a live check's two, or a repository scan's one) is signed with its request's key
 // instead of the site's secret: it is tried only when the site's secret can't verify the request and the body names
@@ -173,7 +173,7 @@ export function verifyRequest(
   if (!signed.ok) return signed;
   const valid = validateEvent(signed.parsed);
   if (!valid.ok) return { ok: false, reason: "schema" };
-  // A future sent_at would pin the watch-recency marker and freeze later watches (security review F2), so it
+  // A future sent_at would pin the watch-recency marker and freeze later watches, so it
   // may be ahead of this server by no more than the signature window.
   if (!sentAtFits(valid.event.sent_at, nowSeconds))
     return { ok: false, reason: "schema" };
@@ -221,7 +221,7 @@ async function verifyLive(
       reason: verified.reason === "bad-signature" ? null : verified.reason,
     };
   // Signed for this site's last request, which has closed (30 minutes passed, or the admin cancelled it): a late
-  // live result, so Health says "live demo" instead of blaming the site's own secret (defect review, 12 Nov 2026).
+  // live result, so Health says "live demo" instead of blaming the site's own secret.
   if (!isOpen(open, nowMs)) return { ok: false, reason: "live-demo" };
   const event = verified.event;
   // Signed for this request but not what it sends: refused, and said so in Health. A scan's one result is a scan
@@ -322,8 +322,8 @@ export function makeIngest(
       }
       const admitted = await admit(live.event, liveId);
       // The page finds a live result through the event ids on the request. A resend of an accepted event comes back
-      // "duplicate", so it records them too; a failed write answers "error", so the relay sends again (defect
-      // review, 12 Nov 2026: the result used to be in while the page waited 30 minutes for it).
+      // "duplicate", so it records them too; a failed write answers "error", so the relay sends again (the
+      // result used to be in while the page waited 30 minutes for it).
       if (
         admitted.outputKey === "accepted" ||
         admitted.outputKey === "duplicate"
@@ -331,7 +331,7 @@ export function makeIngest(
         try {
           const event = live.event;
           // Read again just before writing, so a cancel or a newer request from the last moments isn't undone by
-          // the copy read when the result came in (security review S5, 15 Nov 2026). A cancel is kept; the result
+          // the copy read when the result came in. A cancel is kept; the result
           // is recorded on it, since it was already admitted.
           const current = await ports.live.readRequest();
           if (!current || current.id !== live.request.id) return admitted;

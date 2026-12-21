@@ -1,6 +1,6 @@
 // Forge side of the Setup tab (domain/setup.ts): the admin check and space lookups run as the calling user
 // (asUser, in a UI resolver), createmeta fields as the app (the app creates the work items). Endpoints and scopes
-// were looked up with the Forge MCP on 9 Nov 2026; all need read:jira-work, which the app already has.
+// were looked up in Atlassian's API reference on 9 Nov 2026; all need read:jira-work, which the app already has.
 
 import { route, webTrigger, type Route } from "@forge/api";
 import { kvs, Sort, WhereConditions } from "@forge/kvs";
@@ -15,7 +15,7 @@ import { createFieldIds, JiraError, requestAs } from "./jira";
 import { isKeyConflict, readHealth, readSecret } from "./storage";
 
 /** Entity queries return at most 100 a page; KVS key queries are kept at 20 because the docs give both 20 and
- *  100 as their maximum (forge-verifier, 9 Nov 2026). */
+ *  100 as their maximum (read 9 Nov 2026). */
 const PAGE = 100;
 const KVS_PAGE = 20;
 
@@ -37,7 +37,7 @@ async function asUser(
   };
 }
 
-/** BUILD_BRIEF 7.6: Administer Jira, checked with asUser() on every call. Global permissions ignore context. */
+/** Administer Jira, checked with asUser() on every call. Global permissions ignore context. */
 async function isAdmin(): Promise<boolean> {
   const { body } = await asUser(
     "my permissions",
