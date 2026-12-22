@@ -147,8 +147,8 @@ export function withLiveNote(description: Doc): Doc {
 export const LIVE_SCANS_PER_DAY = 10;
 /** Work items one scan may open: the soonest retirements first, the rest listed on the page. */
 export const LIVE_SCAN_WORK_ITEMS = 5;
-/** The scan arrives in about a minute: clone, scan, send. */
-export const LIVE_SCAN_EXPECTED_MINUTES = 1;
+/** The scan arrives in 1 to 2 minutes: clone, scan, send (65 to 114 s on 22 Dec 2026). */
+export const LIVE_SCAN_EXPECTED_MINUTES = 2;
 /** The models the page lists for one scan; the Models Modelpin tracks table has every one. */
 export const LIVE_SCAN_ROWS_SHOWN = 20;
 export const SCAN_SUMMARY_PREFIX = "[Repository scan]";

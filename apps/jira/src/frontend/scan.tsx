@@ -175,7 +175,7 @@ const ScanProgress = ({
         <SectionMessage appearance="warning" title="No result yet">
           <Stack space="space.100">
             <Text>
-              The result usually arrives within a minute. If the start page's
+              The result usually arrives within 2 minutes. If the start page's
               tab said nothing started, for example because the repository is
               private, doesn't exist or is too large, or its run failed on
               GitHub, nothing will arrive. Cancel this scan to start another.
