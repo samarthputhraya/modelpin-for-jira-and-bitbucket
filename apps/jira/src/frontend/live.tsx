@@ -269,9 +269,8 @@ const LiveProgress = ({
       {/* The wait does something (COMPETITOR_RESEARCH item 4, 28 Nov 2026): the visitor's own input, with no cap. */}
       {running && (
         <Text size="small">
-          While it runs, type a model your team calls under Add a model your
-          team calls, below: Modelpin plans its switch against your releases. No
-          model is called.
+          While it runs, add a model your team calls on the Retiring models tab:
+          Modelpin plans its switch against your releases. No model is called.
         </Text>
       )}
       {/* The start page's refusals say "cancel this live check to see a recorded one": the button has to be there
@@ -386,7 +385,7 @@ const LiveProgress = ({
           </Link>
           .
           {!sampleLoaded &&
-            " While you wait, you can select Load sample below."}
+            " While you wait, you can select Load sample on the Retiring models tab."}
         </Text>
       )}
       {request.stage === "expired" &&
@@ -1324,8 +1323,8 @@ export const LiveDemoData = ({ onChanged }: { onChanged: () => void }) => {
         A live check adds one [Live demo] work item and its results, and a
         repository scan adds [Repository scan] work items and the models it
         found. Removing them leaves your own work items, your own pipelines'
-        results and the sample alone. A model added under Add a model your
-        team calls keeps its work item too.
+        results and the sample alone. A model added under Add a model your team
+        calls keeps its work item too.
       </Text>
       {nothingLeft ? (
         <Text>

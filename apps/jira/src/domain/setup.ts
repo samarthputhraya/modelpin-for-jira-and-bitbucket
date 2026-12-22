@@ -17,6 +17,7 @@ import type {
   SetupView,
   WorkTypeOption,
 } from "../shared/setup";
+import { isAddedRepo } from "./copy";
 import { asHealth, BEFORE_AUTH, type RejectReason } from "./health";
 import { isLiveRepo } from "./live";
 import { RELAY_VERSION } from "./snippets";
@@ -279,6 +280,9 @@ export function repositoryRows(
   const anyMapping = mappings.length > 0;
   for (const [repoKey, at] of seen) {
     if (rows.has(repoKey)) continue;
+    // A model a Jira admin added has no pipeline behind it, so it isn't a repository to map: its key ("added:" and the
+    // space) would read as one, with a Map button that does nothing useful.
+    if (isAddedRepo(repoKey)) continue;
     // The live demo's results were accepted through its own request, whatever the mappings say (seen on 13 Nov 2026:
     // with a mapping on the site, its row read "Results rejected" with a Map button).
     if (isLiveRepo(repoKey)) {

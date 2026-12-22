@@ -71,7 +71,7 @@ describe("what an add says", () => {
     expect(addedOutcome({ ...base, status: "added" }, "gpt-4o")).toEqual({
       appearance: "success",
       title: "Added gpt-4o",
-      body: "It retires on 14 Jan 2027, in 56 days. Its work item KAN-10 is in My Kanban Space, and the grid above plans the switch against My Kanban Space's releases.",
+      body: "It retires on 14 Jan 2027, in 56 days. Its work item KAN-10 is in My Kanban Space, and the grid on this tab plans the switch against My Kanban Space's releases.",
       issueKey: "KAN-10",
       field: false,
     });
@@ -83,7 +83,7 @@ describe("what an add says", () => {
       "gpt-4o",
     )!;
     expect(withNotes.body).toBe(
-      "It retires on 14 Jan 2027, in 56 days. Its work item KAN-10 is in My Kanban Space, and the grid above plans the switch against My Kanban Space's releases. The work item also lists what else the switch to gpt-6-luna changes in a request.",
+      "It retires on 14 Jan 2027, in 56 days. Its work item KAN-10 is in My Kanban Space, and the grid on this tab plans the switch against My Kanban Space's releases. The work item also lists what else the switch to gpt-6-luna changes in a request.",
     );
     const without = addedOutcome(
       { ...base, status: "added", successor: "gemini-4-hydrogen" },
@@ -137,7 +137,7 @@ describe("what an add says", () => {
       "gemini-3.1-flash-lite",
     )!;
     expect(far.body).toBe(
-      "It retires on 7 May 2027, in 169 days. That's more than 90 days away, so it has no work item yet; the grid above plans it against My Kanban Space's releases. Modelpin's daily date check opens its work item once it's within 90 days of the date.",
+      "It retires on 7 May 2027, in 169 days. That's more than 90 days away, so it has no work item yet; the grid on this tab plans it against My Kanban Space's releases. Modelpin's daily date check opens its work item once it's within 90 days of the date.",
     );
   });
 

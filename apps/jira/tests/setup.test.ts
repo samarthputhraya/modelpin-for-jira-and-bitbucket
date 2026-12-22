@@ -368,6 +368,15 @@ describe("setup: repository mapping", () => {
       status: "live",
       lastSeenAt: 50,
     });
+    // A model a Jira admin added isn't a repository: it isn't listed.
+    expect(
+      repositoryRows(
+        [],
+        [{ repoKey: "added:SUP", at: 60 }, ...recent],
+        [],
+        "SUP",
+      ).map((row) => row.repoKey),
+    ).toEqual(["github:acme/api", REPO]);
     const unseen = { ...mapping, repoKey: "bitbucket:acme/quiet" };
     expect(repositoryRows([unseen], [], [], undefined)[0]).toEqual({
       repoKey: "bitbucket:acme/quiet",

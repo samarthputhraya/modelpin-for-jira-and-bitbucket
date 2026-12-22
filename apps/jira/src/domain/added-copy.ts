@@ -168,7 +168,7 @@ export function addedOutcome(
     return {
       appearance: "success",
       title,
-      body: `${when} Its work item ${issueKey} is in ${projectName}, and the grid above plans the switch against ${projectName}'s releases.${switchChangesLine(result.successor)}`,
+      body: `${when} Its work item ${issueKey} is in ${projectName}, and the grid on this tab plans the switch against ${projectName}'s releases.${switchChangesLine(result.successor)}`,
       issueKey,
       field: false,
     };
@@ -184,7 +184,7 @@ export function addedOutcome(
     appearance: "information",
     title,
     body: retires
-      ? `${when} That's more than 90 days away, so it has no work item yet; the grid above plans it against ${projectName}'s releases. Modelpin's daily date check opens its work item once it's within 90 days of the date.`
+      ? `${when} That's more than 90 days away, so it has no work item yet; the grid on this tab plans it against ${projectName}'s releases. Modelpin's daily date check opens its work item once it's within 90 days of the date.`
       : `${when} It has no work item; the list below shows it.`,
     issueKey: null,
     field: false,
