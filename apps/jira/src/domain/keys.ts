@@ -88,6 +88,8 @@ export const keys = {
   sampleClaim: "sample:busy",
   /** The site's latest live demo request (domain/live.ts); one at a time. */
   liveRequest: "live:request",
+  /** The site's last live check, kept while a scan holds live:request so its result stays on the tab. */
+  liveLastCheck: "live:last-check",
   /** How many live checks the site started on one UTC day (yyyy-mm-dd). */
   liveDay: (day: string): string => checked(`live:day:${day}`),
   /** How many repository scans the site started on one UTC day. */

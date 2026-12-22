@@ -388,6 +388,26 @@ export function isScanRequest(
   return request.kind === "scan";
 }
 
+/**
+ * The live check to keep aside when a request takes the site's one slot. A scan can start only once a live check has
+ * stopped running, so the check it replaces is final: kept, its result stays on the Live check tab beside the scan.
+ */
+export function checkToKeep(
+  current: LiveRequest | null,
+  next: LiveRequest,
+): LiveCheckRequest | null {
+  return isScanRequest(next) && current && !isScanRequest(current)
+    ? current
+    : null;
+}
+
+/** A kept live check shows beside a scan only when it has a result; otherwise the recorded checks show, as before. */
+export function keptCheckView(
+  view: LiveRequestView | null,
+): LiveRequestView | null {
+  return view?.stage === "checked" ? view : null;
+}
+
 export function isLiveRequest(value: unknown): value is LiveRequest {
   const v = value as
     | (Partial<LiveCheckRequest> &

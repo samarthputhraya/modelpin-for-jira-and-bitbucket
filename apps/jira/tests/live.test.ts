@@ -12,12 +12,14 @@ import { keys } from "../src/domain/keys";
 import {
   cancelLive,
   checkSentence,
+  checkToKeep,
   isRunning,
   LIVE_DEMO_MODEL,
   LIVE_DEMO_REPO,
   LIVE_NOTE,
   isLiveReplacement,
   isLiveVariant,
+  keptCheckView,
   LIVE_VARIANTS,
   LIVE_RUNS_PER_DAY,
   LIVE_PIPELINE_PER_DAY,
@@ -570,6 +572,34 @@ describe("live: the stages the page shows", () => {
     regressions: 2,
     buildUrl: "https://github.com/samarthputhraya/support-bot/actions/runs/1",
   } as CheckrunRow & { buildUrl: string };
+
+  it("keeps the live check a scan replaces, and shows it beside the scan only with a result", () => {
+    const scan: LiveScanRequest = {
+      id: "b".repeat(32),
+      createdAt: NOW_MS,
+      expiresAt: NOW_MS + LIVE_WINDOW_MS,
+      target: TARGET,
+      kind: "scan",
+      repo: "acme/support-bot",
+    };
+    const check = request({
+      watchEventId: "w",
+      checkEventId: "c",
+      checkAt: NOW_MS,
+    });
+    expect(checkToKeep(check, scan)).toBe(check);
+    // Nothing to keep: no request yet, a scan after a scan, or a live check taking the slot.
+    expect(checkToKeep(null, scan)).toBeNull();
+    expect(checkToKeep({ ...scan, id: ID }, scan)).toBeNull();
+    expect(checkToKeep(check, request())).toBeNull();
+    const checked = liveRequestView(check, row, run, NOW_MS);
+    expect(keptCheckView(checked)).toBe(checked);
+    // Without a result (still waiting, or expired) the recorded checks show instead, as before.
+    expect(
+      keptCheckView(liveRequestView(request(), row, undefined, NOW_MS)),
+    ).toBeNull();
+    expect(keptCheckView(null)).toBeNull();
+  });
 
   it("waits, then shows the scan's work item, then the check", () => {
     expect(liveRequestView(request(), row, undefined, NOW_MS).stage).toBe(

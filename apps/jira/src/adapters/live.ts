@@ -12,7 +12,9 @@ import { keys } from "../domain/keys";
 import { checkVerdicts } from "../domain/repeats";
 import {
   checkSentence,
+  checkToKeep,
   isLiveRequest,
+  keptCheckView,
   LIVE_DEMO_MODEL,
   LIVE_EXPECTED_MINUTES,
   LIVE_RUNS_PAGE,
@@ -37,6 +39,8 @@ import {
   recordedLiveViews,
   startPageUrl,
   type LiveCancelPorts,
+  type LiveCheckRequest,
+  type LiveRequestView,
   type LiveRemovePorts,
   type LiveRequest,
   type LiveStartPorts,
@@ -57,7 +61,18 @@ async function readRequest(): Promise<LiveRequest | null> {
   return isLiveRequest(value) ? value : null;
 }
 
+/** The live check a scan replaced in the slot (checkToKeep), or null. */
+async function readLastCheck(): Promise<LiveCheckRequest | null> {
+  const value = await kvs.get(keys.liveLastCheck);
+  return isLiveRequest(value) && !isScanRequest(value) ? value : null;
+}
+
 async function writeRequest(request: LiveRequest): Promise<void> {
+  const kept = checkToKeep(
+    isScanRequest(request) ? await readRequest() : null,
+    request,
+  );
+  if (kept) await kvs.set(keys.liveLastCheck, kept);
   await kvs.set(keys.liveRequest, request);
 }
 
@@ -138,7 +153,10 @@ export const liveRemovePorts: LiveRemovePorts = {
   deleteMigration: async (id) => kvs.entity(entities.MIGRATION).delete(id),
   deleteCheckrun: async (key) => kvs.entity(entities.CHECKRUN).delete(key),
   readRequest,
-  deleteRequest: async () => kvs.delete(keys.liveRequest),
+  deleteRequest: async () => {
+    await kvs.delete(keys.liveRequest);
+    await kvs.delete(keys.liveLastCheck);
+  },
   nowMs: () => Date.now(),
 };
 
@@ -172,9 +190,10 @@ export async function loadLiveView(today?: string): Promise<LiveView> {
   if (!request) return { ...base, request: null, scan: null, openUrl: null };
   if (isScanRequest(request)) {
     const repoKey = scanRepoKey(request.repo);
-    const [rows, seen] = await Promise.all([
+    const [rows, seen, kept] = await Promise.all([
       entities.listMigrations(repoKey),
       kvs.get<{ eventId?: unknown }>(keys.watchSeen(repoKey, false, true)),
+      readLastCheck(),
     ]);
     const scan = liveScanView(
       request,
@@ -185,7 +204,8 @@ export async function loadLiveView(today?: string): Promise<LiveView> {
     );
     return {
       ...base,
-      request: null,
+      // The site's own live result stays on the tab while a scan holds the slot, and after.
+      request: keptCheckView(kept ? await checkView(kept, now) : null),
       scan,
       openUrl:
         scan.stage === "waiting"
@@ -193,6 +213,24 @@ export async function loadLiveView(today?: string): Promise<LiveView> {
           : null,
     };
   }
+  const view = await checkView(request, now);
+  return {
+    ...base,
+    request: view,
+    scan: null,
+    // Sealed again while no scan has arrived: the link survives a reload, and the start page still runs it once.
+    openUrl:
+      view.stage === "waiting" && !request.watchEventId
+        ? await startPageUrl(liveStartPorts, request)
+        : null,
+  };
+}
+
+/** A live check's view: its request, the live demo's migration row and the latest run stored for it. */
+async function checkView(
+  request: LiveCheckRequest,
+  now: number,
+): Promise<LiveRequestView> {
   const row = await entities.getMigration(liveMigrationId());
   const runKey = row?.latestRunKey;
   const [checkrun, record] = runKey
@@ -205,7 +243,7 @@ export async function loadLiveView(today?: string): Promise<LiveView> {
       ])
     : [undefined, undefined];
   const buildUrl = record?.source?.build_url;
-  const view = liveRequestView(
+  return liveRequestView(
     request,
     row,
     checkrun
@@ -218,14 +256,4 @@ export async function loadLiveView(today?: string): Promise<LiveView> {
     checkVerdicts(record?.check),
     checkSentence(record?.check),
   );
-  return {
-    ...base,
-    request: view,
-    scan: null,
-    // Sealed again while no scan has arrived: the link survives a reload, and the start page still runs it once.
-    openUrl:
-      view.stage === "waiting" && !request.watchEventId
-        ? await startPageUrl(liveStartPorts, request)
-        : null,
-  };
 }
