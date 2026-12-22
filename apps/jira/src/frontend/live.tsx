@@ -80,7 +80,7 @@ const POLL_MS = 5000;
 const REPLACEMENTS: { value: LiveReplacement; label: string }[] = [
   {
     value: "claude-sonnet-5-5",
-    label: "claude-sonnet-5-5, Anthropic's named replacement",
+    label: "claude-sonnet-5-5, Anthropic's named replacement on 30 Nov 2026",
   },
   {
     value: "claude-sonnet-5",

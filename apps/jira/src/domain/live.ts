@@ -46,7 +46,8 @@ export const LIVE_RUNS_PAGE =
 export { LIVE_VARIANTS, VARIANT_LABELS, type LiveVariant } from "./variants";
 import { LIVE_VARIANTS, VARIANT_LABELS, type LiveVariant } from "./variants";
 
-/** Anthropic's named replacement first; the other two are the Sonnet models Atlassian's Forge also hosts. */
+/** Anthropic's named replacement on the retirement date first (by 22 Dec 2026 its page names claude-sonnet-5-6, which
+ * these checks don't cover); the other two are the Sonnet models Atlassian's Forge also hosts. */
 export const LIVE_REPLACEMENTS = [
   "claude-sonnet-5-5",
   "claude-sonnet-5",
